@@ -1,12 +1,13 @@
 # Handled
 
-Hosts standalone website redesign concepts. There is no home page:
-each redesign lives at its own path, and the site root returns a 404.
+The Handled website. The root (`/index.html`) is the Handled home page, and each
+redesign concept lives at its own path, separate from the home page and from each other.
 
 **Live:** https://handled-design.vercel.app/ (custom domain `www.handled.co` not set up yet)
 
-| Path | Redesign | Live link |
+| Path | Page | Live link |
 | --- | --- | --- |
+| `/` | Handled home page (`index.html`) | https://handled-design.vercel.app/ |
 | `/lolas-table/` | Lola's Table (unofficial concept for lolastable.com) | https://handled-design.vercel.app/lolas-table/ |
 | `/upcellar/` | Up Cellar (unofficial concept, Bargersville IN) | https://handled-design.vercel.app/upcellar/ |
 
@@ -26,14 +27,15 @@ These are unofficial pitch mockups, not affiliated with the companies or their l
 5. Commit and push to `main`. It goes live at `https://handled-design.vercel.app/acme-coffee/`.
 
 Each folder is fully separate: give every redesign its own CSS, JS and assets inside its
-folder so changes to one never affect another. Don't link between redesigns.
+folder so changes to one never affect another. Don't link between redesigns, and don't
+link to them from the home page.
 
 ## How the site is set up
 
 - Static files, no build step. Vercel serves each folder's `index.html` at `/<folder>/`.
 - `trailingSlash: true` in `vercel.json` redirects `/lolas-table` to `/lolas-table/`, so
   relative asset paths inside a folder resolve correctly.
-- `404.html` is shown for the root and any unknown path; it lists no redesigns.
+- `404.html` is shown for any unknown path; it lists no redesigns.
 - Search indexing is off everywhere: `robots.txt` disallows all, and `vercel.json` sends
   an `X-Robots-Tag: noindex` header on every response.
 

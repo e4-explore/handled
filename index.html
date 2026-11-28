@@ -1,0 +1,985 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handled | Design and websites for small businesses</title>
+<meta name="description" content="A design subscription for menus, signs, posts and everything else your business needs made. Need a website too? We build, host and keep that current as well.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+
+<style>
+/* ==========================================================================
+   Handled homepage
+   Sections: tokens, base, layout, components, sections, order bar, checkout
+   ========================================================================== */
+
+/* ---- Tokens ------------------------------------------------------------ */
+:root {
+  --ink: #0E0E10;
+  --paper: #FFFFFF;
+  --lime: #C8F031;
+  --coral: #FF6B4A;
+  --lavender: #F3F1FF;
+  --accent: #4B3BFF;          /* brand violet; also used by the "Violet" preview template */
+  --muted: #45454F;
+  --soft: #D5D5DC;
+  --line: #ECECEF;
+  --panel: #1E1E24;
+  --error: #B3261E;
+
+  --font-display: 'Bricolage Grotesque', sans-serif;
+  --font-body: Inter, system-ui, sans-serif;
+
+  --max: 1200px;
+  --gutter: 24px;
+}
+
+/* ---- Base -------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+a { color: var(--ink); }
+a:hover { color: #3A2BE0; }
+button, input, select { font: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 800; }
+p { margin: 0; }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
+.section-pad { padding-top: 120px; padding-bottom: 120px; }
+.eyebrow { font-weight: 600; color: var(--accent); }
+.h2-xl { font-size: clamp(40px, 6.5vw, 88px); line-height: .95; letter-spacing: -.03em; }
+.h2-lg { font-size: clamp(40px, 6vw, 80px); line-height: .95; letter-spacing: -.03em; }
+.lead { font-size: 22px; color: var(--muted); max-width: 680px; }
+
+/* ---- Buttons and pills ------------------------------------------------- */
+.btn {
+  display: inline-block; padding: 20px 34px; border-radius: 999px; border: 2px solid transparent;
+  font-weight: 600; font-size: 20px; text-decoration: none; cursor: pointer; text-align: center;
+}
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { color: #fff; filter: brightness(1.08); }
+.btn-outline { border-color: var(--ink); background: transparent; color: var(--ink); }
+.btn-dark { background: var(--ink); color: #fff; }
+.btn-dark:hover { color: #fff; }
+.pill { display: inline-block; padding: 10px 18px; border-radius: 999px; }
+.pill-lime { background: var(--lime); font-weight: 600; font-size: 16px; }
+
+/* ---- Header and hero --------------------------------------------------- */
+.site-header { padding-top: 24px; padding-bottom: 24px; }
+.logo { font-family: var(--font-display); font-weight: 800; font-size: 26px; letter-spacing: -.02em; text-decoration: none; }
+
+.hero { display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; padding-top: 72px; padding-bottom: 96px; }
+.hero h1 { font-size: clamp(52px, 10vw, 136px); line-height: .92; letter-spacing: -.04em; max-width: 1100px; }
+.hero p.sub { font-size: clamp(19px, 2vw, 24px); color: var(--muted); max-width: 700px; }
+.hero .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
+/* ---- "Made for" strip -------------------------------------------------- */
+.strip { background: var(--ink); color: #fff; }
+.strip .wrap { padding-top: 40px; padding-bottom: 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
+.strip strong { font-weight: 600; margin-right: 8px; }
+.strip .pill { border: 1.5px solid #fff; }
+
+/* ---- Two path cards ---------------------------------------------------- */
+.paths { padding-top: 120px; display: flex; flex-wrap: wrap; gap: 20px; }
+.path {
+  flex: 1 1 420px; min-height: 380px; padding: 44px; border-radius: 36px; text-decoration: none; color: #fff;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
+}
+.path:hover { color: #fff; }
+.path-design { background: var(--accent); }
+.path-web { background: var(--ink); }
+.path .badge { align-self: flex-start; padding: 6px 14px; border-radius: 999px; color: var(--ink); font-weight: 600; font-size: 14px; }
+.path-design .badge { background: var(--lime); }
+.path-web .badge { background: var(--coral); }
+.path .title { display: block; font-family: var(--font-display); font-weight: 800; font-size: clamp(36px, 4.4vw, 56px); line-height: .95; margin-bottom: 12px; }
+.path .desc { display: block; font-size: 19px; }
+.path-web .desc { color: var(--soft); }
+
+/* ---- Design section ---------------------------------------------------- */
+.split { display: flex; flex-wrap: wrap; gap: 56px; align-items: center; }
+.split-main { flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+.split-main p.body { font-size: 20px; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { padding: 10px 16px; border-radius: 999px; background: var(--lavender); border: 1.5px solid var(--ink); }
+
+.queue { flex: 1 1 340px; display: flex; flex-direction: column; gap: 14px; }
+.queue-item { padding: 20px 24px; border-radius: 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-weight: 600; }
+.queue-item .state { padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; background: var(--line); color: var(--ink); }
+.queue-item.done { background: var(--lime); }
+.queue-item.done .state { background: var(--ink); color: #fff; }
+.queue-item.active { background: var(--accent); color: #fff; transform: translateX(-16px); }
+.queue-item.active .state { background: #fff; }
+.queue-item.next { border: 2.5px solid var(--ink); }
+.queue-item.later { border: 2.5px dashed #6B6B76; color: var(--muted); }
+
+/* ---- Web section ------------------------------------------------------- */
+.web-section { background: var(--lavender); }
+.web-section .wrap { display: flex; flex-direction: column; gap: 40px; }
+.phone-art { flex: 1 1 300px; display: flex; justify-content: center; }
+.phone-art .phone {
+  width: 280px; height: 420px; border-radius: 40px; background: var(--ink); padding: 22px; color: #fff;
+  display: flex; flex-direction: column; gap: 14px; transform: rotate(-3deg); box-shadow: 16px 16px 0 var(--lime);
+}
+.phone-art .phone .big { font-family: var(--font-display); font-weight: 800; font-size: 30px; line-height: 1; }
+.phone-art .phone .block { height: 110px; border-radius: 18px; background: var(--coral); }
+.phone-art .phone .row { padding: 14px; border-radius: 14px; text-align: center; font-weight: 600; }
+.checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.checks li { display: flex; gap: 12px; align-items: flex-start; }
+.checks svg { flex: none; margin-top: 2px; }
+
+/* ---- Instant site preview --------------------------------------------- */
+.preview-card {
+  width: 100%; max-width: 880px; margin: 0 auto; padding: 24px; border-radius: 28px; background: #fff;
+  border: 2.5px solid var(--ink); font-size: 17px; display: flex; flex-direction: column; gap: 16px;
+}
+.preview-card form { display: flex; flex-direction: column; gap: 12px; }
+.preview-card .card-title { font-family: var(--font-display); font-weight: 800; font-size: 24px; line-height: 1.1; }
+.field-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.input {
+  min-height: 50px; padding: 12px 14px; border-radius: 14px; border: 2px solid var(--ink);
+  font-size: 17px; color: var(--ink); background: #fff; width: 100%;
+}
+.input-pill { min-height: 56px; padding: 14px 18px; border-radius: 999px; font-size: 18px; }
+.preview-url { flex: 999 1 240px; min-width: 0; width: auto; }
+.btn-sm { min-height: 56px; padding: 14px 26px; border: none; border-radius: 999px; font-weight: 600; font-size: 18px; cursor: pointer; background: var(--accent); color: #fff; }
+.btn-ghost { min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 2px solid var(--ink); background: #fff; color: var(--ink); font-weight: 600; font-size: 15px; cursor: pointer; }
+.error { color: var(--error); font-weight: 500; }
+.note { color: var(--muted); font-size: 15px; }
+
+.preview-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.preview-head h3 { font-size: 26px; line-height: 1.1; }
+.preview-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; }
+.preview-controls .biz { flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; }
+.preview-controls label { font-weight: 600; font-size: 15px; }
+.templates { flex: 2 1 300px; display: flex; flex-wrap: wrap; gap: 8px; }
+.tpl-btn { min-height: 48px; padding: 8px 16px; border-radius: 999px; border: 2px solid var(--ink); background: #fff; color: var(--ink); font-weight: 600; font-size: 15px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+.tpl-btn[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.tpl-btn .swatch { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #fff; box-shadow: 0 0 0 1.5px var(--ink); }
+
+/* The mock reads its colors from these custom properties (set from JS per template). */
+.mock { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+.laptop { flex: 2 1 380px; min-width: 0; border-radius: 18px; border: 2px solid var(--ink); overflow: hidden; background: var(--t-bg); color: var(--t-fg); }
+.laptop .bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: var(--line); color: var(--ink); }
+.laptop .dot { width: 10px; height: 10px; border-radius: 50%; }
+.laptop .addr { flex: 1; min-width: 0; margin-left: 6px; padding: 4px 12px; border-radius: 999px; background: #fff; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.laptop .page { padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+.laptop .nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.laptop .nav .name { font-family: var(--font-display); font-weight: 800; font-size: 20px; }
+.laptop .nav .links { display: flex; gap: 14px; font-size: 13px; font-weight: 600; }
+.laptop .hero-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch; }
+.laptop .hero-copy { flex: 1 1 200px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+.laptop .hero-copy .big { font-family: var(--font-display); font-weight: 800; font-size: 32px; line-height: 1; }
+.laptop .hero-copy .small { font-size: 14px; color: var(--t-sub); }
+.laptop .ctas { display: flex; flex-wrap: wrap; gap: 8px; }
+.laptop .cta1 { padding: 10px 14px; border-radius: 10px; background: var(--t-b1bg); color: var(--t-b1fg); font-weight: 600; font-size: 13px; }
+.laptop .cta2 { padding: 8px 12px; border-radius: 10px; border: 2px solid var(--t-b2); font-weight: 600; font-size: 13px; }
+.laptop .hero-img { flex: 1 1 160px; min-height: 160px; border-radius: 14px; background: var(--t-block); }
+.laptop .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.laptop .tiles span { height: 60px; border-radius: 10px; background: var(--t-tile); }
+.handset { flex: 0 0 200px; margin: 0 auto; border-radius: 32px; border: 6px solid var(--ink); background: var(--t-bg); color: var(--t-fg); padding: 18px 14px; display: flex; flex-direction: column; gap: 10px; }
+.handset .name { font-weight: 600; font-size: 13px; }
+.handset .big { font-family: var(--font-display); font-weight: 800; font-size: 22px; line-height: 1; }
+.handset .img { height: 90px; border-radius: 12px; background: var(--t-block); }
+.handset .b { padding: 10px; border-radius: 10px; text-align: center; font-weight: 600; font-size: 13px; }
+.handset .b1 { background: var(--t-b1bg); color: var(--t-b1fg); }
+.handset .b2 { border: 2px solid var(--t-b2); padding: 8px; }
+.handset .b3 { background: var(--t-tile); }
+.added-note { align-self: flex-start; padding: 12px 20px; border-radius: 999px; background: var(--lime); font-weight: 600; }
+
+/* ---- Pricing ----------------------------------------------------------- */
+#pricing { display: flex; flex-direction: column; gap: 56px; }
+.group { display: flex; flex-direction: column; gap: 20px; }
+.group-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; }
+.group-head h3 { font-size: 32px; }
+.group-head.center { align-items: center; gap: 16px; }
+.cards { display: flex; flex-wrap: wrap; gap: 20px; }
+.callout { padding: 16px 20px; border-radius: 18px; font-weight: 500; }
+.callout-lime { background: var(--lime); }
+.callout-line { border: 2px solid var(--ink); }
+
+.opt {
+  flex: 1 1 300px; min-height: 220px; padding: 32px; border-radius: 32px; border: 2.5px solid var(--ink);
+  background: #fff; color: var(--ink); text-align: left; cursor: pointer;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+}
+.cards.three .opt { flex-basis: 260px; }
+.opt[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.opt .top { width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.opt .name { font-weight: 600; }
+.opt .name small { font-size: 14px; font-weight: 400; color: var(--muted); }
+.opt[aria-pressed="true"] .name small { color: var(--soft); }
+.opt .tag { padding: 4px 12px; border-radius: 999px; background: var(--line); color: var(--ink); font-size: 14px; font-weight: 600; }
+.opt[aria-pressed="true"] .tag { background: var(--lime); }
+.opt .price { font-family: var(--font-display); font-weight: 800; font-size: 48px; line-height: 1; }
+.opt .price small { font-family: var(--font-body); font-weight: 600; font-size: 22px; }
+.opt .desc { color: var(--muted); }
+.opt[aria-pressed="true"] .desc { color: var(--soft); }
+
+.seg { display: flex; padding: 4px; border-radius: 999px; border: 2px solid var(--ink); gap: 4px; }
+.seg button { min-height: 44px; padding: 8px 18px; border: none; border-radius: 999px; background: #fff; color: var(--ink); font-weight: 600; font-size: 16px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+
+/* ---- Add-ons ----------------------------------------------------------- */
+.addons { background: var(--ink); color: #fff; }
+.addons .wrap { display: flex; flex-direction: column; gap: 48px; }
+.addons .lead { color: var(--soft); }
+.addon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.opt.addon { flex: none; min-height: 0; padding: 28px; border-radius: 24px; border-color: var(--panel); background: var(--panel); color: #fff; gap: 8px; }
+.opt.addon .top .name { font-family: var(--font-display); font-weight: 800; font-size: 26px; }
+.opt.addon .desc { color: var(--soft); }
+.opt.addon strong { color: var(--lime); }
+.opt.addon[aria-pressed="true"] { background: #fff; color: var(--ink); border-color: var(--lime); }
+.opt.addon[aria-pressed="true"] .desc { color: var(--muted); }
+.opt.addon[aria-pressed="true"] strong { color: var(--ink); }
+.addon-quote { padding: 28px; border-radius: 24px; background: var(--panel); display: flex; flex-direction: column; gap: 8px; }
+.addon-quote h3 { font-size: 26px; }
+.addon-quote p { color: var(--soft); }
+.addon-quote a { color: var(--lime); font-weight: 600; }
+
+/* ---- FAQ --------------------------------------------------------------- */
+.faq { display: flex; flex-wrap: wrap; gap: 56px; }
+.faq > h2 { flex: 1 1 320px; }
+.faq-list { flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column; border-bottom: 2px solid var(--ink); }
+.faq-item { padding: 28px 0; border-top: 2px solid var(--ink); display: flex; flex-direction: column; gap: 10px; }
+.faq-item h3 { font-size: 26px; }
+.faq-item p { color: var(--muted); }
+
+/* ---- Contact + footer -------------------------------------------------- */
+.contact { background: var(--lime); }
+.contact .wrap { display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; }
+.contact h2 { font-size: clamp(48px, 9vw, 120px); line-height: .92; letter-spacing: -.04em; max-width: 1000px; }
+.contact p { font-size: 22px; max-width: 620px; }
+.site-footer { padding-top: 32px; padding-bottom: 160px; /* room for the floating order bar */
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 16px; }
+
+/* ---- Floating order bar ------------------------------------------------ */
+.order-bar {
+  position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 50;
+  width: calc(100% - 32px); max-width: 1100px; padding: 14px 14px 14px 24px; border-radius: 28px;
+  background: var(--ink); color: #fff; box-shadow: 0 12px 40px rgba(14, 14, 16, .35);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px;
+}
+.order-bar .summary { flex: 999 1 240px; min-width: 0; display: flex; flex-direction: column; }
+.order-bar .summary strong { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.order-bar .status { font-size: 15px; color: var(--lime); }
+.order-bar .stat { flex: 1 1 auto; display: flex; flex-direction: column; align-items: flex-start; }
+.order-bar .stat small { font-size: 14px; color: var(--soft); }
+.order-bar .stat .today { font-family: var(--font-display); font-weight: 800; font-size: 28px; line-height: 1; }
+.order-bar .stat .then { font-weight: 600; }
+.checkout-btn { flex: 0 0 auto; min-height: 52px; padding: 12px 28px; border: none; border-radius: 999px; font-weight: 600; font-size: 18px; background: var(--lime); color: var(--ink); cursor: pointer; }
+.checkout-btn:disabled { background: #3A3A42; color: #B9B9C2; cursor: not-allowed; }
+
+/* ---- Checkout dialog --------------------------------------------------- */
+dialog.checkout { width: calc(100% - 32px); max-width: 640px; max-height: calc(100vh - 32px); padding: 0; border: none; border-radius: 28px; background: #fff; color: var(--ink); }
+dialog.checkout::backdrop { background: rgba(14, 14, 16, .6); }
+.checkout-inner { padding: 28px; display: flex; flex-direction: column; gap: 18px; }
+.checkout-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.checkout-head h2 { font-size: 30px; line-height: 1.05; }
+.close-btn { width: 44px; height: 44px; flex: none; border-radius: 50%; border: 2px solid var(--ink); background: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.lines { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
+.lines li { padding: 12px 0; border-bottom: 1.5px solid var(--line); display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.lines .label { display: flex; flex-direction: column; font-weight: 600; }
+.lines .label small { font-size: 14px; font-weight: 400; color: var(--muted); }
+.lines .amt { font-weight: 600; white-space: nowrap; }
+.totals { padding: 16px 18px; border-radius: 16px; background: var(--lavender); display: flex; flex-direction: column; gap: 6px; }
+.totals div { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); }
+.totals div.strong { font-weight: 600; font-size: 19px; color: var(--ink); }
+.checkout-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.checkout-fields .f { display: flex; flex-direction: column; gap: 6px; }
+.checkout-fields label { font-weight: 600; font-size: 15px; }
+.checkout-fields label span { font-weight: 400; color: var(--muted); }
+.pay-btn { min-height: 58px; padding: 14px 28px; border: none; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 600; font-size: 19px; cursor: pointer; }
+.done { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.done .badge { padding: 6px 14px; border-radius: 999px; background: var(--lime); font-weight: 600; font-size: 14px; }
+.done p.big { font-size: 19px; }
+.done p.muted { color: var(--muted); }
+.checkout-form { display: flex; flex-direction: column; gap: 18px; margin: 0; }
+
+@media (max-width: 640px) {
+  .section-pad { padding-top: 80px; padding-bottom: 80px; }
+  .paths { padding-top: 80px; }
+  .path { padding: 32px; min-height: 300px; }
+  .queue-item.active { transform: none; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="site-header wrap">
+  <a class="logo" href="#top">Handled</a>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero wrap">
+    <p class="pill pill-lime">Design and websites for small businesses</p>
+    <h1>Your design and your website. Handled.</h1>
+    <p class="sub">A design subscription for menus, signs, posts and everything else your business needs made. Need a website too? We build, host and keep that current as well.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#design">I need ongoing design</a>
+      <a class="btn btn-outline" href="#web">I need a website</a>
+    </div>
+  </section>
+
+  <!-- Made for -->
+  <section class="strip" aria-label="Who it is for">
+    <div class="wrap">
+      <strong>Made for</strong>
+      <span class="pill">Restaurants</span>
+      <span class="pill">Cafés</span>
+      <span class="pill">Salons</span>
+      <span class="pill">Boutiques</span>
+      <span class="pill">Gyms and studios</span>
+      <span class="pill">Home services</span>
+      <span class="pill">Breweries</span>
+    </div>
+  </section>
+
+  <!-- Two paths -->
+  <section class="paths wrap" aria-label="Choose a path">
+    <a class="path path-design" href="#design">
+      <span class="badge">Handled Design</span>
+      <span>
+        <span class="title">A designer on call, without the hire.</span>
+        <span class="desc">Unlimited requests, delivered one at a time. From $599 a month.</span>
+      </span>
+    </a>
+    <a class="path path-web" href="#web">
+      <span class="badge">Handled Web</span>
+      <span>
+        <span class="title">A website you never have to touch.</span>
+        <span class="desc">We design it, host it and make your updates. From $29 a month.</span>
+      </span>
+    </a>
+  </section>
+
+  <!-- Design -->
+  <section id="design" class="wrap section-pad split">
+    <div class="split-main">
+      <p class="eyebrow">Handled Design</p>
+      <h2 class="h2-lg">Ask for anything. Get it back in days.</h2>
+      <p class="body">Add as many requests as you like. We work through them in the order you choose, and most pieces come back in two to three business days. Pause in slow months.</p>
+      <div class="chips">
+        <span class="chip">Menus</span>
+        <span class="chip">Signs and posters</span>
+        <span class="chip">Social posts</span>
+        <span class="chip">Brand and logo</span>
+        <span class="chip">Flyers and cards</span>
+        <span class="chip">Packaging</span>
+        <span class="chip">Website redesigns</span>
+        <span class="chip">Photography</span>
+        <span class="chip">App and product design</span>
+      </div>
+    </div>
+    <div class="queue" aria-hidden="true">
+      <div class="queue-item done"><span>Fall menu, print</span><span class="state">Delivered</span></div>
+      <div class="queue-item active"><span>Holiday window poster</span><span class="state">In progress</span></div>
+      <div class="queue-item next"><span>Six Instagram posts</span><span class="state">Up next</span></div>
+      <div class="queue-item later"><span>Gift card design</span><span class="state">Queued</span></div>
+    </div>
+  </section>
+
+  <!-- Web + instant preview -->
+  <section id="web" class="web-section">
+    <div class="wrap section-pad">
+      <div class="split">
+        <div class="phone-art" aria-hidden="true">
+          <div class="phone">
+            <span class="big">Open today until 9</span>
+            <span class="block"></span>
+            <span class="row" style="background: var(--lime); color: var(--ink)">Call now</span>
+            <span class="row" style="border: 2px solid #fff">Get directions</span>
+            <span class="row" style="background: #2A2A30">See the menu</span>
+          </div>
+        </div>
+        <div class="split-main">
+          <p class="eyebrow">Handled Web</p>
+          <h2 class="h2-lg">See your new site before you commit.</h2>
+          <p class="body">Enter your current site for an instant preview in our style. Add a $10 custom preview built from your real content, credited toward your setup fee. We launch in about two weeks, then host it and keep it current.</p>
+          <ul class="checks">
+            <li><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E0E10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Designed for phones first</span></li>
+            <li><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E0E10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Set up so search engines and AI assistants can read your hours, menu and location</span></li>
+            <li><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E0E10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Send changes to one email address and we take care of them</span></li>
+            <li><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E0E10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Your domain and content stay yours</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Instant site preview -->
+      <div class="preview-card" id="site-preview">
+        <!-- Step 1: enter a website -->
+        <form id="preview-form" novalidate>
+          <label class="card-title" for="preview-url">See your site, redesigned</label>
+          <div class="field-row">
+            <input class="input input-pill preview-url" id="preview-url" type="text" inputmode="url" autocomplete="url" placeholder="yourbusiness.com">
+            <button class="btn-sm" type="submit">Show my preview</button>
+          </div>
+          <p class="error" id="preview-error" role="alert" hidden></p>
+          <p class="note">Instant and free. Like the direction? Order a $10 custom preview, credited toward your purchase.</p>
+        </form>
+
+        <!-- Step 2: the preview -->
+        <div id="preview-result" hidden style="display:flex; flex-direction:column; gap:16px">
+          <div class="preview-head">
+            <h3><span data-bind="business">Your Business</span>, handled.</h3>
+            <button class="btn-ghost" type="button" id="preview-back">Change website</button>
+          </div>
+          <div class="preview-controls">
+            <div class="biz">
+              <label for="preview-biz">Business name</label>
+              <input class="input" id="preview-biz" type="text" autocomplete="organization">
+            </div>
+            <div class="templates" role="group" aria-label="Template style" id="templates"></div>
+          </div>
+
+          <div class="mock" id="mock" role="img" aria-label="Preview of your site on a laptop and a phone">
+            <div class="laptop">
+              <div class="bar">
+                <span class="dot" style="background:#FF6B4A"></span><span class="dot" style="background:#F4C542"></span><span class="dot" style="background:#7BC67E"></span>
+                <span class="addr" data-bind="url"></span>
+              </div>
+              <div class="page">
+                <div class="nav">
+                  <span class="name" data-bind="business">Your Business</span>
+                  <span class="links"><span>Menu</span><span>Hours</span><span>Visit</span></span>
+                </div>
+                <div class="hero-row">
+                  <div class="hero-copy">
+                    <span class="big">Welcome to <span data-bind="business">Your Business</span></span>
+                    <span class="small">Your hours, menu and story, clear on every screen.</span>
+                    <span class="ctas"><span class="cta1">Call now</span><span class="cta2">Get directions</span></span>
+                  </div>
+                  <div class="hero-img"></div>
+                </div>
+                <div class="tiles"><span></span><span></span><span></span></div>
+              </div>
+            </div>
+            <div class="handset">
+              <span class="name" data-bind="business">Your Business</span>
+              <span class="big">Open today</span>
+              <span class="img"></span>
+              <span class="b b1">Call now</span>
+              <span class="b b2">See the menu</span>
+              <span class="b b3">Get directions</span>
+            </div>
+          </div>
+
+          <p class="note">An instant template preview with sample text. Your $10 custom preview is designed from your real menu, hours and photos, and the $10 is credited toward your purchase.</p>
+          <button class="btn-sm" type="button" id="preview-add" style="align-self:flex-start">Add a $10 custom preview to my order</button>
+          <p class="added-note" id="preview-added" role="status" hidden>Custom preview added to your order. Pick your options below.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing (selectable) -->
+  <section id="pricing" class="wrap section-pad">
+    <div style="display:flex; flex-direction:column; gap:16px">
+      <h2 class="h2-xl">Pick what you need.</h2>
+      <p class="lead">Choose a design plan, a website plan, or both. Your total follows you at the bottom of the page. Every plan is month to month.</p>
+    </div>
+
+    <div class="group">
+      <div class="group-head">
+        <h3>1. Design plans</h3>
+        <span style="color: var(--muted)">Unlimited requests. Pause anytime. Billing starts today.</span>
+      </div>
+      <div class="cards">
+        <button class="opt" type="button" data-group="design" data-value="essentials" aria-pressed="false">
+          <span class="top"><span class="name">Essentials</span><span class="tag" data-off="Select" data-on="Selected">Select</span></span>
+          <span class="price">$599<small> / month</small></span>
+          <span class="desc">One request in progress at a time. Print, social, menus, signs, packaging and website redesigns.</span>
+        </button>
+        <button class="opt" type="button" data-group="design" data-value="studio" aria-pressed="false">
+          <span class="top"><span class="name">Studio <small>· Most complete</small></span><span class="tag" data-off="Select" data-on="Selected">Select</span></span>
+          <span class="price">$1,199<small> / month</small></span>
+          <span class="desc">Two requests at a time, a half-day photo shoot each quarter, brand and app design, and search upkeep.</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="group">
+      <div class="group-head center">
+        <h3>2. Website plans</h3>
+        <div class="seg" role="group" aria-label="Billing period for website plans">
+          <button type="button" data-group="billing" data-value="monthly" aria-pressed="true">Monthly</button>
+          <button type="button" data-group="billing" data-value="yearly" aria-pressed="false">Yearly, 2 months free</button>
+        </div>
+      </div>
+      <p class="callout callout-lime" id="note-design-hosting" hidden>With a design plan, Hosting is free and your site updates run through your design requests.</p>
+      <div class="cards three">
+        <button class="opt" type="button" data-group="web" data-value="hosting" aria-pressed="false">
+          <span class="top"><span class="name">Hosting</span><span class="tag" data-off="Select" data-on="Selected">Select</span></span>
+          <span class="price"><span id="price-hosting">$29</span><small id="unit-hosting"> / month</small></span>
+          <span class="desc">We host it and keep it secure. Changes are $75 per request.</span>
+        </button>
+        <button class="opt" type="button" data-group="web" data-value="managed" aria-pressed="false">
+          <span class="top"><span class="name">Managed</span><span class="tag" data-off="Select" data-on="Selected">Select</span></span>
+          <span class="price"><span id="price-managed">$59</span><small class="unit"> / month</small></span>
+          <span class="desc">Hosting plus one content change request a month, done for you.</span>
+        </button>
+        <button class="opt" type="button" data-group="web" data-value="white" aria-pressed="false">
+          <span class="top"><span class="name">White-glove</span><span class="tag" data-off="Select" data-on="Selected">Select</span></span>
+          <span class="price"><span id="price-white">$129</span><small class="unit"> / month</small></span>
+          <span class="desc">Up to five requests a month, next-business-day turnaround and small design tweaks.</span>
+        </button>
+      </div>
+      <p style="color: var(--muted); font-size: 16px">A change request is content only (text, hours, menu items, photos), up to 30 minutes, with no rollover. Extra requests are $75 each. Website plans start on launch day.</p>
+    </div>
+
+    <div class="group" id="setup-group" hidden>
+      <h3 style="font-size:32px">3. Website setup</h3>
+      <div class="cards">
+        <button class="opt" type="button" data-group="setup" data-value="asis" aria-pressed="false" style="min-height:200px">
+          <span class="top"><span class="name">As is</span><span class="tag" data-off="Select" data-on="Selected">Select</span></span>
+          <span class="price">$495<small> one time</small></span>
+          <span class="desc">We launch your preview design as it is, with your content moved over and your domain switched.</span>
+        </button>
+        <button class="opt" type="button" data-group="setup" data-value="custom" aria-pressed="false" style="min-height:200px">
+          <span class="top"><span class="name">Customized</span><span class="tag" data-off="Select" data-on="Selected">Select</span></span>
+          <span class="price">$1,500<small> one time</small></span>
+          <span class="desc">Deeper changes to layout, pages and features before launch, shaped around how your business works.</span>
+        </button>
+      </div>
+    </div>
+    <p class="callout callout-line" id="note-no-setup" hidden>No setup fee: with a design plan, your website redesign is handled as a design request.</p>
+  </section>
+
+  <!-- Add-ons -->
+  <section class="addons">
+    <div class="wrap section-pad">
+      <div style="display:flex; flex-direction:column; gap:16px">
+        <h2 class="h2-xl">Add-ons, when you want them.</h2>
+        <p class="lead">Work with any plan. Nothing here is required. Starting prices are confirmed before work begins.</p>
+      </div>
+      <div class="addon-grid">
+        <button class="opt addon" type="button" data-group="add" data-value="photo" aria-pressed="false">
+          <span class="top"><span class="name">Photo shoots</span><span class="tag" data-off="Add" data-on="Added">Add</span></span>
+          <span class="desc">Food, space and team photos from local photographers.</span>
+          <strong>From $750</strong>
+        </button>
+        <button class="opt addon" type="button" data-group="add" data-value="search" aria-pressed="false">
+          <span class="top"><span class="name">Handled Search</span><span class="tag" data-off="Add" data-on="Added">Add</span></span>
+          <span class="desc">Google profile, listings and question-and-answer content kept accurate for search and AI assistants.</span>
+          <strong id="search-price">$349 setup, then $99 / month</strong>
+        </button>
+        <div class="addon-quote">
+          <h3>Apps and custom builds</h3>
+          <p>Loyalty apps, booking flows and customer tools, built to order.</p>
+          <a href="mailto:hello@handled.co">Ask for a quote</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="wrap section-pad faq">
+    <h2 class="h2-lg">Fair questions.</h2>
+    <div class="faq-list">
+      <div class="faq-item"><h3>Which should I start with?</h3><p>If you are constantly needing menus, signs and posts made, start with a design plan. If your website is the main problem, start with Handled Web. Not sure? Book a call and we will tell you honestly.</p></div>
+      <div class="faq-item"><h3>How does the $10 credit work?</h3><p>A custom preview is $10. It comes off your setup fee when you launch, or off your first month if you join a design plan. If you do not go ahead, the $10 is all you pay.</p></div>
+      <div class="faq-item"><h3>Can I move between plans?</h3><p>Yes. Plans are month to month, so you can upgrade, downgrade or switch at your next billing date.</p></div>
+      <div class="faq-item"><h3>Who owns my designs and website?</h3><p>You do: every file we make, including editable originals, plus your domain and content.</p></div>
+      <div class="faq-item"><h3>Will I show up on Google and in AI answers?</h3><p>Every site we build is set up so search engines and AI assistants can read your details. Nobody can promise a ranking, but the groundwork is done right.</p></div>
+      <div class="faq-item"><h3>How do I cancel?</h3><p>Give 30 days of notice. Design plans can also pause instead, and your files and domain are yours either way.</p></div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <div class="wrap section-pad">
+      <h2>What is on your list?</h2>
+      <p>Pick your plans above and check out from the bar below, or email us first with questions.</p>
+      <a class="btn btn-dark" href="mailto:hello@handled.co">Email hello@handled.co</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer wrap">
+  <span>Handled · Design and websites for small businesses</span>
+  <span>Designed and built by Ethan</span>
+</footer>
+
+<!-- Floating order bar -->
+<div class="order-bar" role="region" aria-label="Your order">
+  <div class="summary">
+    <strong id="bar-summary">Build your order</strong>
+    <span class="status" id="bar-status">Pick your options on the page</span>
+  </div>
+  <div class="stat"><small>Due today</small><span class="today" id="bar-today">$0</span></div>
+  <div class="stat" id="bar-then-wrap" hidden><small>Then</small><span class="then" id="bar-then"></span></div>
+  <button class="checkout-btn" type="button" id="open-checkout" disabled>Checkout</button>
+</div>
+
+<!-- Checkout dialog -->
+<dialog class="checkout" id="checkout" aria-labelledby="checkout-title">
+  <div class="checkout-inner">
+    <div class="checkout-head">
+      <h2 id="checkout-title">Checkout</h2>
+      <button class="close-btn" type="button" id="close-checkout" aria-label="Close checkout">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#0E0E10" stroke-width="2.5" stroke-linecap="round"><path d="M3 3l12 12M15 3L3 15"/></svg>
+      </button>
+    </div>
+
+    <form class="checkout-form" id="checkout-form" novalidate>
+      <ul class="lines" id="co-lines"></ul>
+      <div class="totals">
+        <div class="strong"><span>Due today</span><span id="co-today"></span></div>
+        <div id="co-later-row" hidden><span>Due when you approve and launch</span><span id="co-later"></span></div>
+        <div id="co-then-row" hidden><span>Then</span><span id="co-then"></span></div>
+      </div>
+      <div class="checkout-fields">
+        <div class="f"><label for="f-name">Your name</label><input class="input" id="f-name" type="text" autocomplete="name"></div>
+        <div class="f"><label for="f-business">Business name</label><input class="input" id="f-business" type="text" autocomplete="organization"></div>
+        <div class="f"><label for="f-email">Email</label><input class="input" id="f-email" type="email" autocomplete="email"></div>
+        <div class="f"><label for="f-phone">Phone <span>(optional)</span></label><input class="input" id="f-phone" type="tel" autocomplete="tel"></div>
+        <div class="f"><label for="f-website">Current website <span>(if you have one)</span></label><input class="input" id="f-website" type="text" inputmode="url" autocomplete="url"></div>
+        <div class="f"><label for="f-domain">Do you control your domain?</label>
+          <select class="input" id="f-domain">
+            <option value="">Choose one</option>
+            <option value="yes">Yes, I have the login</option>
+            <option value="no">No, someone else set it up</option>
+            <option value="unsure">Not sure</option>
+            <option value="none">I do not have one yet</option>
+          </select>
+        </div>
+      </div>
+      <p class="error" id="co-error" role="alert" hidden></p>
+      <button class="pay-btn" type="submit" id="co-pay">Pay today</button>
+      <p class="note" style="font-size:14px">Secure checkout. You get a receipt by email, and you can manage your card and invoices anytime. Plans are month to month.</p>
+    </form>
+
+    <div class="done" id="co-done" role="status" hidden>
+      <span class="badge">Order received</span>
+      <p class="big">Thanks, <span id="co-done-name"></span>. A receipt is on its way to <strong id="co-done-email"></strong>.</p>
+      <p class="muted">Next, you get one short intake form for your logo, hours, menu and photos. If you ordered a custom preview, it arrives by email, and the $10 comes off your purchase when you go ahead.</p>
+      <button class="btn-ghost" type="button" id="co-back" style="min-height:48px; font-size:16px; padding:10px 22px">Back to the page</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ======================================================================
+     CONFIG: change these first
+     ====================================================================== */
+  var CONFIG = {
+    // Where "Ask for a quote" and the contact button point (update the mailto links in the HTML too).
+    contactEmail: 'hello@handled.co',
+    // Called when someone submits the checkout form. Replace the body with a
+    // Stripe Checkout redirect or a fetch() to your backend / form service.
+    // `order` holds everything: items, totals, contact details, site, template.
+    submitOrder: function (order) {
+      console.log('Order submitted (no backend connected yet):', order);
+      return Promise.resolve({ ok: true });
+    }
+  };
+
+  /* ======================================================================
+     PRICING: one place to change prices
+     ====================================================================== */
+  var DESIGN = { essentials: { label: 'Essentials design plan', price: 599 }, studio: { label: 'Studio design plan', price: 1199 } };
+  var WEB    = { hosting: { label: 'Hosting', price: 29 }, managed: { label: 'Managed website plan', price: 59 }, white: { label: 'White-glove website plan', price: 129 } };
+  var SETUP  = { asis: { label: 'As is website setup', price: 495 }, custom: { label: 'Customized website setup', price: 1500 } };
+  var PHOTO_FROM = 750, SEARCH_SETUP = 349, SEARCH_MONTHLY = 99, PREVIEW_FEE = 10, YEARLY_MULTIPLIER = 10; // yearly = 2 months free
+
+  /* ======================================================================
+     STATE
+     ====================================================================== */
+  var state = { design: null, web: null, setup: null, billing: 'monthly', adds: {}, preview: false, site: '', business: '' };
+  var lastOrder = null;
+
+  function $(id) { return document.getElementById(id); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function fmt(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+
+  /* ======================================================================
+     ORDER MATH
+     ====================================================================== */
+  function computeOrder() {
+    var s = state, yearly = s.billing === 'yearly', mult = yearly ? YEARLY_MULTIPLIER : 1, adds = s.adds;
+    var design = DESIGN[s.design], web = WEB[s.web], studio = s.design === 'studio';
+    var setup = !design && web ? SETUP[s.setup] : null;
+    var freeHosting = !!design && s.web === 'hosting';
+    var launchFlow = !!web && !design;
+    var period = yearly ? 'per year, from launch' : 'per month, from launch';
+    var oneWhen = s.preview && launchFlow ? 'when you approve and launch' : 'today';
+    var items = [], oneTime = 0, webRecurring = 0, planRecurring = 0, upkeepMonthly = 0, designM = design ? design.price : 0;
+
+    if (design) items.push({ label: design.label, when: 'per month, starting today', price: fmt(design.price) });
+    if (web) {
+      if (freeHosting) items.push({ label: 'Hosting', when: 'free while you are a design member', price: '$0' });
+      else { webRecurring += web.price; planRecurring = web.price; items.push({ label: web.label, when: period, price: fmt(web.price * mult) }); }
+    }
+    if (design && web) items.push({ label: 'Website redesign', when: 'handled as a design request', price: '$0' });
+    if (setup) { oneTime += setup.price; items.push({ label: setup.label, when: oneWhen, price: fmt(setup.price) }); }
+    if (s.preview) items.push({ label: 'Custom website preview' + (s.site ? ' for ' + s.site : ''), when: 'today', price: fmt(PREVIEW_FEE) });
+    if (adds.photo) { oneTime += PHOTO_FROM; items.push({ label: 'Photo shoot (starting price)', when: oneWhen, price: fmt(PHOTO_FROM) }); }
+    if (adds.search) {
+      oneTime += SEARCH_SETUP;
+      items.push({ label: 'Handled Search setup', when: oneWhen, price: fmt(SEARCH_SETUP) });
+      if (studio) items.push({ label: 'Handled Search upkeep', when: 'included with Studio', price: '$0' });
+      else { webRecurring += SEARCH_MONTHLY; upkeepMonthly = SEARCH_MONTHLY; items.push({ label: 'Handled Search upkeep', when: launchFlow ? period : 'per month', price: fmt(launchFlow ? SEARCH_MONTHLY * mult : SEARCH_MONTHLY) }); }
+    }
+
+    // The $10 preview is credited toward the final purchase.
+    var today, later = 0, credit = 0;
+    if (s.preview && launchFlow) {
+      credit = oneTime > 0 ? PREVIEW_FEE : 0;
+      today = PREVIEW_FEE;
+      later = Math.max(0, oneTime - credit);
+      if (credit) items.push({ label: 'Preview credit', when: 'when you approve and launch', price: '−' + fmt(PREVIEW_FEE) });
+    } else {
+      credit = s.preview && (design || oneTime > 0) ? PREVIEW_FEE : 0;
+      today = designM + oneTime + (s.preview ? PREVIEW_FEE : 0) - credit;
+      if (credit) items.push({ label: 'Preview credit', when: design ? 'applied to your first month' : 'applied today', price: '−' + fmt(PREVIEW_FEE) });
+    }
+
+    var rec = [];
+    if (designM) rec.push(fmt(designM) + ' / month');
+    if (webRecurring) {
+      if (launchFlow) rec.push(fmt(webRecurring * mult) + (yearly ? ' / year' : ' / month') + ' from launch');
+      else {
+        // With a design plan the website plan still follows the billing toggle; search upkeep stays monthly.
+        if (planRecurring) rec.push(fmt(planRecurring * mult) + (yearly ? ' / year from launch' : ' / month'));
+        if (upkeepMonthly) rec.push(fmt(upkeepMonthly) + ' / month');
+      }
+    }
+
+    var ready = !!s.preview || !!design || (!!web && !!setup);
+    var missing = '';
+    if (!ready) missing = web && !setup ? 'Choose a setup option for your website' : 'Choose a design or website plan, or start with a $10 preview';
+
+    var parts = [];
+    if (design) parts.push(design.label.replace(' design plan', ''));
+    if (web) parts.push(freeHosting ? 'Free hosting' : web.label.replace(' website plan', ''));
+    if (setup) parts.push(setup.label.replace(' website setup', ' setup'));
+    if (s.preview) parts.push('$10 preview');
+    var extras = (adds.photo ? 1 : 0) + (adds.search ? 1 : 0);
+    if (extras) parts.push(extras + (extras === 1 ? ' add-on' : ' add-ons'));
+
+    return {
+      items: items, today: fmt(today), later: later ? fmt(later) : '', recurring: rec.join(' + '),
+      ready: ready, missing: missing, summary: parts.join(' · '),
+      site: s.site, business: s.business,
+      selection: { design: s.design, web: s.web, setup: s.setup, billing: s.billing, adds: Object.assign({}, adds), preview: s.preview },
+      flags: { studio: studio, designPicked: !!design, showSetup: !!web && !design, redesignIncluded: !!web && !!design, yearly: yearly }
+    };
+  }
+
+  /* ======================================================================
+     RENDER: sync the page to state
+     ====================================================================== */
+  function render() {
+    var o = computeOrder(), f = o.flags, mult = f.yearly ? YEARLY_MULTIPLIER : 1;
+    lastOrder = o;
+
+    // Option buttons
+    $$('[data-group]').forEach(function (b) {
+      var g = b.getAttribute('data-group'), v = b.getAttribute('data-value'), on;
+      if (g === 'add') on = !!state.adds[v];
+      else on = state[g] === v;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var tag = b.querySelector('.tag');
+      if (tag) tag.textContent = tag.getAttribute(on ? 'data-on' : 'data-off');
+    });
+
+    // Prices that depend on billing / design choice
+    var unit = f.yearly ? ' / year' : ' / month';
+    $('price-hosting').textContent = f.designPicked ? 'Free' : fmt(WEB.hosting.price * mult);
+    $('unit-hosting').textContent = f.designPicked ? ' with design' : unit;
+    $('price-managed').textContent = fmt(WEB.managed.price * mult);
+    $('price-white').textContent = fmt(WEB.white.price * mult);
+    $$('.unit').forEach(function (u) { u.textContent = unit; });
+    $('search-price').textContent = f.studio ? '$349 setup, upkeep included with Studio' : '$349 setup, then $99 / month';
+
+    // Conditional notes and groups
+    $('note-design-hosting').hidden = !f.designPicked;
+    $('setup-group').hidden = !f.showSetup;
+    $('note-no-setup').hidden = !f.redesignIncluded;
+
+    // Preview "added" state
+    $('preview-add').hidden = state.preview;
+    $('preview-added').hidden = !state.preview;
+
+    // Order bar
+    $('bar-summary').textContent = o.summary || 'Build your order';
+    $('bar-status').textContent = o.ready ? 'Ready to check out' : (o.missing || 'Pick your options on the page');
+    $('bar-today').textContent = o.today;
+    $('bar-then-wrap').hidden = !o.recurring;
+    $('bar-then').textContent = o.recurring;
+    $('open-checkout').disabled = !o.ready;
+  }
+
+  /* ======================================================================
+     OPTION CLICKS
+     ====================================================================== */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-group]');
+    if (!b) return;
+    var g = b.getAttribute('data-group'), v = b.getAttribute('data-value');
+    if (g === 'billing') state.billing = v;
+    else if (g === 'add') state.adds[v] = !state.adds[v];
+    else state[g] = state[g] === v ? null : v;   // click again to unselect
+    render();
+  });
+
+  /* ======================================================================
+     INSTANT SITE PREVIEW
+     ====================================================================== */
+  var TEMPLATES = [
+    { id: 'midnight', label: 'Midnight', swatch: '#0E0E10', bg: '#0E0E10', fg: '#FFFFFF', sub: '#D5D5DC', block: '#FF6B4A', tile: '#2A2A30', b1bg: '#C8F031', b1fg: '#0E0E10', b2: '#FFFFFF' },
+    { id: 'ember',    label: 'Ember',    swatch: '#FF6B4A', bg: '#FF6B4A', fg: '#0E0E10', sub: '#2A2A30', block: '#0E0E10', tile: '#FF8C70', b1bg: '#0E0E10', b1fg: '#FFFFFF', b2: '#0E0E10' },
+    { id: 'violet',   label: 'Violet',   swatch: 'var(--accent)', bg: 'var(--accent)', fg: '#FFFFFF', sub: '#E4E1FF', block: '#C8F031', tile: '#6A5CFF', b1bg: '#FFFFFF', b1fg: '#0E0E10', b2: '#FFFFFF' }
+  ];
+  var template = 'midnight';
+
+  function guessName(u) {
+    var host = u.replace(/^https?:\/\//i, '').replace(/^www\./i, '').split(/[\/?#]/)[0];
+    var base = host.split('.')[0] || '';
+    var words = base.split(/[-_]+/).filter(Boolean).map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); });
+    return words.join(' ') || 'Your Business';
+  }
+
+  function paintPreview() {
+    var shown = (state.business || '').trim() || 'Your Business';
+    $$('[data-bind="business"]').forEach(function (el) { el.textContent = shown; });
+    $$('[data-bind="url"]').forEach(function (el) { el.textContent = state.site; });
+    var t = TEMPLATES.filter(function (x) { return x.id === template; })[0];
+    var m = $('mock').style;
+    m.setProperty('--t-bg', t.bg); m.setProperty('--t-fg', t.fg); m.setProperty('--t-sub', t.sub);
+    m.setProperty('--t-block', t.block); m.setProperty('--t-tile', t.tile);
+    m.setProperty('--t-b1bg', t.b1bg); m.setProperty('--t-b1fg', t.b1fg); m.setProperty('--t-b2', t.b2);
+    $('mock').setAttribute('aria-label', 'Preview of ' + shown + ' in the ' + t.label + ' style, on a laptop and a phone');
+    $$('.tpl-btn').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-id') === template ? 'true' : 'false'); });
+  }
+
+  TEMPLATES.forEach(function (t) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'tpl-btn'; b.setAttribute('data-id', t.id); b.setAttribute('aria-pressed', 'false');
+    var sw = document.createElement('span'); sw.className = 'swatch'; sw.setAttribute('aria-hidden', 'true'); sw.style.background = t.swatch;
+    b.appendChild(sw); b.appendChild(document.createTextNode(t.label));
+    b.addEventListener('click', function () { template = t.id; paintPreview(); });
+    $('templates').appendChild(b);
+  });
+
+  function showStep(n) {
+    $('preview-form').hidden = n !== 1;
+    $('preview-result').hidden = n !== 2;
+    $('preview-result').style.display = n === 2 ? 'flex' : 'none';
+  }
+
+  $('preview-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var u = $('preview-url').value.trim();
+    var err = $('preview-error');
+    if (!/[a-z0-9-]+\.[a-z]{2,}/i.test(u)) {
+      err.textContent = 'Enter your current website address, like yourbusiness.com';
+      err.hidden = false;
+      return;
+    }
+    err.hidden = true;
+    state.site = u.replace(/^https?:\/\//i, '').replace(/\/$/, '');
+    state.business = guessName(state.site);
+    $('preview-biz').value = state.business;
+    paintPreview();
+    showStep(2);
+  });
+  $('preview-url').addEventListener('input', function () { $('preview-error').hidden = true; });
+  $('preview-biz').addEventListener('input', function (e) { state.business = e.target.value; paintPreview(); render(); });
+  $('preview-back').addEventListener('click', function () { showStep(1); $('preview-url').focus(); });
+
+  $('preview-add').addEventListener('click', function () {
+    state.preview = true;
+    render();
+    $('pricing').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  /* ======================================================================
+     CHECKOUT DIALOG
+     ====================================================================== */
+  var dlg = $('checkout');
+  var opener = null;
+
+  function openCheckout() {
+    var o = lastOrder;
+    if (!o || !o.ready) return;
+    opener = document.activeElement;
+
+    var ul = $('co-lines'); ul.textContent = '';
+    o.items.forEach(function (it) {
+      var li = document.createElement('li');
+      var left = document.createElement('span'); left.className = 'label';
+      left.appendChild(document.createTextNode(it.label));
+      var small = document.createElement('small'); small.textContent = it.when; left.appendChild(small);
+      var right = document.createElement('span'); right.className = 'amt'; right.textContent = it.price;
+      li.appendChild(left); li.appendChild(right); ul.appendChild(li);
+    });
+    $('co-today').textContent = o.today;
+    $('co-later-row').hidden = !o.later; $('co-later').textContent = o.later;
+    $('co-then-row').hidden = !o.recurring; $('co-then').textContent = o.recurring;
+    $('co-pay').textContent = 'Pay ' + o.today + ' today';
+
+    if (!$('f-website').value && o.site) $('f-website').value = o.site;
+    if (!$('f-business').value && o.business) $('f-business').value = o.business;
+
+    $('checkout-form').hidden = false; $('co-done').hidden = true; $('co-error').hidden = true;
+    $('checkout-title').textContent = 'Checkout';
+    if (!dlg.open) dlg.showModal();
+  }
+  function closeCheckout() { if (dlg.open) dlg.close(); if (opener && opener.focus) opener.focus(); }
+
+  $('open-checkout').addEventListener('click', openCheckout);
+  $('close-checkout').addEventListener('click', closeCheckout);
+  $('co-back').addEventListener('click', closeCheckout);
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) closeCheckout(); }); // click on backdrop
+
+  $('checkout-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var err = $('co-error');
+    var name = $('f-name').value.trim(), biz = $('f-business').value.trim(), email = $('f-email').value.trim();
+    if (!name || !biz || !email) { err.textContent = 'Please add your name, business name and email.'; err.hidden = false; return; }
+    if (!/^\S+@\S+\.\S+$/.test(email)) { err.textContent = 'That email address does not look right.'; err.hidden = false; return; }
+    err.hidden = true;
+
+    var order = Object.assign({}, lastOrder, {
+      template: template,
+      contact: { name: name, business: biz, email: email, phone: $('f-phone').value.trim(), website: $('f-website').value.trim(), domain: $('f-domain').value }
+    });
+    var btn = $('co-pay'); btn.disabled = true;
+    CONFIG.submitOrder(order).then(function () {
+      $('co-done-name').textContent = name;
+      $('co-done-email').textContent = email;
+      $('checkout-form').hidden = true; $('co-done').hidden = false;
+      $('checkout-title').textContent = 'You are all set';
+    }, function () {
+      err.textContent = 'Something went wrong sending your order. Please try again or email ' + CONFIG.contactEmail + '.';
+      err.hidden = false;
+    }).then(function () { btn.disabled = false; });
+  });
+
+  showStep(1);
+  paintPreview();
+  render();
+})();
+</script>
+</body>
+</html>
