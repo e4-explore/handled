@@ -1,9 +1,39 @@
-# Lola's Table redesign concept
+# Handled
 
-Unofficial redesign concept for lolastable.com, built as a pitch mockup. Not affiliated with the restaurant and not its live site.
+Hosts standalone website redesign concepts at handled.co. There is no home page:
+each redesign lives at its own path, and the site root returns a 404.
 
-- `index.html` is the whole site (single self-contained file).
-- Search indexing is turned off (`noindex` meta tag and `robots.txt`) so the concept doesn't show up in Google.
+| Path | Redesign |
+| --- | --- |
+| `/lolas-table/` | Lola's Table (unofficial concept for lolastable.com) |
+
+These are unofficial pitch mockups, not affiliated with the companies or their live sites.
+
+## Add a new redesign
+
+1. Pick a URL slug (lowercase, hyphens): e.g. `acme-coffee`.
+2. Create a folder with that name at the repo root and put the redesign's `index.html` in it:
+   ```
+   acme-coffee/
+     index.html
+     images/...      (optional; reference with relative paths like "images/hero.jpg")
+   ```
+3. Add `<meta name="robots" content="noindex, nofollow">` to its `<head>`.
+4. Commit and push. It goes live at `https://www.handled.co/acme-coffee/`.
+
+Each folder is fully separate: give every redesign its own CSS, JS and assets inside its
+folder so changes to one never affect another. Don't link between redesigns.
+
+## How the site is set up
+
+- Static files, no build step. Vercel serves each folder's `index.html` at `/<folder>/`.
+- `trailingSlash: true` in `vercel.json` redirects `/lolas-table` to `/lolas-table/`, so
+  relative asset paths inside a folder resolve correctly.
+- `404.html` is shown for the root and any unknown path; it lists no redesigns.
+- Search indexing is off everywhere: `robots.txt` disallows all, and `vercel.json` sends
+  an `X-Robots-Tag: noindex` header on every response.
 
 ## Deploy on Vercel
-Import this repo in Vercel with the framework preset set to "Other". No build step is needed.
+
+Import the repo in Vercel with the framework preset "Other" and no build command.
+Add `handled.co` and `www.handled.co` under Project → Settings → Domains.
