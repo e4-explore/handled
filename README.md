@@ -1,12 +1,14 @@
 # Handled
 
-Hosts standalone website redesign concepts at handled.co. There is no home page:
+Hosts standalone website redesign concepts. There is no home page:
 each redesign lives at its own path, and the site root returns a 404.
 
-| Path | Redesign |
-| --- | --- |
-| `/lolas-table/` | Lola's Table (unofficial concept for lolastable.com) |
-| `/upcellar/` | Up Cellar (unofficial concept, Bargersville IN) |
+**Live:** https://handled-co.vercel.app/ (custom domain `www.handled.co` not set up yet)
+
+| Path | Redesign | Live link |
+| --- | --- | --- |
+| `/lolas-table/` | Lola's Table (unofficial concept for lolastable.com) | https://handled-co.vercel.app/lolas-table/ |
+| `/upcellar/` | Up Cellar (unofficial concept, Bargersville IN) | https://handled-co.vercel.app/upcellar/ |
 
 These are unofficial pitch mockups, not affiliated with the companies or their live sites.
 
@@ -20,7 +22,8 @@ These are unofficial pitch mockups, not affiliated with the companies or their l
      images/...      (optional; reference with relative paths like "images/hero.jpg")
    ```
 3. Add `<meta name="robots" content="noindex, nofollow">` to its `<head>`.
-4. Commit and push. It goes live at `https://www.handled.co/acme-coffee/`.
+4. Add a row to the table above.
+5. Commit and push to `main`. It goes live at `https://handled-co.vercel.app/acme-coffee/`.
 
 Each folder is fully separate: give every redesign its own CSS, JS and assets inside its
 folder so changes to one never affect another. Don't link between redesigns.
@@ -37,4 +40,5 @@ folder so changes to one never affect another. Don't link between redesigns.
 ## Deploy on Vercel
 
 Import the repo in Vercel with the framework preset "Other" and no build command.
-Add `handled.co` and `www.handled.co` under Project → Settings → Domains.
+The project's Vercel address is `handled-co.vercel.app`. To use the custom domain, add
+`handled.co` and `www.handled.co` under Project → Settings → Domains.
