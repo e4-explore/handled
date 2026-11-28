@@ -263,10 +263,15 @@ p { margin: 0; }
 .contact .wrap { display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; }
 .contact h2 { font-size: clamp(48px, 9vw, 120px); line-height: .92; letter-spacing: -.04em; max-width: 1000px; }
 .contact p { font-size: 22px; max-width: 620px; }
-.site-footer { padding-top: 32px; padding-bottom: 160px; /* room for the floating order bar */
+.site-footer { padding-top: 32px; padding-bottom: 48px;
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 16px; }
 
 /* ---- Floating order bar ------------------------------------------------ */
+/* Hidden until the visitor selects something; body.has-order is set from JS. */
+body.has-order .site-footer { padding-bottom: 160px; /* room for the floating order bar */ }
+@keyframes bar-in { from { opacity: 0; transform: translate(-50%, 24px); } to { opacity: 1; transform: translate(-50%, 0); } }
+.order-bar:not([hidden]) { animation: bar-in .3s ease-out; }
+@media (prefers-reduced-motion: reduce) { .order-bar:not([hidden]) { animation: none; } }
 .order-bar {
   position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 50;
   width: calc(100% - 32px); max-width: 1100px; padding: 14px 14px 14px 24px; border-radius: 28px;
@@ -617,7 +622,7 @@ dialog.checkout::backdrop { background: rgba(14, 14, 16, .6); }
 </footer>
 
 <!-- Floating order bar -->
-<div class="order-bar" role="region" aria-label="Your order">
+<div class="order-bar" id="order-bar" role="region" aria-label="Your order" hidden>
   <div class="summary">
     <strong id="bar-summary">Build your order</strong>
     <span class="status" id="bar-status">Pick your options on the page</span>
@@ -820,7 +825,10 @@ dialog.checkout::backdrop { background: rgba(14, 14, 16, .6); }
     $('preview-add').hidden = state.preview;
     $('preview-added').hidden = !state.preview;
 
-    // Order bar
+    // Order bar: only shown once something is selected (the billing toggle alone doesn't count)
+    var hasSelection = !!(state.design || state.web || state.setup || state.preview || state.adds.photo || state.adds.search);
+    $('order-bar').hidden = !hasSelection;
+    document.body.classList.toggle('has-order', hasSelection);
     $('bar-summary').textContent = o.summary || 'Build your order';
     $('bar-status').textContent = o.ready ? 'Ready to check out' : (o.missing || 'Pick your options on the page');
     $('bar-today').textContent = o.today;
