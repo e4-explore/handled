@@ -6,6 +6,7 @@ each redesign lives at its own path, and the site root returns a 404.
 | Path | Redesign |
 | --- | --- |
 | `/lolas-table/` | Lola's Table (unofficial concept for lolastable.com) |
+| `/upcellar/` | Up Cellar (unofficial concept, Bargersville IN) |
 
 These are unofficial pitch mockups, not affiliated with the companies or their live sites.
 
