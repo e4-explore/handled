@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Up Cellar — Redesign Concept</title>
 <meta name="description" content="Up Cellar — elevated, approachable dining upstairs at 63 N Baldwin St in downtown Bargersville, Indiana. Seasonal cuisine, craft cocktails and a thoughtfully curated wine list.">
-<meta name="theme-color" content="#14262C">
+<meta name="theme-color" content="#0E0E0E">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/favicon.png">
@@ -19,8 +19,8 @@
   --blue-d:#46677A;        /* brand blue for text / buttons on light backgrounds */
   --sky:#A1BACA;           /* light blue: primary buttons and highlights on dark */
   --deep:#1F363D;          /* deep teal-blue: raised dark surfaces */
-  --night:#14262C;         /* darkest blue: header, footer, dark sections */
-  --black:#0E0E0E;         /* their near-black, used sparingly */
+  --night:#0E0E0E;         /* their near-black: header, footer, dark sections */
+  --slate:#1B1F22;         /* their dark slate: raised surfaces on black */
   --mist:#E9EFF2;          /* page background */
   --paper:#F7FAFB;         /* cards */
   --ink:#14232B;           /* text on light */
@@ -58,7 +58,7 @@ p.lead+p.lead{margin-top:14px}
 header{position:sticky;top:0;z-index:30;background:transparent;color:var(--on-dark);height:var(--bar)}
 header::before,header::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;transition:opacity .3s ease}
 header::before{background:var(--night)}
-header::after{background:linear-gradient(rgba(20,38,44,.92),rgba(20,38,44,0));opacity:0}
+header::after{background:linear-gradient(rgba(14,14,14,.92),rgba(14,14,14,0));opacity:0}
 /* the header floats over the top photo of every page until you scroll past it */
 body.photo-head header{margin-bottom:calc(var(--bar)*-1)}
 body.photo-head:not(.nav-solid) header::before{opacity:0}
@@ -78,7 +78,7 @@ nav.top a[aria-current=page]{opacity:1;border-color:var(--sky)}
 .hright{display:flex;align-items:center;gap:8px}
 .burger{width:44px;height:44px;border-radius:12px;border:1px solid rgba(243,246,248,.3);background:transparent;color:var(--on-dark);display:grid;place-items:center}
 .burger svg{width:22px;height:22px}
-header .burger{background:rgba(20,38,44,.85)}
+header .burger{background:rgba(14,14,14,.85)}
 .drawer{position:fixed;inset:0;z-index:50;background:var(--night);color:var(--on-dark);padding:20px 24px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow-y:auto}
 .drawer .dtop{display:flex;justify-content:space-between;align-items:center;height:44px}
 .drawer nav{margin-top:24px;display:grid}
@@ -100,7 +100,10 @@ header .btn{min-height:40px;padding:0 16px;font-size:12px}
 
 /* ---------- top photo: home hero and every page head ---------- */
 .hero,.pagehead{position:relative;overflow:hidden;color:var(--on-dark);
-  background:linear-gradient(rgba(20,38,44,.62),rgba(20,38,44,.9)),var(--img) center/cover,var(--night)}
+  /* the photo sits under at least 90% black so text over it always passes WCAG AA contrast */
+  background:linear-gradient(rgba(14,14,14,.9),rgba(14,14,14,.94)),var(--img) center/cover,var(--night)}
+.hero .eyebrow,.pagehead .eyebrow,.band.photo .eyebrow,.connect .eyebrow{color:#E3ECF1}
+.pagehead p.byline{color:#E3ECF1}
 .hero{--img:url(images/bar.jpg);padding:calc(var(--bar) + 12px) 0 56px}
 h1.hlogo{margin:0 0 26px;line-height:0}
 h1.hlogo img{height:clamp(200px,52vw,280px);width:auto}
@@ -111,7 +114,7 @@ h1.hlogo img{height:clamp(200px,52vw,280px);width:auto}
 .pagehead{padding:calc(var(--bar) + 48px) 0 44px}
 .pagehead h2.big{margin-bottom:10px}
 .pagehead p{opacity:.9;max-width:52ch;font-size:17px}
-.pagehead p.byline{font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-top:14px;color:var(--sky);opacity:1}
+.pagehead p.byline{font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-top:14px;opacity:1}
 /* Menu: the photo runs behind the Dinner / Drinks / Specials tabs too (tabs row is 56px tall) */
 .pagehead.under-tabs{padding-bottom:calc(36px + 56px)}
 
@@ -127,20 +130,31 @@ h1.hlogo img{height:clamp(200px,52vw,280px);width:auto}
 section{padding:64px 0 0}
 section.dark{background:var(--night);color:var(--on-dark);padding:64px 0;margin-top:64px}
 section.dark + section.dark{margin-top:0}
-section.deep{background:var(--deep);color:var(--on-dark);padding:64px 0;margin-top:64px}
+section.deep{background:var(--slate);color:var(--on-dark);padding:64px 0;margin-top:64px}
 .center{text-align:center}
 .center p.lead{margin-left:auto;margin-right:auto}
 
 /* home: three circle features (their layout) */
-.feats{display:grid;gap:28px;margin-top:36px}
-.feat{text-align:center}
-.feat img{width:min(220px,62vw);aspect-ratio:1;object-fit:cover;border-radius:50%;margin:0 auto 18px;border:4px solid var(--paper);box-shadow:0 0 0 1px var(--line)}
-.feat h3{font-weight:600;font-size:15px;letter-spacing:.14em;text-transform:uppercase;padding-top:14px;border-top:2px solid var(--sky);display:inline-block}
-.feat p{color:var(--muted);font-size:15px;max-width:30ch;margin:10px auto 0;font-style:italic}
+/* home: the three features as an auto-advancing carousel (swipe, dots, pause button) */
+.carousel{margin-top:34px}
+.ctrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ctrack::-webkit-scrollbar{display:none}
+@media (prefers-reduced-motion:reduce){.ctrack{scroll-behavior:auto}}
+.feat{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 8px}
+.feat img{width:min(230px,62vw);aspect-ratio:1;object-fit:cover;border-radius:50%;margin-bottom:20px;border:3px solid var(--sky)}
+.feat h3{font-weight:600;font-size:16px;letter-spacing:.16em;text-transform:uppercase;padding-top:14px;border-top:2px solid var(--sky)}
+.feat p{font-size:16px;max-width:34ch;margin:10px auto 0;font-style:italic;opacity:.85}
+.cctrl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:22px}
+.dots{display:flex;gap:4px}
+.dots button{width:28px;height:28px;border:0;background:transparent;display:grid;place-items:center;padding:0}
+.dots button::before{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid var(--sky);transition:background .2s}
+.dots button[aria-current=true]::before{background:var(--sky)}
+.cpause{width:36px;height:36px;border-radius:999px;border:1px solid rgba(243,246,248,.4);background:transparent;color:var(--on-dark);display:grid;place-items:center}
+.cpause svg{width:14px;height:14px}
 
 /* weekday features */
 .specials{display:grid;gap:12px;margin-top:26px}
-.spec{border-radius:20px;padding:22px 24px;background:var(--deep);color:var(--on-dark);display:flex;align-items:baseline;justify-content:space-between;gap:16px;border:1px solid rgba(161,186,202,.25)}
+.spec{border-radius:20px;padding:22px 24px;background:var(--slate);color:var(--on-dark);display:flex;align-items:baseline;justify-content:space-between;gap:16px;border:1px solid rgba(161,186,202,.25)}
 .spec .day{font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--sky)}
 .spec .deal{font-size:22px;font-weight:600;letter-spacing:.04em;text-align:right}
 .spec .deal small{display:block;font-size:14px;font-weight:400;opacity:.8;letter-spacing:0}
@@ -159,7 +173,7 @@ section.deep{background:var(--deep);color:var(--on-dark);padding:64px 0;margin-t
 .card h3{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--blue-d);margin-bottom:14px}
 .hours{list-style:none;padding:0}
 .hours li{display:flex;justify-content:space-between;gap:12px;padding:9px 10px;border-radius:10px;font-size:16px}
-.hours li.today{background:var(--deep);color:var(--on-dark);font-weight:700}
+.hours li.today{background:var(--night);color:var(--on-dark);font-weight:700}
 .hours li.shut span:last-child{color:var(--muted)}
 .hours li.today.shut span:last-child{color:rgba(243,246,248,.75)}
 address{font-style:normal;font-weight:500;font-size:22px;line-height:1.3;margin-bottom:6px}
@@ -228,7 +242,7 @@ section.dark .strip figcaption,section.deep .strip figcaption{color:rgba(243,246
 
 /* ---------- bands ---------- */
 .band{background:var(--deep);color:var(--on-dark);margin-top:64px;padding:64px 0;position:relative;overflow:hidden}
-.band.photo{background:linear-gradient(90deg,rgba(20,38,44,.95) 15%,rgba(31,54,61,.55)),var(--img) center/cover,var(--deep);padding:84px 0}
+.band.photo{background:linear-gradient(rgba(14,14,14,.9),rgba(14,14,14,.94)),var(--img) center/cover,var(--night);padding:84px 0}
 .band p{font-size:clamp(18px,4.6vw,22px);line-height:1.45;max-width:36ch}
 .band .cta{margin-top:26px}
 
@@ -283,7 +297,7 @@ fieldset.field{border:0;padding:0}
 .doc ul{padding-left:20px}
 
 /* ---------- Let's Connect (event updates sign-up) + footer ---------- */
-.connect{background:linear-gradient(rgba(20,38,44,.86),rgba(20,38,44,.94)),url(images/wine-wall.jpg) center/cover,var(--night);color:var(--on-dark);padding:64px 0;margin-top:64px;scroll-margin-top:var(--bar)}
+.connect{background:linear-gradient(rgba(14,14,14,.9),rgba(14,14,14,.94)),url(images/wine-wall.jpg) center/cover,var(--night);color:var(--on-dark);padding:64px 0;margin-top:64px;scroll-margin-top:var(--bar)}
 .connect .form{max-width:640px}
 footer{background:var(--night);color:var(--on-dark);padding:44px 0 32px;font-size:14px;border-top:1px solid rgba(161,186,202,.2)}
 footer .logo img{height:96px}
@@ -304,15 +318,15 @@ footer .note{margin-top:18px;opacity:.65;font-size:12.5px}
 
 /* ---------- mobile dock ---------- */
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--paper);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
-.dock a{min-height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:7px;font-weight:700;font-size:15px;text-decoration:none;border:2px solid var(--deep);color:var(--deep)}
-.dock a.go{background:var(--deep);border-color:var(--deep);color:#fff}
+.dock a{min-height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:7px;font-weight:700;font-size:15px;text-decoration:none;border:2px solid var(--night);color:var(--night)}
+.dock a.go{background:var(--night);border-color:var(--night);color:#fff}
 .dock svg{width:18px;height:18px}
 
 /* ---------- photo viewer (lightbox) ---------- */
 .zoomable{cursor:zoom-in}
 .zoomable:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
-dialog.lb{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(10,20,24,.95);color:var(--on-dark)}
-dialog.lb::backdrop{background:rgba(10,20,24,.95)}
+dialog.lb{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(8,8,8,.95);color:var(--on-dark)}
+dialog.lb::backdrop{background:rgba(8,8,8,.95)}
 .lb-inner{height:100%;display:grid;grid-template-rows:auto 1fr auto;padding:12px 12px calc(16px + env(safe-area-inset-bottom))}
 .lb-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;opacity:.85}
 .lb-stage{min-height:0;position:relative;margin:8px 0;touch-action:pan-y}
@@ -332,7 +346,10 @@ dialog.lb::backdrop{background:rgba(10,20,24,.95)}
   .hero .wrap{display:grid;grid-template-columns:auto 1fr;column-gap:72px;align-items:center}
   h1.hlogo{margin:0}
   h1.hlogo img{height:340px}
-  .feats{grid-template-columns:repeat(3,1fr)}
+  .feat{flex-direction:row;justify-content:center;gap:48px;text-align:left}
+  .feat img{width:260px;margin:0}
+  .feat p{margin-left:0}
+  .ftxt{max-width:420px}
   .specials{grid-template-columns:repeat(3,1fr)}
   .spec{flex-direction:column;align-items:flex-start}
   .spec .deal{text-align:left}
@@ -425,14 +442,20 @@ dialog.lb::backdrop{background:rgba(10,20,24,.95)}
     <span>see you upstairs</span><b>✦</b><span>seasonal, ingredient-driven</span><b>✦</b><span>fresh seafood</span><b>✦</b><span>craft cocktails</span><b>✦</b><span>curated wine list</span><b>✦</b><span>rooftop patio</span><b>✦</b>
   </div></div>
 
-  <section class="center">
-    <div class="wrap">
+  <section class="center dark" style="margin-top:0">
+    <div class="wrap on-dark">
       <h2 class="big"><b>Elevated</b> approachable dining</h2>
-      <p class="lead">At Up Cellar, we believe elevated dining should feel welcoming and easy to enjoy. Our menus celebrate seasonal, ingredient-driven dishes with bold flavors and quality ingredients, complemented by craft cocktails and a thoughtfully curated wine list. Whether it’s a relaxed weeknight dinner, a date night or a celebration, we focus on consistently great food, polished service and an experience worth returning for.</p>
-      <div class="feats">
-        <div class="feat"><img src="images/salad.jpg" alt="A seasonal salad" loading="lazy" width="800" height="535"><h3>Seasonal, ingredient-driven cuisine</h3><p>Fresh seafood, bold flavors and seasonal ingredients, approachable and made for repeat visits.</p></div>
-        <div class="feat"><img src="images/rose-sour.jpg" alt="A cocktail topped with rose petals" loading="lazy" width="732" height="800"><h3>Wine &amp; cocktails, thoughtfully curated</h3><p>Seasonal cocktails and a diverse wine list chosen to complement the menu.</p></div>
-        <div class="feat"><img src="images/drink-up-neon.jpg" alt="Drink Up neon sign" loading="lazy" width="1800" height="1229"><h3>A fun speakeasy-inspired spot</h3><p>A warm, playful room and a seasonal rooftop patio for dinners, date nights and evenings at the bar.</p></div>
+      <p class="lead">Seasonal, ingredient-driven food, craft cocktails and a curated wine list, served with polished, easygoing hospitality. Elevated dining that’s easy to enjoy.</p>
+      <div class="carousel" id="feats" role="region" aria-roledescription="carousel" aria-label="What to expect at Up Cellar">
+      <div class="ctrack" id="feats-track" aria-live="off">
+        <div class="feat" role="group" aria-roledescription="slide" aria-label="1 of 3"><img src="images/salad.jpg" alt="A seasonal salad" loading="lazy" width="800" height="535"><div class="ftxt"><h3>Seasonal, ingredient-driven cuisine</h3><p>Fresh seafood, bold flavors and seasonal ingredients, approachable and made for repeat visits.</p></div></div>
+        <div class="feat" role="group" aria-roledescription="slide" aria-label="2 of 3"><img src="images/rose-sour.jpg" alt="A cocktail topped with rose petals" loading="lazy" width="732" height="800"><div class="ftxt"><h3>Wine &amp; cocktails, thoughtfully curated</h3><p>Seasonal cocktails and a diverse wine list chosen to complement the menu.</p></div></div>
+        <div class="feat" role="group" aria-roledescription="slide" aria-label="3 of 3"><img src="images/drink-up-neon.jpg" alt="Drink Up neon sign" loading="lazy" width="1800" height="1229"><div class="ftxt"><h3>A fun speakeasy-inspired spot</h3><p>A warm, playful room and a seasonal rooftop patio for dinners, date nights and evenings at the bar.</p></div></div>
+      </div>
+      <div class="cctrl">
+        <button type="button" class="cpause" id="feats-pause" aria-label="Pause slideshow"><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1"/><rect x="8.5" y="1" width="3.5" height="12" rx="1"/></svg></button>
+        <div class="dots" id="feats-dots"></div>
+      </div>
       </div>
     </div>
   </section>
@@ -875,6 +898,28 @@ document.querySelectorAll("[data-quotes]").forEach(box=>{
   if(btns.length){ btns[0].onclick=()=>show(i-1); btns[1].onclick=()=>show(i+1); }
   show(0);
 });
+
+/* ---------- feature carousel: advances every 3.5s; pauses on hover, focus, touch, the pause button,
+   when the tab is hidden, and never auto-plays for people who prefer reduced motion ---------- */
+(function(){
+  const track = document.getElementById("feats-track"), slides = [...track.children];
+  const dotsEl = document.getElementById("feats-dots"), pauseBtn = document.getElementById("feats-pause");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let i = 0, timer = null, userPaused = reduce, hovering = false;
+  const dots = slides.map((s,n)=>{ const b=document.createElement("button"); b.type="button"; b.setAttribute("aria-label","Show slide "+(n+1)+" of "+slides.length); b.onclick=()=>{ goTo(n); }; dotsEl.appendChild(b); return b; });
+  function mark(n){ i=n; dots.forEach((d,k)=>d.setAttribute("aria-current",k===n)); slides.forEach((s,k)=>s.setAttribute("aria-hidden",k!==n)); }
+  function goTo(n){ n=(n+slides.length)%slides.length; track.scrollTo({left:slides[n].offsetLeft-track.offsetLeft}); mark(n); }
+  function tick(){ if(!userPaused && !hovering && !document.hidden && track.offsetParent) goTo(i+1); }
+  function setPaused(p){ userPaused=p; pauseBtn.setAttribute("aria-label",p?"Play slideshow":"Pause slideshow");
+    pauseBtn.innerHTML = p ? '<svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1.5v11l9-5.5z"/></svg>' : '<svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1"/><rect x="8.5" y="1" width="3.5" height="12" rx="1"/></svg>'; }
+  pauseBtn.onclick=()=>setPaused(!userPaused);
+  const carousel = document.getElementById("feats");
+  carousel.addEventListener("mouseenter",()=>hovering=true); carousel.addEventListener("mouseleave",()=>hovering=false);
+  carousel.addEventListener("focusin",()=>hovering=true); carousel.addEventListener("focusout",()=>hovering=false);
+  track.addEventListener("touchstart",()=>setPaused(true),{passive:true});   // someone swiping takes over
+  let st; track.addEventListener("scroll",()=>{ clearTimeout(st); st=setTimeout(()=>{ const n=Math.round(track.scrollLeft/track.clientWidth); if(n!==i) mark(n); },80); },{passive:true});
+  setPaused(userPaused); mark(0); timer=setInterval(tick,3500);
+})();
 
 /* ---------- menu data: [name, price, description, tags, extra] ----------
    price: a number (shown as $n) or a string shown as-is (e.g. wine "10 | 14").
