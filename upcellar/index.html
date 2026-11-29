@@ -231,7 +231,9 @@ h2.big i{font-weight:500}
 .news .ok{font-weight:700;margin-top:14px}
 .news .ok small{display:block;font-weight:400;opacity:.8}
 footer{background:var(--night);color:var(--bone);padding:40px 0;font-size:14px}
-footer .logo img{height:120px}
+footer .logo img{height:96px}
+footer .ftop{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:24px;align-items:start}
+footer .ftop .cols{margin-top:0}
 footer .cols{display:grid;gap:18px;margin-top:18px}
 footer .cols>div{opacity:.88}
 footer nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px}
@@ -276,8 +278,8 @@ footer .note{margin-top:22px;opacity:.65;font-size:12.5px}
   .item.has-img{grid-template-columns:minmax(0,1fr) 96px}
   .item .pic{width:96px;height:96px}
   footer .cols{grid-template-columns:repeat(3,1fr)}
-  footer .ftop{display:grid;grid-template-columns:auto 1fr;column-gap:64px;align-items:start}
-  footer .ftop .cols{margin-top:0}
+  footer .ftop{column-gap:64px}
+  footer .logo img{height:120px}
 }
 </style>
 </head>
