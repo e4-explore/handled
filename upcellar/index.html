@@ -141,9 +141,7 @@ h2.big i{font-weight:500}
 .pagehead .eyebrow{color:var(--brass)}
 .pagehead h2.big{margin-bottom:6px}
 .pagehead p{opacity:.85;max-width:38ch}
-.arch{position:absolute;right:-60px;top:-40px;width:220px;height:260px;color:var(--brass);opacity:.3;pointer-events:none}
 .hero .wrap{position:relative}
-.harch{right:-90px;top:-20px;width:300px;height:360px;opacity:.28}
 .menubar{position:sticky;top:var(--bar);z-index:20;background:var(--night);padding:10px 0 0;margin:0 -20px}
 .tabs{display:flex;gap:6px;padding:0 20px}
 .tab{flex:1;min-height:46px;border-radius:14px 14px 0 0;border:1px solid rgba(243,235,221,.38);border-bottom:0;background:transparent;font-weight:700;font-size:15px;color:var(--bone)}
@@ -200,7 +198,7 @@ h2.big i{font-weight:500}
 .about .sign{font-family:var(--display);font-style:italic;font-weight:600;font-size:32px;margin-top:22px}
 .values{display:grid;gap:12px;margin-top:36px}
 /* photo strip: swipeable row of images */
-.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,72%);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 12px;margin:0 -20px;scrollbar-width:thin}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,72%);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;padding:4px 20px 12px;margin:0 -20px;scrollbar-width:thin}
 .strip figure{margin:0;scroll-snap-align:start}
 .strip img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;background:var(--night)}
 .strip figcaption{font-size:14px;color:var(--muted);margin-top:8px}
@@ -212,7 +210,6 @@ h2.big i{font-weight:500}
 /* ---------- reservations ---------- */
 .rsv{background:linear-gradient(rgba(23,17,15,.72),rgba(23,17,15,.9)),url(images/dinner-for-two.jpg) center/cover,var(--night);color:var(--bone);text-align:center;padding:72px 0 80px;position:relative;overflow:hidden}
 .rsv .eyebrow{color:var(--brass)}
-.rsv .arch{right:-70px;top:-30px}
 .rsv h2.big{font-size:clamp(46px,13vw,84px);margin:8px 0 0}
 .rsv .cta{justify-content:center;margin-top:30px}
 .rsv .cta .btn{flex:0 1 260px}
@@ -268,7 +265,6 @@ footer .note{margin-top:22px;opacity:.65;font-size:12.5px}
   .portal{margin:0}
   .values{grid-template-columns:repeat(3,1fr)}
   .events{grid-template-columns:repeat(3,1fr)}
-  .arch{width:340px;height:400px;right:-40px;top:-60px}
   .hero{padding:110px 0 100px}
   .hero .wrap{display:grid;grid-template-columns:auto 1fr;column-gap:72px;align-items:center}
   h1.hlogo{margin:0}
@@ -277,24 +273,11 @@ footer .note{margin-top:22px;opacity:.65;font-size:12.5px}
   .strip.three{grid-template-columns:repeat(3,1fr)}
   .item.has-img{grid-template-columns:minmax(0,1fr) 96px}
   .item .pic{width:96px;height:96px}
-  .arch{opacity:.55}
-  .harch{width:480px;height:580px;right:-60px;top:-60px;opacity:.5}
   footer .cols{grid-template-columns:repeat(3,1fr)}
 }
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <!-- arched lodge window with a stair climbing inside: "up the stairs" -->
-  <symbol id="arch" viewBox="0 0 200 240"><g fill="none" stroke="currentColor" stroke-width="1.6">
-    <path d="M10 238V100a90 90 0 0 1 180 0v138"/>
-    <path d="M26 238V102a74 74 0 0 1 148 0v136"/>
-    <path d="M42 238V104a58 58 0 0 1 116 0v134"/>
-    <path d="M42 238h20v-20h20v-20h20v-20h20v-20h20v-20h16"/>
-    <path d="M100 10v20M58 28l8 16M142 28l-8 16"/>
-  </g></symbol>
-</svg>
-
 <div class="ribbon">Buy as is for $495 · Want changes? Request a quote</div>
 
 <header>
@@ -338,7 +321,6 @@ footer .note{margin-top:22px;opacity:.65;font-size:12.5px}
 <!-- ================= HOME ================= -->
 <div class="view" id="v-home">
   <div class="hero">
-    <svg class="arch harch" aria-hidden="true"><use href="#arch"/></svg>
     <div class="wrap">
       <h1 class="hlogo"><img src="images/up-cellar-logo.png" alt="Up Cellar" width="485" height="854"></h1>
       <div class="heroBody">
@@ -426,7 +408,6 @@ footer .note{margin-top:22px;opacity:.65;font-size:12.5px}
 <!-- ================= MENU ================= -->
 <div class="view" id="v-menu" hidden>
   <div class="pagehead photo" style="--img:url(images/shared-plates.jpg)">
-    <svg class="arch" aria-hidden="true"><use href="#arch"/></svg>
     <div class="wrap">
       <div class="eyebrow">Up the stairs</div>
       <h2 class="big">The <i>menu</i></h2>
@@ -450,7 +431,6 @@ footer .note{margin-top:22px;opacity:.65;font-size:12.5px}
 <!-- ================= RESERVATIONS ================= -->
 <div class="view" id="v-reserve" hidden>
   <div class="rsv">
-    <svg class="arch" aria-hidden="true"><use href="#arch"/></svg>
     <div class="wrap" style="position:relative">
       <div class="eyebrow">(Take the stairs)</div>
       <h2 class="big">See you <i>upstairs.</i></h2>
@@ -480,7 +460,6 @@ footer .note{margin-top:22px;opacity:.65;font-size:12.5px}
 <!-- ================= PRIVATE EVENTS ================= -->
 <div class="view" id="v-events" hidden>
   <div class="pagehead photo" style="--img:url(images/private-room.jpg)">
-    <svg class="arch" aria-hidden="true"><use href="#arch"/></svg>
     <div class="wrap">
       <div class="eyebrow">Book the room</div>
       <h2 class="big">Private <i>events</i></h2>
