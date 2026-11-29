@@ -45,7 +45,7 @@ img{max-width:100%;height:auto;display:block}
 
 /* ---------- type ---------- */
 .eyebrow{font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:var(--wine)}
-.dark .eyebrow,.hero .eyebrow,.pagehead .eyebrow,.band .eyebrow{color:#EBD9B5}
+.dark .eyebrow,.hero .eyebrow,.pagehead .eyebrow,.band .eyebrow,.tour .eyebrow{color:#EBD9B5}
 h2.big{font-family:var(--display);font-weight:600;font-size:clamp(38px,9.5vw,60px);line-height:1.02;margin:8px 0 18px}
 h2.big i{font-weight:500;color:var(--wine)}
 .dark h2.big i,.hero h2.big i,.pagehead h2.big i,.band h2.big i{color:var(--gold)}
@@ -154,6 +154,24 @@ address{font-style:normal;font-weight:600;font-size:21px;line-height:1.3;margin-
 .dots button[aria-current=true]::before{background:var(--gold)}
 .cpause{width:36px;height:36px;border-radius:50%;border:1px solid rgba(251,244,234,.45);background:transparent;color:var(--on-dark);display:grid;place-items:center}
 .cpause svg{width:14px;height:14px}
+
+/* video tour: plays muted and looped while on screen; pause button; never autoplays for reduced motion */
+.tour{background:var(--night);color:var(--on-dark);padding:56px 0;margin-top:64px}
+.tour .frame{position:relative;margin-top:22px;border-radius:var(--r);overflow:hidden;background:#000;aspect-ratio:16/9}
+.tour video{display:block;width:100%;height:100%;object-fit:cover}
+.tour .vbtn{position:absolute;left:14px;bottom:14px;width:46px;height:46px;border-radius:50%;border:1px solid rgba(251,244,234,.6);background:rgba(20,5,8,.6);color:#fff;display:grid;place-items:center}
+.tour .vbtn svg{width:16px;height:16px}
+.tour p.cap{margin-top:12px;font-size:14px;opacity:.75}
+.ornament{display:block;width:min(240px,60%);height:auto;margin:0 0 14px}
+.center .ornament{margin-left:auto;margin-right:auto}
+.press{display:grid;gap:22px;align-items:center}
+.press img{width:100%;border-radius:var(--r);box-shadow:0 10px 30px rgba(43,26,28,.18)}
+.press blockquote{font-family:var(--display);font-style:italic;font-size:clamp(24px,6vw,32px);line-height:1.25;color:var(--wine)}
+.press cite{display:block;margin-top:12px;font-style:normal;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.press .facts2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.press .facts2 div{padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper)}
+.press .facts2 b{display:block;font-family:var(--display);font-size:28px;line-height:1;color:var(--wine)}
+.press .facts2 span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 
 /* numbers band */
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
@@ -303,6 +321,7 @@ dialog.lb::backdrop{background:rgba(20,5,8,.95)}
   .strip.three{grid-template-columns:repeat(3,1fr)}
   .form .row2{grid-template-columns:1fr 1fr}
   .list{grid-template-columns:repeat(3,1fr)}
+  .press{grid-template-columns:1.1fr 1fr;gap:56px}
   .fgrid{grid-template-columns:repeat(4,1fr)}
 }
 </style>
@@ -386,8 +405,21 @@ dialog.lb::backdrop{background:rgba(20,5,8,.95)}
     </div>
   </section>
 
-  <section class="dark center">
+  <div class="tour" id="tour">
     <div class="wrap">
+      <div class="eyebrow">Take a look around</div>
+      <h2 class="big" style="color:var(--on-dark)">Step inside <i style="color:var(--gold)">the villa</i></h2>
+      <div class="frame">
+        <video id="tour-video" muted loop playsinline preload="none" poster="images/tour-poster.jpg" aria-label="A short silent tour of Vino Villa: the historic house, the patio, the wine wall and dishes from the kitchen"></video>
+        <button type="button" class="vbtn" id="tour-btn" aria-label="Play video"></button>
+      </div>
+      <p class="cap">The house, the patio, the wine wall and the kitchen. 45 seconds, no sound.</p>
+    </div>
+  </div>
+
+  <section class="dark center" style="margin-top:0">
+    <div class="wrap">
+      <img class="ornament" src="images/lights-art-light.png" alt="" width="515" height="121" loading="lazy">
       <h2 class="big">Every occasion is <i>worth toasting</i></h2>
       <p class="lead">Owners Paul and Laura Jacquin have created a warm, intimate space for chef-driven cuisine and an extensive world wine selection.</p>
       <div class="carousel" id="feats" role="region" aria-roledescription="carousel" aria-label="Why visit Vino Villa">
@@ -430,6 +462,10 @@ dialog.lb::backdrop{background:rgba(20,5,8,.95)}
         <figure><img src="images/wine-room.jpg" alt="Shelves of wine in the wine room" loading="lazy" width="926" height="617"><figcaption>The wine room</figcaption></figure>
         <figure><img src="images/basil-balsamic.jpg" alt="Tomato, basil and balsamic small plate" loading="lazy" width="600" height="900"><figcaption>Basil &amp; balsamic</figcaption></figure>
         <figure><img src="images/white-sangria.jpg" alt="White sangria with orange and blueberries" loading="lazy" width="600" height="900"><figcaption>White sangria</figcaption></figure>
+        <figure><img src="images/patio-guests.jpg" alt="Guests dining on the patio beside the house" loading="lazy" width="1600" height="900"><figcaption>The patio</figcaption></figure>
+        <figure><img src="images/house-exterior.jpg" alt="The Vino Villa house on Madison Avenue" loading="lazy" width="1600" height="900"><figcaption>200 N Madison Ave</figcaption></figure>
+        <figure><img src="images/layer-cake.jpg" alt="A slice of layer cake with blueberries" loading="lazy" width="900" height="751"><figcaption>Layer cake</figcaption></figure>
+        <figure><img src="images/dessert.jpg" alt="A house dessert with whipped cream" loading="lazy" width="900" height="900"><figcaption>Dessert</figcaption></figure>
       </div>
     </div>
   </section>
@@ -510,16 +546,23 @@ dialog.lb::backdrop{background:rgba(20,5,8,.95)}
   </div>
   <section>
     <div class="wrap">
-      <div class="eyebrow">Open to everyone</div>
-      <h2 class="big">At <i>the villa</i></h2>
-      <p class="lead">Our historic house and beautiful patio host social events open to the public, including live music, wine tastings, educational classes and pairing dinners. Join our newsletter below to hear about the next one.</p>
-      <ul class="list">
-        <li>Live music</li><li>Wine tastings</li><li>Educational classes</li><li>Pairing dinners</li>
-      </ul>
+      <div class="split">
+        <div>
+          <img class="ornament" src="images/lights-art-wine.png" alt="" width="515" height="121" loading="lazy">
+          <div class="eyebrow">Open to everyone</div>
+          <h2 class="big">At <i>the villa</i></h2>
+          <p class="lead">Our historic house and beautiful patio host social events open to the public, including live music, wine tastings, educational classes and pairing dinners. Join our newsletter below to hear about the next one.</p>
+          <ul class="list" style="grid-template-columns:1fr 1fr">
+            <li>Live music</li><li>Wine tastings</li><li>Educational classes</li><li>Pairing dinners</li>
+          </ul>
+        </div>
+        <img class="ph zoomable-one" src="images/patio-guests.jpg" alt="Guests dining on the patio beside the house" data-cap="The patio" loading="lazy" width="1600" height="900">
+      </div>
     </div>
   </section>
   <section>
     <div class="wrap">
+      <img class="ornament" src="images/table-art-wine.png" alt="" width="520" height="231" loading="lazy" style="width:min(200px,50%)">
       <div class="eyebrow">Private parties</div>
       <h2 class="big">Every occasion is <i>worth toasting</i></h2>
       <div class="split" style="align-items:start">
@@ -562,7 +605,7 @@ dialog.lb::backdrop{background:rgba(20,5,8,.95)}
 
 <!-- ================= ABOUT ================= -->
 <div class="view" id="v-about" hidden>
-  <div class="pagehead" style="--img:url(images/dining-room.jpg)">
+  <div class="pagehead" style="--img:url(images/house-exterior.jpg)">
     <div class="wrap">
       <div class="eyebrow">Paul &amp; Laura Jacquin</div>
       <h2 class="big">Our <i>story</i></h2>
@@ -571,7 +614,7 @@ dialog.lb::backdrop{background:rgba(20,5,8,.95)}
   </div>
   <section>
     <div class="wrap split">
-      <div class="portrait"><img class="zoomable-one" src="images/dining-room.jpg" alt="The dining room and bar inside the historic home" data-cap="Inside the villa" loading="lazy" width="926" height="617"></div>
+      <div class="portrait"><img class="zoomable-one" src="images/house-exterior.jpg" alt="The Vino Villa house on Madison Avenue" data-cap="200 North Madison Avenue" loading="lazy" width="1600" height="900"></div>
       <div>
         <div class="eyebrow">A renovated historic home</div>
         <h2 class="big">Wine bar &amp; <i>bistro</i></h2>
@@ -590,6 +633,20 @@ dialog.lb::backdrop{background:rgba(20,5,8,.95)}
         <div class="cta" style="margin-top:22px"><a class="btn go" href="#/wine" data-r="wine">Wine &amp; cheese</a></div>
       </div>
       <img class="ph zoomable-one" src="images/red-wine-patio.jpg" alt="A glass of red wine on the patio" loading="lazy" width="600" height="900" style="aspect-ratio:4/5">
+    </div>
+  </section>
+  <section>
+    <div class="wrap press">
+      <img class="zoomable-one" src="images/south-side-feature.jpg" alt="A spring 2016 magazine feature on Vino Villa, with a photo of the house" data-cap="A local success story, spring 2016" loading="lazy" width="1440" height="1266">
+      <div>
+        <div class="eyebrow">As featured, spring 2016</div>
+        <blockquote>“It ultimately came down to the atmosphere we wanted. The house was built in 1904. It incorporated the things we really liked.”</blockquote>
+        <cite>Paul Jacquin</cite>
+        <div class="facts2">
+          <div><b>1904</b><span>The house was built</span></div>
+          <div><b>2011</b><span>Vino Villa opened</span></div>
+        </div>
+      </div>
     </div>
   </section>
   <section>
@@ -706,6 +763,24 @@ const fmt = h => (h%12||12) + (h<12?"am":"pm");
   let st; track.addEventListener("scroll",()=>{ clearTimeout(st); st=setTimeout(()=>{ const n=Math.round(track.scrollLeft/track.clientWidth); if(n!==i) mark(n); },80); },{passive:true});
   setPaused(paused); mark(0);
   setInterval(()=>{ if(!paused && !holding && !document.hidden && track.offsetParent) goTo(i+1); },3500);
+})();
+
+/* ---------- video tour: picks a size for the screen, loads only when near view, plays muted
+   while visible, pauses off screen; reduced motion starts paused with the poster ---------- */
+(function(){
+  const v = document.getElementById("tour-video"), btn = document.getElementById("tour-btn");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const PLAY = '<svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1.5v11l9-5.5z"/></svg>';
+  const PAUSE = '<svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1"/><rect x="8.5" y="1" width="3.5" height="12" rx="1"/></svg>';
+  let userPaused = reduce, loaded = false, inView = false;
+  const sync = ()=>{ const playing = !v.paused; btn.innerHTML = playing ? PAUSE : PLAY; btn.setAttribute("aria-label", playing ? "Pause video" : "Play video"); };
+  const load = ()=>{ if(loaded) return; loaded = true; v.src = "images/" + (matchMedia("(min-width: 700px)").matches ? "tour-720.mp4" : "tour-360.mp4"); };
+  const update = ()=>{ if(inView && !userPaused && v.offsetParent){ load(); v.play().catch(()=>{}); } else if(!v.paused) v.pause(); };
+  btn.onclick = ()=>{ userPaused = !v.paused ? true : false; if(!userPaused){ load(); v.play().catch(()=>{}); } else v.pause(); };
+  v.addEventListener("play",sync); v.addEventListener("pause",sync); sync();
+  new IntersectionObserver(es=>{ inView = es[0].isIntersecting; if(inView) load(); update(); },{rootMargin:"200px 0px"}).observe(v);
+  document.addEventListener("visibilitychange",()=>{ if(document.hidden) v.pause(); else update(); });
+  window.addEventListener("hashchange",()=>setTimeout(update,50));
 })();
 
 /* ---------- menu data (from VinoVillaMenu2026.pdf): [name, price, description, tags, pairing/note] ----------
