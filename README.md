@@ -11,10 +11,14 @@ redesign concept lives at its own path, separate from the home page and from eac
 | `/lolas-table/` | Lola's Table (unofficial concept for lolastable.com) | https://handled-design.vercel.app/lolas-table/ |
 | `/upcellar/` | Up Cellar (unofficial concept, Bargersville IN) | https://handled-design.vercel.app/upcellar/ |
 | `/vino-villa/` | Vino Villa (unofficial concept, Greenwood IN) | https://handled-design.vercel.app/vino-villa/ |
+| `/small-town-painters/` | Small Town Painters (unofficial concept, Greenwood IN) | https://handled-design.vercel.app/small-town-painters/ |
 
 These are unofficial pitch mockups, not affiliated with the companies or their live sites.
 
 ## Add a new redesign
+
+Start from the industry reference folder listed in `TEMPLATES.md`.
+
 
 1. Pick a URL slug (lowercase, hyphens): e.g. `acme-coffee`.
 2. Create a folder with that name at the repo root and put the redesign's `index.html` in it:
