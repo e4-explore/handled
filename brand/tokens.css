@@ -1,0 +1,61 @@
+/* Onhand brand tokens
+   Load the fonts in <head>:
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+*/
+:root {
+  /* Raw palette */
+  --onhand-cream: #FFF4E3;          /* 60%: page background */
+  --onhand-forest: #0F3D2E;         /* 30%: text, dark bands, footer, cards */
+  --onhand-tangerine: #FF7A2F;      /* 10%: primary buttons, the orange, one highlight per view */
+  --onhand-leaf: #3DDC84;           /* leaf in the full-color icon only */
+  --onhand-sand: #F3E6CF;           /* quiet alternate sections */
+  --onhand-forest-2: #1D5642;       /* raised surfaces and borders on forest */
+  --onhand-tangerine-text: #C2410C; /* tangerine for TEXT on cream/white (passes AA) */
+  --onhand-muted: #4A6A5E;          /* secondary text on cream/white */
+  --onhand-white: #FFFFFF;
+
+  /* Semantic roles */
+  --color-bg: var(--onhand-cream);
+  --color-surface: var(--onhand-white);
+  --color-surface-alt: var(--onhand-sand);
+  --color-text: var(--onhand-forest);
+  --color-text-muted: var(--onhand-muted);
+  --color-border: rgba(15, 61, 46, 0.16);
+  --color-inverse-bg: var(--onhand-forest);
+  --color-inverse-surface: var(--onhand-forest-2);
+  --color-inverse-text: var(--onhand-cream);
+  --color-inverse-muted: #BFE3CE;
+  --color-accent: var(--onhand-tangerine);
+  --color-on-accent: var(--onhand-forest); /* never white on tangerine */
+  --color-accent-text: var(--onhand-tangerine-text);
+  --color-focus: var(--onhand-tangerine);
+
+  /* Type */
+  --font-display: "Outfit", system-ui, sans-serif; /* headings, nav, buttons */
+  --font-body: "Inter", system-ui, sans-serif;     /* paragraphs, forms, small UI */
+  --weight-display: 700;
+  --tracking-display: -0.02em;
+  --text-xs: 0.8125rem;  /* 13px */
+  --text-sm: 0.9375rem;  /* 15px */
+  --text-md: 1.0625rem;  /* 17px body */
+  --text-lg: 1.375rem;   /* 22px */
+  --text-xl: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);   /* section titles */
+  --text-2xl: clamp(2.5rem, 1.6rem + 4vw, 4.25rem);  /* hero headline */
+
+  /* Shape */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 0 rgba(15, 61, 46, 0.06), 0 8px 24px rgba(15, 61, 46, 0.08);
+}
+
+/* Starter element styles (optional) */
+body { background: var(--color-bg); color: var(--color-text); font: 400 var(--text-md)/1.55 var(--font-body); }
+h1, h2, h3, .display { font-family: var(--font-display); font-weight: var(--weight-display); letter-spacing: var(--tracking-display); line-height: 1.05; }
+.btn-primary { background: var(--color-accent); color: var(--color-on-accent); font: 600 var(--text-sm)/1 var(--font-display); border: 0; border-radius: var(--radius-pill); padding: 14px 22px; min-height: 44px; }
+.btn-secondary { background: var(--color-text); color: var(--color-inverse-text); font: 600 var(--text-sm)/1 var(--font-display); border: 0; border-radius: var(--radius-pill); padding: 14px 22px; min-height: 44px; }
+.band-dark { background: var(--color-inverse-bg); color: var(--color-inverse-text); }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }

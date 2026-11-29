@@ -3,34 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Handled | Design and websites for small businesses</title>
-<meta name="description" content="A design subscription for menus, signs, posts and everything else your business needs made. Need a website too? We build, host and keep that current as well.">
+<title>Onhand | Design and websites for small businesses</title>
+<meta name="description" content="Onhand: a design subscription for menus, signs, posts and everything else your business needs made. Need a website too? We build, host and keep that current as well.">
+<link rel="canonical" href="https://onhand.design/">
+<link rel="icon" href="/brand/assets/favicon/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/brand/assets/favicon/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/brand/assets/favicon/apple-touch-icon.png">
+<meta name="theme-color" content="#0F3D2E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Onhand">
+<meta property="og:title" content="Onhand | Design and websites for small businesses">
+<meta property="og:description" content="Always on hand. Always growing. A design subscription and managed websites for small businesses.">
+<meta property="og:url" content="https://onhand.design/">
+<meta property="og:image" content="https://onhand.design/brand/assets/social/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Onhand">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Onhand | Design and websites for small businesses">
+<meta name="twitter:description" content="Always on hand. Always growing. A design subscription and managed websites for small businesses.">
+<meta name="twitter:image" content="https://onhand.design/brand/assets/social/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/brand/tokens.css">
 
 <style>
 /* ==========================================================================
-   Handled homepage
+   Onhand homepage (brand tokens live in /brand/tokens.css; the page's own variables map onto them below)
    Sections: tokens, base, layout, components, sections, order bar, checkout
    ========================================================================== */
 
 /* ---- Tokens ------------------------------------------------------------ */
 :root {
-  --ink: #0E0E10;
-  --paper: #FFFFFF;
-  --lime: #C8F031;
-  --coral: #FF6B4A;
-  --lavender: #F3F1FF;
-  --accent: #4B3BFF;          /* brand violet; also used by the "Violet" preview template */
-  --muted: #45454F;
-  --soft: #D5D5DC;
-  --line: #ECECEF;
-  --panel: #1E1E24;
+  --ink: var(--onhand-forest);              /* 30%: text, outlines, dark bands */
+  --paper: var(--onhand-cream);             /* 60%: page background */
+  --surface: var(--onhand-white);           /* cards and inputs */
+  --accent: var(--onhand-tangerine);        /* 10%: primary buttons, one highlight per view */
+  --on-accent: var(--onhand-forest);        /* never white on tangerine */
+  --accent-text: var(--onhand-tangerine-text); /* tangerine as TEXT on cream/white */
+  --sand: var(--onhand-sand);               /* quiet alternate sections, chips, soft fills */
+  --muted: var(--onhand-muted);
+  --soft: var(--color-inverse-muted);       /* secondary text on forest */
+  --line: rgba(15, 61, 46, 0.16);
+  --panel: var(--onhand-forest-2);          /* cards on forest */
   --error: #B3261E;
-
-  --font-display: 'Bricolage Grotesque', sans-serif;
-  --font-body: Inter, system-ui, sans-serif;
+  /* font families come from tokens.css: --font-display (Outfit) and --font-body (Inter) */
 
   --max: 1200px;
   --gutter: 24px;
@@ -45,97 +63,104 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: 18px;
-  line-height: 1.5;
+  font-size: 17px;
+  line-height: 1.55;
   overflow-x: hidden;
 }
 a { color: var(--ink); }
-a:hover { color: #3A2BE0; }
+a:hover { color: var(--accent-text); }
 button, input, select { font: inherit; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
 [hidden] { display: none !important; }
 
-h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 800; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 700; letter-spacing: -.02em; line-height: 1.05; }
 p { margin: 0; }
 
 .wrap { max-width: var(--max); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
 .section-pad { padding-top: 120px; padding-bottom: 120px; }
-.eyebrow { font-weight: 600; color: var(--accent); }
-.h2-xl { font-size: clamp(40px, 6.5vw, 88px); line-height: .95; letter-spacing: -.03em; }
-.h2-lg { font-size: clamp(40px, 6vw, 80px); line-height: .95; letter-spacing: -.03em; }
+.eyebrow { font-family: var(--font-display); font-weight: 600; color: var(--accent-text); }
+.h2-xl { font-size: clamp(40px, 6.5vw, 80px); line-height: 1.05; letter-spacing: -.02em; }
+.h2-lg { font-size: clamp(38px, 5.6vw, 72px); line-height: 1.05; letter-spacing: -.02em; }
 .lead { font-size: 22px; color: var(--muted); max-width: 680px; }
 
 /* ---- Buttons and pills ------------------------------------------------- */
 .btn {
-  display: inline-block; padding: 20px 34px; border-radius: 999px; border: 2px solid transparent;
-  font-weight: 600; font-size: 20px; text-decoration: none; cursor: pointer; text-align: center;
+  display: inline-flex; align-items: center; justify-content: center; padding: 20px 34px; line-height: 1.2; border-radius: 999px; border: 2px solid transparent;
+  font-family: var(--font-display); font-weight: 600; font-size: 19px; text-decoration: none; cursor: pointer; text-align: center;
 }
-.btn-primary { background: var(--accent); color: #fff; }
-.btn-primary:hover { color: #fff; filter: brightness(1.08); }
+.btn-primary { background: var(--accent); color: var(--on-accent); border: 2px solid transparent; font-family: var(--font-display); font-weight: 600; font-size: 19px; line-height: 1.2; padding: 20px 34px; min-height: 0; }
+.btn-primary:hover { color: var(--on-accent); filter: brightness(1.06); }
 .btn-outline { border-color: var(--ink); background: transparent; color: var(--ink); }
-.btn-dark { background: var(--ink); color: #fff; }
-.btn-dark:hover { color: #fff; }
+.btn-dark { background: var(--ink); color: var(--paper); }
+.btn-dark:hover { color: var(--paper); }
 .pill { display: inline-block; padding: 10px 18px; border-radius: 999px; }
-.pill-lime { background: var(--lime); font-weight: 600; font-size: 16px; }
+.pill-status { display: inline-flex; align-items: center; gap: 10px; background: var(--surface); border: 1.5px solid var(--line); font-family: var(--font-display); font-weight: 600; font-size: 16px; padding: 8px 16px 8px 10px; }
+.pill-status img { width: 24px; height: 24px; }
 
 /* ---- Header and hero --------------------------------------------------- */
 .site-header { padding-top: 24px; padding-bottom: 24px; }
-.logo { font-family: var(--font-display); font-weight: 800; font-size: 26px; letter-spacing: -.02em; text-decoration: none; }
+.logo { display: inline-flex; padding: 6px 0; }
+.logo img { display: block; height: 28px; width: auto; min-width: 96px; }
+@media (max-width: 640px) { .logo img { height: 24px; } }
 
-.hero { display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; padding-top: 72px; padding-bottom: 96px; }
-.hero h1 { font-size: clamp(52px, 10vw, 136px); line-height: .92; letter-spacing: -.04em; max-width: 1100px; }
+.hero { position: relative; overflow: clip; display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; padding-top: 72px; padding-bottom: 96px; }
+.hero > * { position: relative; }
+/* brand device: faint concentric rings echoing the o (used here only) */
+.hero .rings { position: absolute; left: 50%; top: 46%; width: min(1100px, 150%); aspect-ratio: 1; transform: translate(-50%, -50%); z-index: 0; pointer-events: none; color: var(--ink); }
+.hero .rings circle { fill: none; stroke: currentColor; stroke-width: 2px; vector-effect: non-scaling-stroke; }
+.hero h1 { font-weight: 800; font-size: clamp(48px, 9vw, 120px); line-height: 1.02; letter-spacing: -.02em; max-width: 1100px; }
 .hero p.sub { font-size: clamp(19px, 2vw, 24px); color: var(--muted); max-width: 700px; }
 .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
 
 /* ---- "Made for" strip -------------------------------------------------- */
-.strip { background: var(--ink); color: #fff; }
+.strip { background: var(--ink); color: var(--paper); }
 .strip .wrap { padding-top: 40px; padding-bottom: 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
 .strip strong { font-weight: 600; margin-right: 8px; }
-.strip .pill { border: 1.5px solid #fff; }
+.strip .pill { border: 1.5px solid rgba(255, 244, 227, .55); }
 
 /* ---- Two path cards ---------------------------------------------------- */
 .paths { padding-top: 120px; display: flex; flex-wrap: wrap; gap: 20px; }
 .path {
-  flex: 1 1 420px; min-height: 380px; padding: 44px; border-radius: 36px; text-decoration: none; color: #fff;
+  flex: 1 1 420px; min-height: 380px; padding: 44px; border-radius: var(--radius-lg); text-decoration: none; color: var(--paper);
   display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
 }
-.path:hover { color: #fff; }
-.path-design { background: var(--accent); }
-.path-web { background: var(--ink); }
-.path .badge { align-self: flex-start; padding: 6px 14px; border-radius: 999px; color: var(--ink); font-weight: 600; font-size: 14px; }
-.path-design .badge { background: var(--lime); }
-.path-web .badge { background: var(--coral); }
-.path .title { display: block; font-family: var(--font-display); font-weight: 800; font-size: clamp(36px, 4.4vw, 56px); line-height: .95; margin-bottom: 12px; }
+.path:hover { color: var(--paper); }
+.path-design { background: var(--ink); }
+.path-web { background: var(--panel); }
+.path .badge { align-self: flex-start; padding: 6px 14px; border-radius: 999px; color: var(--ink); font-family: var(--font-display); font-weight: 600; font-size: 14px; }
+.path-design .badge { background: var(--accent); }
+.path-web .badge { background: var(--sand); }
+.path .title { display: block; font-family: var(--font-display); font-weight: 700; font-size: clamp(34px, 4.2vw, 52px); line-height: 1.05; letter-spacing: -.02em; margin-bottom: 12px; }
 .path .desc { display: block; font-size: 19px; }
-.path-web .desc { color: var(--soft); }
+.path .desc { color: var(--soft); }
 
 /* ---- Design section ---------------------------------------------------- */
 .split { display: flex; flex-wrap: wrap; gap: 56px; align-items: center; }
 .split-main { flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
 .split-main p.body { font-size: 20px; color: var(--muted); }
 .chips { display: flex; flex-wrap: wrap; gap: 10px; }
-.chip { padding: 10px 16px; border-radius: 999px; background: var(--lavender); border: 1.5px solid var(--ink); }
+.chip { padding: 10px 16px; border-radius: 999px; background: var(--surface); border: 1.5px solid var(--line); }
 
 .queue { flex: 1 1 340px; display: flex; flex-direction: column; gap: 14px; }
-.queue-item { padding: 20px 24px; border-radius: 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-weight: 600; }
-.queue-item .state { padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; background: var(--line); color: var(--ink); }
-.queue-item.done { background: var(--lime); }
-.queue-item.done .state { background: var(--ink); color: #fff; }
-.queue-item.active { background: var(--accent); color: #fff; transform: translateX(-16px); }
-.queue-item.active .state { background: #fff; }
-.queue-item.next { border: 2.5px solid var(--ink); }
-.queue-item.later { border: 2.5px dashed #6B6B76; color: var(--muted); }
+.queue-item { padding: 20px 24px; border-radius: var(--radius-md); background: var(--surface); display: flex; justify-content: space-between; align-items: center; gap: 12px; font-weight: 600; }
+.queue-item .state { padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: 600; background: var(--sand); color: var(--ink); }
+.queue-item.done { background: var(--sand); }
+.queue-item.done .state { background: var(--ink); color: var(--paper); }
+.queue-item.active { background: var(--ink); color: var(--paper); transform: translateX(-16px); }
+.queue-item.active .state { background: var(--accent); color: var(--on-accent); }
+.queue-item.next { border: 2px solid var(--ink); }
+.queue-item.later { border: 2px dashed var(--muted); color: var(--muted); background: transparent; }
 
 /* ---- Web section ------------------------------------------------------- */
-.web-section { background: var(--lavender); }
+.web-section { background: var(--sand); }
 .web-section .wrap { display: flex; flex-direction: column; gap: 40px; }
 .phone-art { flex: 1 1 300px; display: flex; justify-content: center; }
 .phone-art .phone {
-  width: 280px; height: 420px; border-radius: 40px; background: var(--ink); padding: 22px; color: #fff;
-  display: flex; flex-direction: column; gap: 14px; transform: rotate(-3deg); box-shadow: 16px 16px 0 var(--lime);
+  width: 280px; height: 420px; border-radius: 40px; background: var(--ink); padding: 22px; color: var(--paper);
+  display: flex; flex-direction: column; gap: 14px; transform: rotate(-3deg); box-shadow: 16px 16px 0 var(--accent);
 }
 .phone-art .phone .big { font-family: var(--font-display); font-weight: 800; font-size: 30px; line-height: 1; }
-.phone-art .phone .block { height: 110px; border-radius: 18px; background: var(--coral); }
+.phone-art .phone .block { height: 110px; border-radius: var(--radius-md); background: var(--panel); }
 .phone-art .phone .row { padding: 14px; border-radius: 14px; text-align: center; font-weight: 600; }
 .checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
 .checks li { display: flex; gap: 12px; align-items: flex-start; }
@@ -143,20 +168,20 @@ p { margin: 0; }
 
 /* ---- Instant site preview --------------------------------------------- */
 .preview-card {
-  width: 100%; max-width: 880px; margin: 0 auto; padding: 24px; border-radius: 28px; background: #fff;
-  border: 2.5px solid var(--ink); font-size: 17px; display: flex; flex-direction: column; gap: 16px;
+  width: 100%; max-width: 880px; margin: 0 auto; padding: 24px; border-radius: var(--radius-lg); background: var(--surface);
+  border: 2px solid var(--ink); box-shadow: var(--shadow-card); font-size: 17px; display: flex; flex-direction: column; gap: 16px;
 }
 .preview-card form { display: flex; flex-direction: column; gap: 12px; }
-.preview-card .card-title { font-family: var(--font-display); font-weight: 800; font-size: 24px; line-height: 1.1; }
+.preview-card .card-title { font-family: var(--font-display); font-weight: 700; font-size: 24px; line-height: 1.1; letter-spacing: -.02em; }
 .field-row { display: flex; flex-wrap: wrap; gap: 10px; }
 .input {
-  min-height: 50px; padding: 12px 14px; border-radius: 14px; border: 2px solid var(--ink);
-  font-size: 17px; color: var(--ink); background: #fff; width: 100%;
+  min-height: 50px; padding: 12px 14px; border-radius: var(--radius-md); border: 1.5px solid var(--muted);
+  font-size: 17px; color: var(--ink); background: var(--surface); width: 100%;
 }
-.input-pill { min-height: 56px; padding: 14px 18px; border-radius: 999px; font-size: 18px; }
+.input-pill { min-height: 56px; padding: 14px 18px; border-radius: var(--radius-md); font-size: 18px; }
 .preview-url { flex: 999 1 240px; min-width: 0; width: auto; }
-.btn-sm { min-height: 56px; padding: 14px 26px; border: none; border-radius: 999px; font-weight: 600; font-size: 18px; cursor: pointer; background: var(--accent); color: #fff; }
-.btn-ghost { min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 2px solid var(--ink); background: #fff; color: var(--ink); font-weight: 600; font-size: 15px; cursor: pointer; }
+.btn-sm { min-height: 56px; padding: 14px 26px; border: none; border-radius: 999px; font-family: var(--font-display); font-weight: 600; font-size: 18px; cursor: pointer; background: var(--accent); color: var(--on-accent); }
+.btn-ghost { min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 2px solid var(--ink); background: var(--surface); color: var(--ink); font-weight: 600; font-size: 15px; cursor: pointer; }
 .error { color: var(--error); font-weight: 500; }
 .note { color: var(--muted); font-size: 15px; }
 
@@ -166,14 +191,14 @@ p { margin: 0; }
 .preview-controls .biz { flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px; }
 .preview-controls label { font-weight: 600; font-size: 15px; }
 .templates { flex: 2 1 300px; display: flex; flex-wrap: wrap; gap: 8px; }
-.tpl-btn { min-height: 48px; padding: 8px 16px; border-radius: 999px; border: 2px solid var(--ink); background: #fff; color: var(--ink); font-weight: 600; font-size: 15px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
-.tpl-btn[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.tpl-btn { min-height: 48px; padding: 8px 16px; border-radius: 999px; border: 2px solid var(--ink); background: var(--surface); color: var(--ink); font-weight: 600; font-size: 15px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+.tpl-btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .tpl-btn .swatch { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #fff; box-shadow: 0 0 0 1.5px var(--ink); }
 
 /* The mock reads its colors from these custom properties (set from JS per template). */
 .mock { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
 .laptop { flex: 2 1 380px; min-width: 0; border-radius: 18px; border: 2px solid var(--ink); overflow: hidden; background: var(--t-bg); color: var(--t-fg); }
-.laptop .bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: var(--line); color: var(--ink); }
+.laptop .bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: var(--sand); color: var(--ink); }
 .laptop .dot { width: 10px; height: 10px; border-radius: 50%; }
 .laptop .addr { flex: 1; min-width: 0; margin-left: 6px; padding: 4px 12px; border-radius: 999px; background: #fff; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .laptop .page { padding: 20px; display: flex; flex-direction: column; gap: 16px; }
@@ -198,7 +223,7 @@ p { margin: 0; }
 .handset .b1 { background: var(--t-b1bg); color: var(--t-b1fg); }
 .handset .b2 { border: 2px solid var(--t-b2); padding: 8px; }
 .handset .b3 { background: var(--t-tile); }
-.added-note { align-self: flex-start; padding: 12px 20px; border-radius: 999px; background: var(--lime); font-weight: 600; }
+.added-note { align-self: flex-start; padding: 12px 20px; border-radius: 999px; background: var(--sand); font-weight: 600; }
 
 /* ---- Pricing ----------------------------------------------------------- */
 #pricing { display: flex; flex-direction: column; gap: 56px; }
@@ -207,48 +232,48 @@ p { margin: 0; }
 .group-head h3 { font-size: 32px; }
 .group-head.center { align-items: center; gap: 16px; }
 .cards { display: flex; flex-wrap: wrap; gap: 20px; }
-.callout { padding: 16px 20px; border-radius: 18px; font-weight: 500; }
-.callout-lime { background: var(--lime); }
-.callout-line { border: 2px solid var(--ink); }
+.callout { padding: 16px 20px; border-radius: var(--radius-md); font-weight: 500; }
+.callout-lime { background: var(--sand); }
+.callout-line { border: 2px solid var(--ink); background: var(--surface); }
 
 .opt {
-  flex: 1 1 300px; min-height: 220px; padding: 32px; border-radius: 32px; border: 2.5px solid var(--ink);
-  background: #fff; color: var(--ink); text-align: left; cursor: pointer;
+  flex: 1 1 300px; min-height: 220px; padding: 32px; border-radius: var(--radius-lg); border: 2px solid var(--ink);
+  background: var(--surface); color: var(--ink); text-align: left; cursor: pointer;
   display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
 }
 .cards.three .opt { flex-basis: 260px; }
-.opt[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.opt[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .opt .top { width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-.opt .name { font-weight: 600; }
+.opt .name { font-family: var(--font-display); font-weight: 600; }
 .opt .name small { font-size: 14px; font-weight: 400; color: var(--muted); }
 .opt[aria-pressed="true"] .name small { color: var(--soft); }
-.opt .tag { padding: 4px 12px; border-radius: 999px; background: var(--line); color: var(--ink); font-size: 14px; font-weight: 600; }
-.opt[aria-pressed="true"] .tag { background: var(--lime); }
-.opt .price { font-family: var(--font-display); font-weight: 800; font-size: 48px; line-height: 1; }
+.opt .tag { padding: 4px 12px; border-radius: 999px; background: var(--sand); color: var(--ink); font-size: 14px; font-weight: 600; }
+.opt[aria-pressed="true"] .tag { background: var(--accent); color: var(--on-accent); }
+.opt .price { font-family: var(--font-display); font-weight: 700; font-size: 48px; line-height: 1; letter-spacing: -.02em; }
 .opt .price small { font-family: var(--font-body); font-weight: 600; font-size: 22px; }
 .opt .desc { color: var(--muted); }
 .opt[aria-pressed="true"] .desc { color: var(--soft); }
 
-.seg { display: flex; padding: 4px; border-radius: 999px; border: 2px solid var(--ink); gap: 4px; }
-.seg button { min-height: 44px; padding: 8px 18px; border: none; border-radius: 999px; background: #fff; color: var(--ink); font-weight: 600; font-size: 16px; cursor: pointer; }
-.seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.seg { display: flex; padding: 4px; border-radius: 999px; border: 2px solid var(--ink); gap: 4px; background: var(--surface); }
+.seg button { min-height: 44px; padding: 8px 18px; border: none; border-radius: 999px; background: var(--surface); color: var(--ink); font-weight: 600; font-size: 16px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 
 /* ---- Add-ons ----------------------------------------------------------- */
-.addons { background: var(--ink); color: #fff; }
+.addons { background: var(--ink); color: var(--paper); }
 .addons .wrap { display: flex; flex-direction: column; gap: 48px; }
 .addons .lead { color: var(--soft); }
 .addon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-.opt.addon { flex: none; min-height: 0; padding: 28px; border-radius: 24px; border-color: var(--panel); background: var(--panel); color: #fff; gap: 8px; }
-.opt.addon .top .name { font-family: var(--font-display); font-weight: 800; font-size: 26px; }
+.opt.addon { flex: none; min-height: 0; padding: 28px; border-radius: var(--radius-lg); border-color: var(--panel); background: var(--panel); color: var(--paper); gap: 8px; }
+.opt.addon .top .name { font-family: var(--font-display); font-weight: 700; font-size: 26px; letter-spacing: -.02em; }
 .opt.addon .desc { color: var(--soft); }
-.opt.addon strong { color: var(--lime); }
-.opt.addon[aria-pressed="true"] { background: #fff; color: var(--ink); border-color: var(--lime); }
+.opt.addon strong { color: var(--paper); }
+.opt.addon[aria-pressed="true"] { background: var(--paper); color: var(--ink); border-color: var(--accent); }
 .opt.addon[aria-pressed="true"] .desc { color: var(--muted); }
 .opt.addon[aria-pressed="true"] strong { color: var(--ink); }
-.addon-quote { padding: 28px; border-radius: 24px; background: var(--panel); display: flex; flex-direction: column; gap: 8px; }
+.addon-quote { padding: 28px; border-radius: var(--radius-lg); background: var(--panel); display: flex; flex-direction: column; gap: 8px; }
 .addon-quote h3 { font-size: 26px; }
 .addon-quote p { color: var(--soft); }
-.addon-quote a { color: var(--lime); font-weight: 600; }
+.addon-quote a { color: var(--paper); font-weight: 600; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
 /* ---- FAQ --------------------------------------------------------------- */
 .faq { display: flex; flex-wrap: wrap; gap: 56px; }
@@ -259,12 +284,14 @@ p { margin: 0; }
 .faq-item p { color: var(--muted); }
 
 /* ---- Contact + footer -------------------------------------------------- */
-.contact { background: var(--lime); }
+.contact { background: var(--sand); }
 .contact .wrap { display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; }
-.contact h2 { font-size: clamp(48px, 9vw, 120px); line-height: .92; letter-spacing: -.04em; max-width: 1000px; }
+.contact h2 { font-weight: 800; font-size: clamp(44px, 8vw, 104px); line-height: 1.02; letter-spacing: -.02em; max-width: 1000px; }
 .contact p { font-size: 22px; max-width: 620px; }
 .site-footer { padding-top: 32px; padding-bottom: 48px;
-  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 16px; }
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; color: var(--muted); font-size: 16px; }
+.site-footer .flogo { display: inline-flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.site-footer .flogo img { height: 24px; width: auto; min-width: 96px; }
 
 /* ---- Floating order bar ------------------------------------------------ */
 /* Hidden until the visitor selects something; body.has-order is set from JS. */
@@ -275,32 +302,32 @@ body.has-order .site-footer { padding-bottom: 160px; /* room for the floating or
 .order-bar {
   position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 50;
   width: calc(100% - 32px); max-width: 1100px; padding: 14px 14px 14px 24px; border-radius: 28px;
-  background: var(--ink); color: #fff; box-shadow: 0 12px 40px rgba(14, 14, 16, .35);
+  background: var(--ink); color: var(--paper); box-shadow: 0 12px 40px rgba(15, 61, 46, .35);
   display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px;
 }
 .order-bar .summary { flex: 999 1 240px; min-width: 0; display: flex; flex-direction: column; }
 .order-bar .summary strong { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.order-bar .status { font-size: 15px; color: var(--lime); }
+.order-bar .status { font-size: 15px; color: var(--soft); }
 .order-bar .stat { flex: 1 1 auto; display: flex; flex-direction: column; align-items: flex-start; }
 .order-bar .stat small { font-size: 14px; color: var(--soft); }
-.order-bar .stat .today { font-family: var(--font-display); font-weight: 800; font-size: 28px; line-height: 1; }
+.order-bar .stat .today { font-family: var(--font-display); font-weight: 700; font-size: 28px; line-height: 1; }
 .order-bar .stat .then { font-weight: 600; }
-.checkout-btn { flex: 0 0 auto; min-height: 52px; padding: 12px 28px; border: none; border-radius: 999px; font-weight: 600; font-size: 18px; background: var(--lime); color: var(--ink); cursor: pointer; }
-.checkout-btn:disabled { background: #3A3A42; color: #B9B9C2; cursor: not-allowed; }
+.checkout-btn { flex: 0 0 auto; min-height: 52px; padding: 12px 28px; border: none; border-radius: 999px; font-family: var(--font-display); font-weight: 600; font-size: 18px; background: var(--accent); color: var(--on-accent); cursor: pointer; }
+.checkout-btn:disabled { background: var(--panel); color: var(--soft); cursor: not-allowed; }
 
 /* ---- Checkout dialog --------------------------------------------------- */
-dialog.checkout { width: calc(100% - 32px); max-width: 640px; max-height: calc(100vh - 32px); padding: 0; border: none; border-radius: 28px; background: #fff; color: var(--ink); }
-dialog.checkout::backdrop { background: rgba(14, 14, 16, .6); }
+dialog.checkout { width: calc(100% - 32px); max-width: 640px; max-height: calc(100vh - 32px); padding: 0; border: none; border-radius: var(--radius-lg); background: var(--paper); color: var(--ink); }
+dialog.checkout::backdrop { background: rgba(15, 61, 46, .6); }
 .checkout-inner { padding: 28px; display: flex; flex-direction: column; gap: 18px; }
 .checkout-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .checkout-head h2 { font-size: 30px; line-height: 1.05; }
-.close-btn { width: 44px; height: 44px; flex: none; border-radius: 50%; border: 2px solid var(--ink); background: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.close-btn { width: 44px; height: 44px; flex: none; border-radius: 50%; border: 2px solid var(--ink); background: var(--surface); cursor: pointer; display: flex; align-items: center; justify-content: center; }
 .lines { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
 .lines li { padding: 12px 0; border-bottom: 1.5px solid var(--line); display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
 .lines .label { display: flex; flex-direction: column; font-weight: 600; }
 .lines .label small { font-size: 14px; font-weight: 400; color: var(--muted); }
 .lines .amt { font-weight: 600; white-space: nowrap; }
-.totals { padding: 16px 18px; border-radius: 16px; background: var(--lavender); display: flex; flex-direction: column; gap: 6px; }
+.totals { padding: 16px 18px; border-radius: var(--radius-md); background: var(--sand); display: flex; flex-direction: column; gap: 6px; }
 .totals div { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); }
 .totals div.strong { font-weight: 600; font-size: 19px; color: var(--ink); }
 .checkout-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
@@ -310,9 +337,10 @@ textarea.input { min-height: 96px; resize: vertical; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; } /* spam honeypot */
 .checkout-fields label { font-weight: 600; font-size: 15px; }
 .checkout-fields label span { font-weight: 400; color: var(--muted); }
-.pay-btn { min-height: 58px; padding: 14px 28px; border: none; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 600; font-size: 19px; cursor: pointer; }
+.pay-btn { min-height: 58px; padding: 14px 28px; border: none; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-family: var(--font-display); font-weight: 600; font-size: 19px; cursor: pointer; }
 .done { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
-.done .badge { padding: 6px 14px; border-radius: 999px; background: var(--lime); font-weight: 600; font-size: 14px; }
+.done .badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 8px; border-radius: 999px; background: var(--sand); font-weight: 600; font-size: 14px; }
+.done .badge img { width: 20px; height: 20px; }
 .done p.big { font-size: 19px; }
 .done p.muted { color: var(--muted); }
 .checkout-form { display: flex; flex-direction: column; gap: 18px; margin: 0; }
@@ -329,15 +357,16 @@ textarea.input { min-height: 96px; resize: vertical; }
 <body>
 
 <header class="site-header wrap">
-  <a class="logo" href="#top">Handled</a>
+  <a class="logo" href="#top" aria-label="Onhand, back to top"><img src="/brand/assets/logo/onhand-logo-forest.svg" alt="Onhand" width="895" height="197"></a>
 </header>
 
 <main id="top">
 
   <!-- Hero -->
   <section class="hero wrap">
-    <p class="pill pill-lime">Design and websites for small businesses</p>
-    <h1>Your design and your website. Handled.</h1>
+    <svg class="rings" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="18" opacity=".16"/><circle cx="50" cy="50" r="28" opacity=".12"/><circle cx="50" cy="50" r="38" opacity=".09"/><circle cx="50" cy="50" r="48" opacity=".07"/></svg>
+    <p class="pill pill-status"><img src="/brand/assets/icon/onhand-icon-forest.svg" alt="" width="24" height="24">Always on hand. Always growing.</p>
+    <h1>Your design and your website, always on hand.</h1>
     <p class="sub">A design subscription for menus, signs, posts and everything else your business needs made. Need a website too? We build, host and keep that current as well.</p>
     <div class="actions">
       <a class="btn btn-primary" href="#design">I need ongoing design</a>
@@ -362,14 +391,14 @@ textarea.input { min-height: 96px; resize: vertical; }
   <!-- Two paths -->
   <section class="paths wrap" aria-label="Choose a path">
     <a class="path path-design" href="#design">
-      <span class="badge">Handled Design</span>
+      <span class="badge">Onhand Design</span>
       <span>
         <span class="title">A designer on call, without the hire.</span>
         <span class="desc">Unlimited requests, delivered one at a time. From $599 a month.</span>
       </span>
     </a>
     <a class="path path-web" href="#web">
-      <span class="badge">Handled Web</span>
+      <span class="badge">Onhand Web</span>
       <span>
         <span class="title">A website you never have to touch.</span>
         <span class="desc">We design it, host it and make your batch changes. From $29 a month.</span>
@@ -380,7 +409,7 @@ textarea.input { min-height: 96px; resize: vertical; }
   <!-- Design -->
   <section id="design" class="wrap section-pad split">
     <div class="split-main">
-      <p class="eyebrow">Handled Design</p>
+      <p class="eyebrow">Onhand Design</p>
       <h2 class="h2-lg">Ask for anything. Get it back in days.</h2>
       <p class="body">Add as many requests as you like. We work through them in the order you choose, and most pieces come back in two to three business days. Pause in slow months.</p>
       <div class="chips">
@@ -411,20 +440,20 @@ textarea.input { min-height: 96px; resize: vertical; }
           <div class="phone">
             <span class="big">Open today until 9</span>
             <span class="block"></span>
-            <span class="row" style="background: var(--lime); color: var(--ink)">Call now</span>
-            <span class="row" style="border: 2px solid #fff">Get directions</span>
-            <span class="row" style="background: #2A2A30">See the menu</span>
+            <span class="row" style="background: var(--accent); color: var(--on-accent)">Call now</span>
+            <span class="row" style="border: 2px solid var(--paper)">Get directions</span>
+            <span class="row" style="background: var(--panel)">See the menu</span>
           </div>
         </div>
         <div class="split-main">
-          <p class="eyebrow">Handled Web</p>
+          <p class="eyebrow">Onhand Web</p>
           <h2 class="h2-lg">See your new site before you commit.</h2>
           <p class="body">Enter your current site for an instant preview in our style. Add a $10 custom preview built from your real content, credited toward your setup fee. We launch in about two weeks, then host it and keep it current.</p>
           <ul class="checks">
-            <li><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E0E10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Designed for phones first</span></li>
-            <li><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E0E10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Set up so search engines and AI assistants can read your hours, menu and location</span></li>
-            <li><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E0E10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Send batch changes to one email address and we take care of them</span></li>
-            <li><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0E0E10" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Your domain and content stay yours</span></li>
+            <li><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F3D2E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Designed for phones first</span></li>
+            <li><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F3D2E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Set up so search engines and AI assistants can read your hours, menu and location</span></li>
+            <li><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F3D2E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Send batch changes to one email address and we take care of them</span></li>
+            <li><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F3D2E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Your domain and content stay yours</span></li>
           </ul>
         </div>
       </div>
@@ -445,7 +474,7 @@ textarea.input { min-height: 96px; resize: vertical; }
         <!-- Step 2: the preview -->
         <div id="preview-result" hidden style="display:flex; flex-direction:column; gap:16px">
           <div class="preview-head">
-            <h3><span data-bind="business">Your Business</span>, handled.</h3>
+            <h3><span data-bind="business">Your Business</span>, on hand.</h3>
             <button class="btn-ghost" type="button" id="preview-back">Change website</button>
           </div>
           <div class="preview-controls">
@@ -566,7 +595,7 @@ textarea.input { min-height: 96px; resize: vertical; }
         </button>
       </div>
     </div>
-    <p class="callout callout-line" id="note-no-setup" hidden>No setup fee: with a design plan, your website redesign is handled as a design request.</p>
+    <p class="callout callout-line" id="note-no-setup" hidden>No setup fee: with a design plan, your website redesign is done as a design request.</p>
   </section>
 
   <!-- Add-ons -->
@@ -583,14 +612,14 @@ textarea.input { min-height: 96px; resize: vertical; }
           <strong>From $750</strong>
         </button>
         <button class="opt addon" type="button" data-group="add" data-value="search" aria-pressed="false">
-          <span class="top"><span class="name">Handled Search</span><span class="tag" data-off="Add" data-on="Added">Add</span></span>
+          <span class="top"><span class="name">Onhand Search</span><span class="tag" data-off="Add" data-on="Added">Add</span></span>
           <span class="desc">Google profile, listings and question-and-answer content kept accurate for search and AI assistants.</span>
           <strong id="search-price">$349 setup, then $99 / month</strong>
         </button>
         <div class="addon-quote">
           <h3>Apps and custom builds</h3>
           <p>Loyalty apps, booking flows and customer tools, built to order.</p>
-          <a href="mailto:hello@handled.co">Ask for a quote</a>
+          <a class="contact-email" href="mailto:hello@onhand.design">Ask for a quote</a>
         </div>
       </div>
     </div>
@@ -600,7 +629,7 @@ textarea.input { min-height: 96px; resize: vertical; }
   <section id="faq" class="wrap section-pad faq">
     <h2 class="h2-lg">Fair questions.</h2>
     <div class="faq-list">
-      <div class="faq-item"><h3>Which should I start with?</h3><p>If you are constantly needing menus, signs and posts made, start with a design plan. If your website is the main problem, start with Handled Web. Not sure? Book a call and we will tell you honestly.</p></div>
+      <div class="faq-item"><h3>Which should I start with?</h3><p>If you are constantly needing menus, signs and posts made, start with a design plan. If your website is the main problem, start with Onhand Web. Not sure? Book a call and we will tell you honestly.</p></div>
       <div class="faq-item"><h3>How does the $10 credit work?</h3><p>A custom preview is $10. It comes off your setup fee when you launch, or off your first month if you join a design plan. If you do not go ahead, the $10 is all you pay.</p></div>
       <div class="faq-item"><h3>Can I move between plans?</h3><p>Yes. Plans are month to month, so you can upgrade, downgrade or switch at your next billing date.</p></div>
       <div class="faq-item"><h3>Who owns my designs and website?</h3><p>You do: every file we make, including editable originals, plus your domain and content.</p></div>
@@ -614,13 +643,13 @@ textarea.input { min-height: 96px; resize: vertical; }
     <div class="wrap section-pad">
       <h2>What is on your list?</h2>
       <p>Pick your plans above and send them to us from the bar below, or email us first with questions.</p>
-      <a class="btn btn-dark" href="mailto:hello@handled.co">Email hello@handled.co</a>
+      <a class="btn btn-dark contact-email" href="mailto:hello@onhand.design" data-label="Email {email}">Email hello@onhand.design</a>
     </div>
   </section>
 </main>
 
 <footer class="site-footer wrap">
-  <span>Handled · Design and websites for small businesses</span>
+  <span class="flogo"><img src="/brand/assets/logo/onhand-logo-forest.svg" alt="Onhand" width="895" height="197" loading="lazy"><span>Design and websites for small businesses · © 2026 Onhand</span></span>
   <span>Designed and built by Ethan</span>
 </footer>
 
@@ -641,7 +670,7 @@ textarea.input { min-height: 96px; resize: vertical; }
     <div class="checkout-head">
       <h2 id="checkout-title">Send your inquiry</h2>
       <button class="close-btn" type="button" id="close-checkout" aria-label="Close">
-        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#0E0E10" stroke-width="2.5" stroke-linecap="round"><path d="M3 3l12 12M15 3L3 15"/></svg>
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#0F3D2E" stroke-width="2.5" stroke-linecap="round"><path d="M3 3l12 12M15 3L3 15"/></svg>
       </button>
     </div>
 
@@ -677,7 +706,7 @@ textarea.input { min-height: 96px; resize: vertical; }
     </form>
 
     <div class="done" id="co-done" role="status" hidden>
-      <span class="badge">Inquiry sent</span>
+      <span class="badge"><img src="/brand/assets/icon/onhand-icon-forest.svg" alt="" width="20" height="20">Inquiry sent</span>
       <p class="big">Thanks, <span id="co-done-name"></span>. We'll reply to <strong id="co-done-email"></strong> within one business day.</p>
       <p class="muted">We'll go over your picks, answer questions and confirm pricing. Once you approve, we'll send a link to get started.</p>
       <button class="btn-ghost" type="button" id="co-back" style="min-height:48px; font-size:16px; padding:10px 22px">Back to the page</button>
@@ -692,14 +721,20 @@ textarea.input { min-height: 96px; resize: vertical; }
   /* ======================================================================
      CONFIG: change these first
      ====================================================================== */
+  // Every mailto link on the page (class "contact-email") points here.
+  var CONTACT_EMAIL = 'hello@onhand.design';
+  document.querySelectorAll('a.contact-email').forEach(function (a) {
+    a.href = 'mailto:' + CONTACT_EMAIL;
+    if (a.dataset.label) a.textContent = a.dataset.label.replace('{email}', CONTACT_EMAIL);
+  });
+
   var CONFIG = {
-    // Where "Ask for a quote" and the contact button point (update the mailto links in the HTML too).
-    contactEmail: 'hello@handled.co',
+    contactEmail: CONTACT_EMAIL,
     // Inquiries are emailed to this address through FormSubmit (formsubmit.co, free, no account).
     // The FIRST inquiry sends an activation email to this address: click the link in it once,
     // then every inquiry after that arrives in this inbox. After activating, you can replace the
     // address with the random string FormSubmit gives you so the email isn't in the page source.
-    inquiryEmail: 'ethanphilipgrove@gmail.com', // temporary until a handled.co inbox exists
+    inquiryEmail: 'ethanphilipgrove@gmail.com', // form delivery only (FormSubmit); temporary until the onhand.design inbox is set up
     // Called when someone submits the inquiry form. Later, a "pay now" / "subscribe now"
     // option can branch here to a Stripe Checkout redirect instead.
     submitInquiry: function (inquiry) {
@@ -718,7 +753,7 @@ textarea.input { min-height: 96px; resize: vertical; }
   function inquiryEmailFields(q) {
     var c = q.contact;
     return {
-      _subject: 'New Handled inquiry: ' + c.business + (q.summary ? ' (' + q.summary + ')' : ''),
+      _subject: 'New Onhand inquiry: ' + c.business + (q.summary ? ' (' + q.summary + ')' : ''),
       _template: 'box',
       _replyto: c.email,
       _honey: q.honeypot,
@@ -774,15 +809,15 @@ textarea.input { min-height: 96px; resize: vertical; }
       if (freeHosting) items.push({ label: 'Hosting', when: 'free while you are a design member', price: '$0' });
       else { webRecurring += web.price; planRecurring = web.price; items.push({ label: web.label, when: period, price: fmt(web.price * mult) }); }
     }
-    if (design && web) items.push({ label: 'Website redesign', when: 'handled as a design request', price: '$0' });
+    if (design && web) items.push({ label: 'Website redesign', when: 'done as a design request', price: '$0' });
     if (setup) { oneTime += setup.price; items.push({ label: setup.label, when: oneWhen, price: fmt(setup.price) }); }
     if (s.preview) items.push({ label: 'Custom website preview' + (s.site ? ' for ' + s.site : ''), when: 'to start', price: fmt(PREVIEW_FEE) });
     if (adds.photo) { oneTime += PHOTO_FROM; items.push({ label: 'Photo shoot (starting price)', when: oneWhen, price: fmt(PHOTO_FROM) }); }
     if (adds.search) {
       oneTime += SEARCH_SETUP;
-      items.push({ label: 'Handled Search setup', when: oneWhen, price: fmt(SEARCH_SETUP) });
-      if (studio) items.push({ label: 'Handled Search upkeep', when: 'included with Studio', price: '$0' });
-      else { webRecurring += SEARCH_MONTHLY; upkeepMonthly = SEARCH_MONTHLY; items.push({ label: 'Handled Search upkeep', when: launchFlow ? period : 'per month', price: fmt(launchFlow ? SEARCH_MONTHLY * mult : SEARCH_MONTHLY) }); }
+      items.push({ label: 'Onhand Search setup', when: oneWhen, price: fmt(SEARCH_SETUP) });
+      if (studio) items.push({ label: 'Onhand Search upkeep', when: 'included with Studio', price: '$0' });
+      else { webRecurring += SEARCH_MONTHLY; upkeepMonthly = SEARCH_MONTHLY; items.push({ label: 'Onhand Search upkeep', when: launchFlow ? period : 'per month', price: fmt(launchFlow ? SEARCH_MONTHLY * mult : SEARCH_MONTHLY) }); }
     }
 
     // The $10 preview is credited toward the final purchase.
@@ -897,7 +932,7 @@ textarea.input { min-height: 96px; resize: vertical; }
   var TEMPLATES = [
     { id: 'midnight', label: 'Midnight', swatch: '#0E0E10', bg: '#0E0E10', fg: '#FFFFFF', sub: '#D5D5DC', block: '#FF6B4A', tile: '#2A2A30', b1bg: '#C8F031', b1fg: '#0E0E10', b2: '#FFFFFF' },
     { id: 'ember',    label: 'Ember',    swatch: '#FF6B4A', bg: '#FF6B4A', fg: '#0E0E10', sub: '#2A2A30', block: '#0E0E10', tile: '#FF8C70', b1bg: '#0E0E10', b1fg: '#FFFFFF', b2: '#0E0E10' },
-    { id: 'violet',   label: 'Violet',   swatch: 'var(--accent)', bg: 'var(--accent)', fg: '#FFFFFF', sub: '#E4E1FF', block: '#C8F031', tile: '#6A5CFF', b1bg: '#FFFFFF', b1fg: '#0E0E10', b2: '#FFFFFF' }
+    { id: 'violet',   label: 'Violet',   swatch: '#4B3BFF', bg: '#4B3BFF', fg: '#FFFFFF', sub: '#E4E1FF', block: '#C8F031', tile: '#6A5CFF', b1bg: '#FFFFFF', b1fg: '#0E0E10', b2: '#FFFFFF' }
   ];
   var template = 'midnight';
 
@@ -1027,7 +1062,7 @@ textarea.input { min-height: 96px; resize: vertical; }
       var f = inquiryEmailFields(inquiry), body = Object.keys(f).filter(function (k) { return k.charAt(0) !== '_'; })
         .map(function (k) { return k + ': ' + f[k]; }).join('\n');
       var a = document.createElement('a');
-      a.href = 'mailto:' + CONFIG.inquiryEmail + '?subject=' + encodeURIComponent(f._subject) + '&body=' + encodeURIComponent(body);
+      a.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(f._subject) + '&body=' + encodeURIComponent(body);
       a.textContent = 'email it to us instead';
       err.textContent = 'Something went wrong sending your inquiry. Please try again, or ';
       err.appendChild(a); err.appendChild(document.createTextNode('.'));
