@@ -276,6 +276,8 @@ footer .note{margin-top:22px;opacity:.65;font-size:12.5px}
   .item.has-img{grid-template-columns:minmax(0,1fr) 96px}
   .item .pic{width:96px;height:96px}
   footer .cols{grid-template-columns:repeat(3,1fr)}
+  footer .ftop{display:grid;grid-template-columns:auto 1fr;column-gap:64px;align-items:start}
+  footer .ftop .cols{margin-top:0}
 }
 </style>
 </head>
@@ -560,18 +562,22 @@ footer .note{margin-top:22px;opacity:.65;font-size:12.5px}
 
 <footer>
   <div class="wrap">
-    <div class="logo"><img src="images/up-cellar-logo.png" alt="Up Cellar" width="485" height="854" loading="lazy"></div>
-    <div class="cols">
-      <div>63 N Baldwin St, upstairs<br>Bargersville, IN 46106</div>
-      <div>Wed–Thu 5–9pm · Fri 5–10pm<br>Sat 4–10pm · Sun 4–9pm</div>
-      <div><a href="tel:+13175330845">(317) 533-0845</a><br>21+ · smart casual</div>
-    </div>
-    <nav aria-label="Footer">
-      <a href="#/" data-r="">Home</a><a href="#/reservations" data-r="reservations">Reservations</a><a href="#/menu" data-r="menu">Menu</a><a href="#/events" data-r="events">Private Events</a><a href="#/about" data-r="about">About</a>
-    </nav>
-    <div class="social">
-      <a class="ot" target="_blank" rel="noopener">OpenTable</a>
-      <a class="map" target="_blank" rel="noopener">Google Maps</a>
+    <div class="ftop">
+      <div class="logo"><img src="images/up-cellar-logo.png" alt="Up Cellar" width="485" height="854" loading="lazy"></div>
+      <div class="fmain">
+      <div class="cols">
+        <div>63 N Baldwin St, upstairs<br>Bargersville, IN 46106</div>
+        <div>Wed–Thu 5–9pm · Fri 5–10pm<br>Sat 4–10pm · Sun 4–9pm</div>
+        <div><a href="tel:+13175330845">(317) 533-0845</a><br>21+ · smart casual</div>
+      </div>
+      <nav aria-label="Footer">
+        <a href="#/" data-r="">Home</a><a href="#/reservations" data-r="reservations">Reservations</a><a href="#/menu" data-r="menu">Menu</a><a href="#/events" data-r="events">Private Events</a><a href="#/about" data-r="about">About</a>
+      </nav>
+      <div class="social">
+        <a class="ot" target="_blank" rel="noopener">OpenTable</a>
+        <a class="map" target="_blank" rel="noopener">Google Maps</a>
+      </div>
+      </div>
     </div>
     <div class="family">
       <img src="images/taxman-hospitality-group.png" alt="Taxman Hospitality Group" width="494" height="270" loading="lazy">
