@@ -1,0 +1,949 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vino Villa — Redesign Concept</title>
+<meta name="description" content="Vino Villa — a wine bar and bistro in a renovated historic home at 200 N Madison Ave, Greenwood, Indiana. Chef-driven food, 400+ world wines and about 70 cheeses.">
+<meta name="theme-color" content="#3A0F17">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* ---- palette: Vino Villa's maroon and cream, with a soft gold for highlights on dark ---- */
+  --wine:#5B1A24;          /* their maroon: bands, buttons on light */
+  --night:#2A0B11;         /* darkest wine: header, footer, dark sections */
+  --deep:#3A0F17;          /* raised dark surfaces */
+  --gold:#D8B97A;          /* highlights and primary buttons on dark */
+  --cream:#FAF6EF;         /* page background */
+  --paper:#FFFDF9;         /* cards */
+  --ink:#2B1A1C;           /* text on light */
+  --muted:#6A585A;
+  --line:rgba(43,26,28,.14);
+  --on-dark:#FBF4EA;
+  --display:"Cormorant Garamond","Iowan Old Style",Georgia,serif;
+  --body:"Mulish",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --bar:64px;
+  --r:2px;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--body);color:var(--ink);background:var(--cream);line-height:1.6;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+a{color:inherit}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:var(--r)}
+[hidden]{display:none!important}
+
+.ribbon{background:var(--gold);color:var(--night);font-size:12px;font-weight:700;text-align:center;padding:5px 12px;letter-spacing:.04em}
+
+/* ---------- type ---------- */
+.eyebrow{font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:var(--wine)}
+.dark .eyebrow,.hero .eyebrow,.pagehead .eyebrow,.band .eyebrow{color:#EBD9B5}
+h2.big{font-family:var(--display);font-weight:600;font-size:clamp(38px,9.5vw,60px);line-height:1.02;margin:8px 0 18px}
+h2.big i{font-weight:500;color:var(--wine)}
+.dark h2.big i,.hero h2.big i,.pagehead h2.big i,.band h2.big i{color:var(--gold)}
+p.lead{font-size:18px;max-width:60ch}
+p.lead+p.lead{margin-top:14px}
+
+/* ---------- header + nav ---------- */
+header{position:sticky;top:0;z-index:30;background:transparent;color:var(--on-dark);height:var(--bar)}
+header::before,header::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;transition:opacity .3s ease}
+header::before{background:var(--night)}
+header::after{background:linear-gradient(rgba(42,11,17,.92),rgba(42,11,17,0));opacity:0}
+body.photo-head header{margin-bottom:calc(var(--bar)*-1)}
+body.photo-head:not(.nav-solid) header::before{opacity:0}
+body.photo-head:not(.nav-solid):not(.logo-hide) header::after{opacity:1}
+header .hright .btn{transition:opacity .3s ease,transform .3s ease}
+body.on-home:not(.nav-solid) header .hright .btn{opacity:0;transform:translateY(6px);visibility:hidden;pointer-events:none}
+header .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.logo .badge{width:46px;height:46px;border-radius:50%;background:var(--cream);display:grid;place-items:center;flex:none}
+.logo .badge img{width:40px;height:auto}
+.logo .word{font-family:var(--display);font-size:26px;font-weight:600;line-height:1;white-space:nowrap}
+header .logo{transition:opacity .3s ease}
+body.logo-hide header .logo{opacity:0;pointer-events:none;visibility:hidden}
+nav.top{display:none;gap:26px;font-size:14px;font-weight:600;letter-spacing:.06em}
+nav.top a{text-decoration:none;opacity:.88;padding:6px 0;border-bottom:2px solid transparent}
+nav.top a:hover{opacity:1}
+nav.top a[aria-current=page]{opacity:1;border-color:var(--gold)}
+.hright{display:flex;align-items:center;gap:8px}
+.burger{width:44px;height:44px;border-radius:var(--r);border:1px solid rgba(251,244,234,.35);background:rgba(42,11,17,.85);color:var(--on-dark);display:grid;place-items:center}
+.burger svg{width:22px;height:22px}
+.drawer{position:fixed;inset:0;z-index:50;background:var(--night);color:var(--on-dark);padding:14px 24px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow-y:auto}
+.drawer .dtop{display:flex;justify-content:space-between;align-items:center;height:50px}
+.drawer nav{margin-top:20px;display:grid}
+.drawer nav a{font-family:var(--display);font-weight:600;font-size:34px;line-height:1;text-decoration:none;padding:16px 0;border-bottom:1px solid rgba(251,244,234,.14)}
+.drawer nav a[aria-current=page]{color:var(--gold);font-style:italic}
+.drawer .dfoot{margin-top:auto;padding-top:24px;font-size:15px;opacity:.85;line-height:1.7}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:var(--r);border:1.5px solid transparent;font-weight:700;font-size:14px;letter-spacing:.06em;text-decoration:none;white-space:nowrap}
+.btn.go{background:var(--gold);color:var(--night)}
+.btn.go:hover{background:#E4C98F}
+.btn.ghost{border-color:rgba(251,244,234,.6);color:var(--on-dark)}
+.btn.ghost:hover{background:rgba(251,244,234,.08)}
+.btn.wine{background:var(--wine);color:#fff}
+.btn.line{border-color:var(--wine);color:var(--wine)}
+header .btn{min-height:40px;padding:0 16px;font-size:13px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.cta .btn{flex:1 1 150px;min-height:52px}
+
+/* ---------- top photos (home hero + page heads) ----------
+   Every photo with text on it sits under at least 90% dark wine so text passes WCAG AA
+   even over the brightest part of the image. */
+.hero,.pagehead{position:relative;overflow:hidden;color:var(--on-dark);
+  background:linear-gradient(rgba(42,11,17,.9),rgba(42,11,17,.95)),var(--img) center/cover,var(--night)}
+.hero{--img:url(images/wine-room.jpg);padding:calc(var(--bar) + 24px) 0 56px}
+.hero .crest{width:clamp(150px,40vw,210px);aspect-ratio:1;border-radius:50%;background:var(--cream);display:grid;place-items:center;margin-bottom:24px;box-shadow:0 0 0 6px rgba(251,244,234,.12)}
+.hero .crest img{width:84%;height:auto}
+.hero h1{font-family:var(--display);font-weight:600;font-size:clamp(40px,10vw,64px);line-height:1;margin-bottom:12px}
+.hero .sub{font-size:18px;max-width:38ch;opacity:.92;margin-bottom:26px}
+.facts{display:flex;flex-wrap:nowrap;gap:10px;margin-top:22px;font-size:clamp(11.5px,3.3vw,13px);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.facts span+span::before{content:"·";color:var(--gold);margin-right:10px}
+.award{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-size:13px;opacity:.95}
+.award img{width:46px;height:auto}
+.pagehead{padding:calc(var(--bar) + 44px) 0 40px}
+.pagehead p{opacity:.92;max-width:52ch;font-size:17px}
+.pagehead.under-tabs{padding-bottom:calc(32px + 56px)}
+
+/* ---------- sections ---------- */
+section{padding:64px 0 0}
+section.dark{background:var(--night);color:var(--on-dark);padding:64px 0;margin-top:64px}
+.center{text-align:center}
+.center p.lead{margin-left:auto;margin-right:auto}
+.split{display:grid;gap:28px;align-items:center}
+.split > *{min-width:0}
+.split img.ph{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);background:var(--deep)}
+.note-box{margin-top:22px;padding:16px 18px;border-radius:var(--r);background:rgba(91,26,36,.07);border-left:3px solid var(--wine);font-size:15px}
+.dark .note-box{background:rgba(216,185,122,.1);border-left-color:var(--gold)}
+.note-box b{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:4px}
+
+/* visit cards */
+.cards{display:grid;gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:22px;color:var(--ink)}
+.card h3{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--wine);margin-bottom:12px}
+.hours{list-style:none;padding:0}
+.hours li{display:flex;justify-content:space-between;gap:12px;padding:8px 10px;border-radius:var(--r);font-size:16px}
+.hours li.today{background:var(--wine);color:#fff;font-weight:700}
+.hours li.shut span:last-child{color:var(--muted)}
+.hours li.today.shut span:last-child{color:rgba(255,255,255,.8)}
+address{font-style:normal;font-weight:600;font-size:21px;line-height:1.3;margin-bottom:6px}
+.card .meta{color:var(--muted);font-size:14px;margin-bottom:16px}
+.links{display:grid;gap:10px}
+.links .btn{width:100%}
+
+/* home: their three highlights as an auto-advancing carousel */
+.carousel{margin-top:30px}
+.ctrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.ctrack::-webkit-scrollbar{display:none}
+@media (prefers-reduced-motion:reduce){.ctrack{scroll-behavior:auto}}
+.feat{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 8px}
+.feat img{width:min(230px,62vw);aspect-ratio:1;object-fit:cover;border-radius:50%;margin-bottom:20px;border:3px solid var(--gold)}
+.feat h3{font-family:var(--display);font-weight:600;font-size:30px;line-height:1.1}
+.feat p{font-size:16px;max-width:34ch;margin:10px auto 0;opacity:.88}
+.cctrl{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:20px}
+.dots{display:flex;gap:2px}
+.dots button{width:28px;height:28px;border:0;background:transparent;display:grid;place-items:center;padding:0}
+.dots button::before{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid var(--gold);transition:background .2s}
+.dots button[aria-current=true]::before{background:var(--gold)}
+.cpause{width:36px;height:36px;border-radius:50%;border:1px solid rgba(251,244,234,.45);background:transparent;color:var(--on-dark);display:grid;place-items:center}
+.cpause svg{width:14px;height:14px}
+
+/* numbers band */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
+.stat{text-align:center;padding:18px 8px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper)}
+.stat b{display:block;font-family:var(--display);font-size:clamp(30px,8vw,44px);font-weight:600;line-height:1;color:var(--wine)}
+.stat span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- menu ---------- */
+.menubar{position:sticky;top:var(--bar);z-index:20;padding:10px 0 0;margin:-56px -20px 0;background:transparent;transition:background-color .2s ease}
+.menubar.stuck{background:var(--night)}
+.tabs{display:flex;gap:6px;padding:0 20px}
+.tab{flex:1;min-height:46px;border-radius:var(--r) var(--r) 0 0;border:1px solid rgba(251,244,234,.4);border-bottom:0;background:transparent;font-weight:700;font-size:14px;letter-spacing:.04em;color:var(--on-dark);padding:0 6px}
+.tab[aria-selected=true]{background:var(--gold);color:var(--night);border-color:var(--gold)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 20px;background:var(--gold);scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:36px;padding:0 14px;border-radius:var(--r);border:1px solid rgba(42,11,17,.5);background:transparent;color:var(--night);font-size:14px;font-weight:600;white-space:nowrap}
+.chip.v{border:2px solid var(--night);font-weight:700}
+.chip.v[aria-pressed=true]{background:var(--night);color:#fff}
+.chip.static{border:0;padding-left:0;cursor:default}
+.menubar :focus-visible{outline:3px solid var(--night);outline-offset:2px}
+.tabs :focus-visible{outline-color:var(--gold)}
+.msec{padding-top:36px;scroll-margin-top:calc(var(--bar) + 118px)}
+.msec h3{font-family:var(--display);font-weight:600;font-size:34px;line-height:1.05}
+.msec .sub{color:var(--muted);font-size:14px;margin-top:4px}
+.items{display:grid;margin-top:10px}
+.item{padding:16px 0;border-bottom:1px dashed var(--line)}
+.item.has-img{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:14px;align-items:start}
+.item .pic{width:84px;height:84px;border-radius:var(--r);object-fit:cover;background:var(--deep)}
+.item .row{display:flex;align-items:baseline;gap:10px}
+.item .n{font-weight:700;font-size:17px;line-height:1.3}
+.item .lead{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px);min-width:16px}
+.item .p{font-weight:700;font-size:17px;color:var(--wine);white-space:nowrap}
+.item .d{color:var(--muted);font-size:15px;margin-top:4px;max-width:60ch}
+.item .x{font-size:13.5px;color:var(--wine);margin-top:6px;font-style:italic}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.b{font-size:11.5px;font-weight:700;letter-spacing:.04em;padding:3px 9px;border-radius:var(--r);background:rgba(43,26,28,.07)}
+.b.v{background:rgba(96,140,72,.16);color:#3D5A2C}
+.b.fav{background:rgba(91,26,36,.1);color:var(--wine)}
+.empty{padding:24px 0;color:var(--muted)}
+.fine{margin-top:28px;padding:18px;border-radius:var(--r);background:rgba(43,26,28,.05);font-size:13.5px;color:var(--muted)}
+.fine p+p{margin-top:8px}
+.fine b{color:var(--ink)}
+
+/* ---------- photo strips ---------- */
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,72%);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;padding:4px 20px 12px;margin:0 -20px;scrollbar-width:thin}
+.strip figure{margin:0;scroll-snap-align:start}
+.strip img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r);background:var(--deep)}
+.strip figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.dark .strip figcaption{color:rgba(251,244,234,.75)}
+.strip.wide img{aspect-ratio:4/3}
+
+/* ---------- forms ---------- */
+.form{display:grid;gap:14px;margin-top:20px}
+.form .row2{display:grid;gap:14px}
+.field{display:grid;gap:6px}
+.field label,.field legend{font-size:13px;font-weight:700;letter-spacing:.06em}
+.field .opt{font-weight:400;opacity:.75}
+.input{width:100%;min-height:50px;border-radius:var(--r);border:1.5px solid rgba(43,26,28,.3);background:#fff;padding:12px 14px;font-size:16px;color:var(--ink)}
+textarea.input{min-height:110px;resize:vertical}
+.dark .input{border-color:rgba(251,244,234,.35);background:rgba(251,244,234,.06);color:var(--on-dark)}
+.dark .input::placeholder{color:rgba(251,244,234,.55)}
+fieldset.field{border:0;padding:0}
+.radios{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:4px}
+.check{display:flex;gap:10px;align-items:center;font-size:15px;cursor:pointer}
+.check input{width:20px;height:20px;margin:0;accent-color:var(--wine)}
+.err{color:#B3261E;font-size:14px;font-weight:700}
+.dark .err{color:#FFB4A8}
+.form .btn{justify-self:start;min-height:52px;padding:0 30px}
+.sent{margin-top:20px;padding:20px;border-radius:var(--r);background:rgba(91,26,36,.07);border:1px solid rgba(91,26,36,.25)}
+.dark .sent{background:rgba(216,185,122,.12);border-color:rgba(216,185,122,.4)}
+.sent b{display:block;font-size:18px;margin-bottom:4px}
+.sent small{display:block;opacity:.8;margin-top:6px}
+
+/* ---------- about ---------- */
+.portrait{position:relative;max-width:440px;margin:0 auto}
+.portrait::before{content:"";position:absolute;inset:16px -12px -12px 16px;background:var(--wine);border-radius:var(--r)}
+.portrait img{position:relative;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}
+.pull{font-family:var(--display);font-style:italic;font-size:clamp(26px,6.4vw,34px);line-height:1.2;color:var(--wine);margin-top:22px}
+.list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px;padding:0;list-style:none}
+.list li{padding:14px 16px;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);font-weight:600;font-size:15px}
+.dark .list li{background:rgba(251,244,234,.05);border-color:rgba(251,244,234,.18);color:var(--on-dark)}
+
+/* ---------- newsletter + footer ---------- */
+.news{background:linear-gradient(rgba(42,11,17,.9),rgba(42,11,17,.95)),url(images/red-wine-patio.jpg) center/cover,var(--night);color:var(--on-dark);padding:60px 0;margin-top:64px}
+.news .form{max-width:560px;grid-template-columns:1fr;gap:10px}
+.news .eyebrow{color:#EBD9B5}
+footer{background:var(--night);color:var(--on-dark);padding:44px 0 30px;font-size:14px;border-top:1px solid rgba(216,185,122,.25)}
+.fbrand{display:flex;align-items:center;gap:14px}
+.fbrand .badge{width:64px;height:64px;border-radius:50%;background:var(--cream);display:grid;place-items:center}
+.fbrand .badge img{width:56px}
+.fbrand b{font-family:var(--display);font-size:30px;font-weight:600}
+.fgrid{display:grid;gap:22px;margin-top:28px;padding-top:24px;border-top:1px solid rgba(251,244,234,.14)}
+.fcol h3{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.fcol p{line-height:1.7;opacity:.92}
+.social{display:flex;gap:10px}
+.social a{width:44px;height:44px;border-radius:50%;border:1px solid rgba(251,244,234,.4);display:grid;place-items:center}
+.social svg{width:20px;height:20px}
+.flinks{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:24px;padding-top:18px;border-top:1px solid rgba(251,244,234,.14)}
+.flinks a{text-underline-offset:3px}
+footer .note{margin-top:16px;opacity:.68;font-size:12.5px}
+
+/* ---------- mobile dock ---------- */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--paper);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.dock a{min-height:50px;border-radius:var(--r);display:flex;align-items:center;justify-content:center;gap:7px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid var(--wine);color:var(--wine)}
+.dock a.go{background:var(--wine);border-color:var(--wine);color:#fff}
+.dock svg{width:18px;height:18px}
+
+/* ---------- photo viewer ---------- */
+.zoomable{cursor:zoom-in}
+.zoomable:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+dialog.lb{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(20,5,8,.95);color:var(--on-dark)}
+dialog.lb::backdrop{background:rgba(20,5,8,.95)}
+.lb-inner{height:100%;display:grid;grid-template-rows:auto 1fr auto;padding:12px 12px calc(16px + env(safe-area-inset-bottom))}
+.lb-top{display:flex;justify-content:space-between;align-items:center;font-size:14px;opacity:.85}
+.lb-stage{min-height:0;position:relative;margin:8px 0;touch-action:pan-y}
+.lb-stage img{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;width:auto;height:auto;border-radius:var(--r)}
+.lb-cap{text-align:center;font-family:var(--display);font-size:24px;font-weight:600;min-height:1.4em}
+.lb-nav{display:flex;justify-content:center;gap:12px;margin-top:10px}
+.lb button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(251,244,234,.35);background:rgba(251,244,234,.08);color:var(--on-dark);display:grid;place-items:center}
+.lb button svg{width:22px;height:22px}
+
+@media (max-width:359px){.logo .word{display:none}}
+@media (min-width:860px){
+  body{padding-bottom:0}
+  .dock,.burger{display:none}
+  nav.top{display:flex}
+  .cta .btn{flex:0 0 auto;padding:0 30px}
+  .hero{padding:calc(var(--bar) + 56px) 0 96px}
+  .hero .wrap{display:grid;grid-template-columns:auto 1fr;column-gap:64px;align-items:center}
+  .hero .crest{width:280px;margin:0}
+  .split{grid-template-columns:1fr 1fr;gap:56px}
+  .split.rev > :first-child{order:2}
+  .feat{flex-direction:row;justify-content:center;gap:48px;text-align:left}
+  .feat img{width:260px;margin:0}
+  .feat p{margin-left:0}
+  .ftxt{max-width:420px}
+  .menubar{margin:-56px 0 0}
+  .tabs{padding:0;max-width:600px}
+  .chips{box-shadow:0 0 0 100vmax var(--gold);clip-path:inset(0 -100vmax);padding-inline:0}
+  .menubar.stuck{box-shadow:0 0 0 100vmax var(--night);clip-path:inset(0 -100vmax)}
+  .items{grid-template-columns:1fr 1fr;column-gap:56px}
+  .item.has-img{grid-template-columns:minmax(0,1fr) 96px}
+  .item .pic{width:96px;height:96px}
+  .strip{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(4,1fr);overflow:visible;margin:0;padding:4px 0 0}
+  .strip.three{grid-template-columns:repeat(3,1fr)}
+  .form .row2{grid-template-columns:1fr 1fr}
+  .news .form{grid-template-columns:1fr auto;align-items:end}
+  .list{grid-template-columns:repeat(3,1fr)}
+  .fgrid{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="ribbon">Buy as is for $495 · Want changes? Request a quote</div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#/" data-r=""><span class="badge"><img src="images/vino-villa-logo.png" alt="" width="440" height="431"></span><span class="word">Vino Villa</span></a>
+    <nav class="top" aria-label="Main">
+      <a href="#/menu" data-r="menu">Menu</a>
+      <a href="#/wine" data-r="wine">Wine &amp; Cheese</a>
+      <a href="#/events" data-r="events">Events</a>
+      <a href="#/about" data-r="about">About</a>
+      <a href="#visit" data-scroll="visit">Hours &amp; Location</a>
+    </nav>
+    <div class="hright">
+      <a class="btn go ot" target="_blank" rel="noopener">Reserve</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="dtop">
+    <span class="logo"><span class="badge"><img src="images/vino-villa-logo.png" alt="" width="440" height="431"></span><span class="word">Vino Villa</span></span>
+    <button class="burger" id="close" aria-label="Close menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <nav aria-label="Mobile">
+    <a href="#/" data-r="">Home</a>
+    <a href="#/menu" data-r="menu">Menu</a>
+    <a href="#/wine" data-r="wine">Wine &amp; Cheese</a>
+    <a href="#/events" data-r="events">Events</a>
+    <a href="#/about" data-r="about">About</a>
+  </nav>
+  <div class="dfoot">200 N Madison Ave · Greenwood, IN 46142<br><a href="tel:+13178829463">(317) 882-9463</a> · <a href="mailto:Paul@vinovilla.com">Paul@vinovilla.com</a></div>
+</div>
+
+<main>
+
+<!-- ================= HOME ================= -->
+<div class="view" id="v-home">
+  <div class="hero">
+    <div class="wrap">
+      <div class="crest"><img src="images/vino-villa-logo.png" alt="Vino Villa" width="440" height="431"></div>
+      <div>
+        <h1>Wine bar &amp; bistro in Greenwood</h1>
+        <p class="sub">A warm, intimate space for chef-driven food and an extensive world wine selection, in a beautifully renovated historic home.</p>
+        <div class="cta">
+          <a class="btn go ot" target="_blank" rel="noopener">Reserve a table</a>
+          <a class="btn ghost" href="#/menu" data-r="menu">See the menu</a>
+        </div>
+        <div class="facts"><span>400+ wines</span><span>70 cheeses</span><span>Tue–Sat</span></div>
+        <div class="award"><img src="images/diners-choice-2026.png" alt="" width="300" height="300">OpenTable Diners’ Choice 2026</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="visit" style="padding-top:48px;scroll-margin-top:var(--bar)">
+    <div class="wrap split">
+      <div>
+        <div class="eyebrow">Plan your visit</div>
+        <h2 class="big">Hours &amp; <i>location</i></h2>
+        <p class="lead">Lunch and dinner, Tuesday through Saturday, at 200 North Madison Avenue in Greenwood. Book on OpenTable or give us a call.</p>
+        <div class="cta" style="margin-top:22px"><a class="btn wine ot" target="_blank" rel="noopener">Book on OpenTable</a><a class="btn line" href="tel:+13178829463">(317) 882-9463</a></div>
+      </div>
+      <div class="cards">
+        <div class="card"><h3>Hours</h3><ul class="hours"></ul></div>
+        <div class="card">
+          <h3>Find us</h3>
+          <address>200 North Madison Avenue<br>Greenwood, IN 46142</address>
+          <p class="meta">A renovated historic home with a patio</p>
+          <div class="links"><a class="btn wine map" target="_blank" rel="noopener">Get directions</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark center">
+    <div class="wrap">
+      <h2 class="big">Every occasion is <i>worth toasting</i></h2>
+      <p class="lead">Owners Paul and Laura Jacquin have created a warm, intimate space for chef-driven cuisine and an extensive world wine selection.</p>
+      <div class="carousel" id="feats" role="region" aria-roledescription="carousel" aria-label="Why visit Vino Villa">
+        <div class="ctrack" id="feats-track">
+          <div class="feat" role="group" aria-roledescription="slide" aria-label="1 of 3"><img src="images/black-and-blue.jpg" alt="Black and blue steak salad" loading="lazy" width="900" height="600"><div class="ftxt"><h3>Relax and unwind</h3><p>Stop in for lunch or dinner and enjoy our full menu, with 400+ wines to choose from.</p></div></div>
+          <div class="feat" role="group" aria-roledescription="slide" aria-label="2 of 3"><img src="images/red-wine-patio.jpg" alt="A glass of red wine on the patio" loading="lazy" width="600" height="900"><div class="ftxt"><h3>Fine wine &amp; cheeses</h3><p>Wines and about 70 cheeses from around the world, and right here in our own backyard.</p></div></div>
+          <div class="feat" role="group" aria-roledescription="slide" aria-label="3 of 3"><img src="images/dessert.jpg" alt="A slice of house dessert" loading="lazy" width="900" height="900"><div class="ftxt"><h3>Go ahead and indulge</h3><p>Our delicious desserts perfectly complement our wine. Ask your server what’s on tonight.</p></div></div>
+        </div>
+        <div class="cctrl">
+          <button type="button" class="cpause" id="feats-pause" aria-label="Pause slideshow"></button>
+          <div class="dots" id="feats-dots"></div>
+        </div>
+      </div>
+      <div class="cta" style="justify-content:center;margin-top:26px"><a class="btn ghost" href="#/about" data-r="about">Our story</a></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <img class="ph zoomable-one" src="images/patio-catering.jpg" alt="A catered spread on the Vino Villa patio" loading="lazy" width="1342" height="1080">
+      <div>
+        <div class="eyebrow">Private parties</div>
+        <h2 class="big">Your personal <i>party planner</i></h2>
+        <p class="lead">Birthdays, retirements, wedding and baby showers, corporate meetings, rehearsal dinners and small weddings. Let Vino Villa help make your event a smashing success.</p>
+        <div class="cta" style="margin-top:22px"><a class="btn wine" href="#/events" data-r="events">Plan a private event</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">From the kitchen &amp; the cellar</div>
+      <h2 class="big">A look <i>inside</i></h2>
+      <div class="strip">
+        <figure><img src="images/lasagna.jpg" alt="Traditional meat lasagna with garlic bread" loading="lazy" width="900" height="900"><figcaption>Traditional meat lasagna</figcaption></figure>
+        <figure><img src="images/dining-room.jpg" alt="The dining room and bar" loading="lazy" width="926" height="617"><figcaption>The dining room</figcaption></figure>
+        <figure><img src="images/red-sangria.jpg" alt="Red sangria with an orange slice" loading="lazy" width="600" height="900"><figcaption>Sangria</figcaption></figure>
+        <figure><img src="images/lobster-mac.jpg" alt="Shrimp and lobster mac n cheese" loading="lazy" width="900" height="600"><figcaption>Shrimp &amp; lobster mac n cheese</figcaption></figure>
+        <figure><img src="images/pizza.jpg" alt="A pizza from the kitchen" loading="lazy" width="629" height="900"><figcaption>Pizza</figcaption></figure>
+        <figure><img src="images/wine-room.jpg" alt="Shelves of wine in the wine room" loading="lazy" width="926" height="617"><figcaption>The wine room</figcaption></figure>
+        <figure><img src="images/basil-balsamic.jpg" alt="Tomato, basil and balsamic small plate" loading="lazy" width="600" height="900"><figcaption>Basil &amp; balsamic</figcaption></figure>
+        <figure><img src="images/white-sangria.jpg" alt="White sangria with orange and blueberries" loading="lazy" width="600" height="900"><figcaption>White sangria</figcaption></figure>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= MENU ================= -->
+<div class="view" id="v-menu" hidden>
+  <div class="pagehead under-tabs" style="--img:url(images/lasagna.jpg)">
+    <div class="wrap">
+      <div class="eyebrow">From scratch, chef driven</div>
+      <h2 class="big">The <i>menu</i></h2>
+      <p>Small plates and shareables, salads, pizzas, handhelds and hearty mains, with a wine pairing suggested for many dishes.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="menubar">
+      <div class="tabs" role="tablist" aria-label="Menus" id="tabs"></div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div id="list" role="tabpanel" tabindex="-1" aria-live="polite"></div>
+    <div class="fine">
+      <p><b>V</b> vegetarian option · <b>House favorite</b> marked on the menu. Ask your server which seasonal desserts are available.</p>
+      <p><b>Allergen warning:</b> our kitchen prepares food that may contain or come into contact with peanuts, crustaceans, eggs, tree nuts, wheat, milk, fish, soy and sesame. Please tell staff about any food allergies before ordering. We take precautions but can’t guarantee the absence of allergens due to shared equipment and preparation areas.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= WINE & CHEESE ================= -->
+<div class="view" id="v-wine" hidden>
+  <div class="pagehead" style="--img:url(images/wine-room.jpg)">
+    <div class="wrap">
+      <div class="eyebrow">From around the world, and our own backyard</div>
+      <h2 class="big">Wine &amp; <i>cheese</i></h2>
+      <p>An exquisite selection of wines by the glass or bottle to satisfy every palate and every wallet, alongside about 70 cheeses.</p>
+    </div>
+  </div>
+  <section>
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat"><b>400+</b><span>Wines</span></div>
+        <div class="stat"><b>70</b><span>Cheeses</span></div>
+        <div class="stat"><b>3</b><span>Pour sizes</span></div>
+      </div>
+    </div>
+    <div class="wrap split" style="margin-top:40px">
+      <div>
+        <div class="eyebrow">Our joy and highest priority</div>
+        <h2 class="big">Find the <i>perfect bottle</i></h2>
+        <p class="lead">Our diverse selection of wines by the glass or bottle will satisfy every wine lover’s palate and wallet. Helping you choose the perfect wine for a meal, party, wedding, gift or any occasion is our joy and highest priority.</p>
+        <p class="lead">Many dishes on our menu come with a suggested pairing, and by-the-glass wines are poured in 6 oz or 9 oz.</p>
+        <div class="cta" style="margin-top:22px"><a class="btn wine" href="#/wines" data-r="wines">See wines by the glass</a></div>
+      </div>
+      <img class="ph zoomable-one" src="images/wine-room.jpg" alt="Shelves of wine in the wine room" loading="lazy" width="926" height="617">
+    </div>
+  </section>
+  <section class="dark">
+    <div class="wrap split rev">
+      <div>
+        <div class="eyebrow">Built for sharing</div>
+        <h2 class="big">Cheese &amp; <i>small plates</i></h2>
+        <p class="lead">About 70 cheeses from around the world and close to home. Try the antipasto platter of fine meats and cheeses, hand-cut daily, or sizzling baked brie with raspberry preserves.</p>
+        <div class="cta" style="margin-top:22px"><a class="btn go" href="#/menu" data-r="menu">See shareables</a></div>
+      </div>
+      <img class="ph zoomable-one" src="images/basil-balsamic.jpg" alt="Tomato, basil and balsamic small plate" loading="lazy" width="600" height="900" style="aspect-ratio:4/5">
+    </div>
+  </section>
+</div>
+
+<!-- ================= EVENTS ================= -->
+<div class="view" id="v-events" hidden>
+  <div class="pagehead" style="--img:url(images/patio-catering.jpg)">
+    <div class="wrap">
+      <div class="eyebrow">Public &amp; private</div>
+      <h2 class="big"><i>Events</i></h2>
+      <p>Live music, wine tastings, educational classes and pairing dinners, plus the perfect setting for your own celebration.</p>
+      <div class="cta" style="margin-top:24px"><a class="btn go" href="#inquiry-card" data-scroll="inquiry-card">Plan a private event</a><a class="btn ghost ot" target="_blank" rel="noopener">Make a reservation</a></div>
+    </div>
+  </div>
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">Open to everyone</div>
+      <h2 class="big">At <i>the villa</i></h2>
+      <p class="lead">Our historic house and beautiful patio host social events open to the public, including live music, wine tastings, educational classes and pairing dinners. Join our newsletter below to hear about the next one.</p>
+      <ul class="list">
+        <li>Live music</li><li>Wine tastings</li><li>Educational classes</li><li>Pairing dinners</li>
+      </ul>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">Private parties</div>
+      <h2 class="big">Every occasion is <i>worth toasting</i></h2>
+      <div class="split" style="align-items:start">
+        <div>
+          <p class="lead">Our venue is the perfect place to celebrate special occasions, impress clients, treat your employees and celebrate with family and friends.</p>
+          <ul class="list" style="grid-template-columns:1fr 1fr">
+            <li>Birthdays</li><li>Anniversaries</li><li>Holiday parties</li><li>Business meetings</li><li>Bridal &amp; baby showers</li><li>Rehearsal dinners</li><li>Weddings</li><li>Retirements</li>
+          </ul>
+          <div class="cta" style="margin-top:22px"><a class="btn line" href="https://www.vinovilla.com/s/Vino-Villa-Catering-Menu-1-combined.pdf" target="_blank" rel="noopener">Catering &amp; parties menu (PDF)</a></div>
+        </div>
+        <div class="card" id="inquiry-card" style="padding:26px;scroll-margin-top:calc(var(--bar) + 12px)">
+          <h3>Private event inquiry</h3>
+          <p class="meta" style="margin:0">Tell us about your event and we’ll contact you within 2 business days.</p>
+          <form class="form" id="inquiry" novalidate>
+            <div class="row2">
+              <div class="field"><label for="iq-name">Name</label><input class="input" id="iq-name" autocomplete="name" required></div>
+              <div class="field"><label for="iq-email">Email</label><input class="input" id="iq-email" type="email" autocomplete="email" required></div>
+            </div>
+            <div class="row2">
+              <div class="field"><label for="iq-phone">Phone <span class="opt">(optional)</span></label><input class="input" id="iq-phone" type="tel" autocomplete="tel"></div>
+              <div class="field"><label for="iq-date">Event date</label><input class="input" id="iq-date" type="date" required></div>
+            </div>
+            <div class="row2">
+              <div class="field"><label for="iq-guests">Guests</label><input class="input" id="iq-guests" type="number" min="1" inputmode="numeric" required></div>
+              <div class="field"><label for="iq-type">Occasion</label>
+                <select class="input" id="iq-type" required>
+                  <option value="">Choose one</option><option>Birthday or anniversary</option><option>Wedding or rehearsal dinner</option><option>Bridal or baby shower</option><option>Corporate meeting</option><option>Holiday party</option><option>Retirement</option><option>Something else</option>
+                </select></div>
+            </div>
+            <div class="field"><label for="iq-msg">Tell us more <span class="opt">(optional)</span></label><textarea class="input" id="iq-msg" placeholder="Timing, food and wine ideas, what you’re celebrating"></textarea></div>
+            <p class="err" id="iq-err" role="alert" hidden></p>
+            <button class="btn wine" type="submit">Send inquiry</button>
+          </form>
+          <div class="sent" id="iq-sent" role="status" hidden><b>Thanks, we’ll be in touch.</b>We’ll reply to <span id="iq-sent-email"></span> within 2 business days.<small>Concept demo: this form isn’t connected, so nothing was sent.</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<div class="view" id="v-about" hidden>
+  <div class="pagehead" style="--img:url(images/dining-room.jpg)">
+    <div class="wrap">
+      <div class="eyebrow">Paul &amp; Laura Jacquin</div>
+      <h2 class="big">Our <i>story</i></h2>
+      <p>Born out of a love for wine, food, family and friends.</p>
+    </div>
+  </div>
+  <section>
+    <div class="wrap split">
+      <div class="portrait"><img class="zoomable-one" src="images/dining-room.jpg" alt="The dining room and bar inside the historic home" data-cap="Inside the villa" loading="lazy" width="926" height="617"></div>
+      <div>
+        <div class="eyebrow">A renovated historic home</div>
+        <h2 class="big">Wine bar &amp; <i>bistro</i></h2>
+        <p class="lead">Vino Villa is a wine bar and bistro inspired restaurant in a beautifully renovated historic home in Greenwood, Indiana. Owners Paul and Laura Jacquin strive each day to offer guests a unique, comfortable dining experience: the perfect ambiance for an intimate night out with a loved one, or a celebration with a group of friends.</p>
+        <p class="lead">Our from-scratch, chef-driven menu ranges from small plates and shareable appetizers to pizzas, hearty entrées and delectable desserts.</p>
+        <p class="pull">Great food, welcoming people, memorable experiences. This is our commitment.</p>
+      </div>
+    </div>
+  </section>
+  <section class="dark">
+    <div class="wrap split rev">
+      <div>
+        <div class="eyebrow">Wine for every occasion</div>
+        <h2 class="big">A world of <i>wine</i></h2>
+        <p class="lead">An exquisite selection of wines from around the world, by the glass or bottle. Helping you choose the perfect wine for a meal, party, wedding or gift is our joy and highest priority.</p>
+        <div class="cta" style="margin-top:22px"><a class="btn go" href="#/wine" data-r="wine">Wine &amp; cheese</a></div>
+      </div>
+      <img class="ph zoomable-one" src="images/red-wine-patio.jpg" alt="A glass of red wine on the patio" loading="lazy" width="600" height="900" style="aspect-ratio:4/5">
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">We’re hiring</div>
+      <h2 class="big">Join <i>the team</i></h2>
+      <p class="lead">We are hiring! To become part of our team, call us at <a href="tel:+13178829463">(317) 882-9463</a> or email <a href="mailto:Paul@vinovilla.com">Paul@vinovilla.com</a>.</p>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<!-- ================= NEWSLETTER (every page) ================= -->
+<div class="news" id="newsletter">
+  <div class="wrap">
+    <div class="eyebrow">Our newsletter</div>
+    <h2 class="big" style="color:var(--on-dark)">Stay in <i style="color:var(--gold)">the loop</i></h2>
+    <p class="lead">News, events and tastings, by email.</p>
+    <form class="form" id="news" novalidate>
+      <div class="field"><label for="nw-email">Email address</label><input class="input" id="nw-email" type="email" autocomplete="email" style="border-color:rgba(251,244,234,.4);background:rgba(251,244,234,.06);color:var(--on-dark)"></div>
+      <button class="btn go" type="submit">Sign up</button>
+      <p class="err" id="nw-err" role="alert" hidden style="color:#FFB4A8"></p>
+    </form>
+    <div class="sent" id="nw-sent" role="status" hidden style="background:rgba(216,185,122,.12);border-color:rgba(216,185,122,.4)"><b>You’re on the list.</b><small>Concept demo: this form isn’t connected, so nothing was sent.</small></div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fbrand"><span class="badge"><img src="images/vino-villa-logo.png" alt="" width="440" height="431" loading="lazy"></span><b>Vino Villa</b></div>
+    <div class="fgrid">
+      <div class="fcol"><h3>Location</h3><p><a class="map" target="_blank" rel="noopener">200 North Madison Avenue<br>Greenwood, IN 46142</a></p></div>
+      <div class="fcol"><h3>Hours</h3><p>Tue–Thu 11am – 9pm<br>Fri–Sat 11am – 10pm<br>Sun &amp; Mon closed</p></div>
+      <div class="fcol"><h3>Contact</h3><p><a href="tel:+13178829463">(317) 882-9463</a><br><a href="mailto:Paul@vinovilla.com">Paul@vinovilla.com</a></p></div>
+      <div class="fcol"><h3>Follow</h3>
+        <div class="social">
+          <a href="https://www.facebook.com/VinoVillaofIndiana/" target="_blank" rel="noopener" aria-label="Vino Villa on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8V6.3c0-.8.2-1.3 1.4-1.3H17V2h-2.6C11.3 2 10 3.6 10 6.2V8H8v3h2v11h4V11h2.7l.4-3H14z"/></svg></a>
+          <a href="https://www.instagram.com/vino_villa/" target="_blank" rel="noopener" aria-label="Vino Villa on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://www.yelp.com/biz/vino-villa-greenwood" target="_blank" rel="noopener" aria-label="Vino Villa on Yelp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.2 2.1c.5-.1 1 .3 1 .8l.3 8.3c0 .6-.6.9-1.1.6L6.3 8.1c-.4-.3-.5-.9-.1-1.3 1.3-1.6 3-3.1 5-4.7zM6.1 11.4l3.9 1.5c.6.2.6 1 0 1.3L6 16c-.5.2-1-.1-1.1-.6-.2-1-.2-2.1 0-3.2.1-.6.7-.9 1.2-.8zm5.5 3.4.1 4.5c0 .5-.5.9-1 .8-1.1-.2-2.1-.6-3-1.2-.4-.3-.5-.9-.1-1.3l3-3.2c.4-.4 1-.1 1 .4zm1.8-.9 4.1 1.6c.5.2.7.8.4 1.2-.6.9-1.4 1.7-2.3 2.3-.4.3-1 .1-1.2-.4l-1.7-4c-.2-.5.3-1 .7-.7zm.4-2.6 4.2-1.2c.5-.1 1 .2 1.1.7.2 1.1.2 2.2 0 3.3-.1.5-.6.8-1.1.6l-4.1-1.6c-.6-.2-.6-1.1-.1-1.8z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <nav class="flinks" aria-label="Footer">
+      <a href="#/menu" data-r="menu">Menu</a><a href="#/wine" data-r="wine">Wine &amp; Cheese</a><a href="#/events" data-r="events">Events</a><a href="#/about" data-r="about">About</a><a class="ot" target="_blank" rel="noopener">Reservations</a>
+    </nav>
+    <div class="note">Unofficial redesign concept, not affiliated with Vino Villa. Menu, prices, hours and photos taken from vinovilla.com and its 2026 menu in November 2026 and may have changed.</div>
+  </div>
+</footer>
+
+<dialog class="lb" id="lb" aria-label="Photo viewer">
+  <div class="lb-inner">
+    <div class="lb-top"><span id="lb-count"></span>
+      <button type="button" id="lb-close" aria-label="Close photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="lb-stage"><img id="lb-img" alt=""></div>
+    <div>
+      <div class="lb-cap" id="lb-cap"></div>
+      <div class="lb-nav" id="lb-nav">
+        <button type="button" id="lb-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button type="button" id="lb-next" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<div class="dock" role="navigation" aria-label="Quick actions">
+  <a href="tel:+13178829463"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call</a>
+  <a class="map" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Map</a>
+  <a class="go ot" target="_blank" rel="noopener">Reserve</a>
+</div>
+
+<script>
+/* ---------- shared links ---------- */
+const OT = "https://www.opentable.com/booking/restref/availability?lang=en-US&restRef=1409839&otSource=Restaurant%20website";
+const MAP = "https://www.google.com/maps/search/?api=1&query=Vino+Villa+200+N+Madison+Ave+Greenwood+IN+46142";
+document.querySelectorAll(".ot").forEach(a=>a.href=OT);
+document.querySelectorAll(".map").forEach(a=>a.href=MAP);
+
+/* ---------- hours (today highlighted, Indiana time) ---------- */
+const TZ = "America/Indiana/Indianapolis";
+const DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const HOURS = {2:[11,21],3:[11,21],4:[11,21],5:[11,22],6:[11,22]};
+const fmt = h => (h%12||12) + (h<12?"am":"pm");
+(function(){
+  const d = new Date(new Date().toLocaleString("en-US",{timeZone:TZ})).getDay();
+  document.querySelectorAll(".hours").forEach(ul=>{
+    [2,3,4,5,6,0,1].forEach(i=>{
+      const h = HOURS[i], li = document.createElement("li");
+      if(i===d) li.classList.add("today");
+      if(!h) li.classList.add("shut");
+      li.innerHTML = `<span>${DAYS[i]}</span><span>${h?fmt(h[0])+" – "+fmt(h[1]):"Closed"}</span>`;
+      ul.appendChild(li);
+    });
+  });
+})();
+
+/* ---------- highlights carousel: every 3.5s; pauses on hover, focus, touch, the pause button,
+   when the tab is hidden; never auto-plays for reduced motion ---------- */
+(function(){
+  const track = document.getElementById("feats-track"), slides = [...track.children];
+  const dotsEl = document.getElementById("feats-dots"), pauseBtn = document.getElementById("feats-pause"), box = document.getElementById("feats");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let i = 0, paused = reduce, holding = false;
+  const dots = slides.map((s,n)=>{ const b=document.createElement("button"); b.type="button"; b.setAttribute("aria-label","Show slide "+(n+1)+" of "+slides.length); b.onclick=()=>goTo(n); dotsEl.appendChild(b); return b; });
+  function mark(n){ i=n; dots.forEach((d,k)=>d.setAttribute("aria-current",k===n)); slides.forEach((s,k)=>s.setAttribute("aria-hidden",k!==n)); }
+  function goTo(n){ n=(n+slides.length)%slides.length; track.scrollTo({left:slides[n].offsetLeft-track.offsetLeft}); mark(n); }
+  function setPaused(p){ paused=p; pauseBtn.setAttribute("aria-label",p?"Play slideshow":"Pause slideshow");
+    pauseBtn.innerHTML = p ? '<svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1.5v11l9-5.5z"/></svg>' : '<svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1"/><rect x="8.5" y="1" width="3.5" height="12" rx="1"/></svg>'; }
+  pauseBtn.onclick=()=>setPaused(!paused);
+  box.addEventListener("mouseenter",()=>holding=true); box.addEventListener("mouseleave",()=>holding=false);
+  box.addEventListener("focusin",()=>holding=true); box.addEventListener("focusout",()=>holding=false);
+  track.addEventListener("touchstart",()=>setPaused(true),{passive:true});
+  let st; track.addEventListener("scroll",()=>{ clearTimeout(st); st=setTimeout(()=>{ const n=Math.round(track.scrollLeft/track.clientWidth); if(n!==i) mark(n); },80); },{passive:true});
+  setPaused(paused); mark(0);
+  setInterval(()=>{ if(!paused && !holding && !document.hidden && track.offsetParent) goTo(i+1); },3500);
+})();
+
+/* ---------- menu data (from VinoVillaMenu2026.pdf): [name, price, description, tags, pairing/note] ----------
+   tags: v = vegetarian option, fav = house favorite. Price: number ($n) or a string shown as-is. */
+const MENU = {
+  food:{label:"Food",sections:[
+    {t:"Shareables",s:"Served with our signature crostinis unless noted",items:[
+      ["Bruschetta",9,"Salsa-style mix of tomato, red onion, garlic and basil, served with our signature crostinis.",["v"]],
+      ["Spinach & Artichoke Dip",15,"Fresh spinach and tender artichoke hearts baked in a creamy four-cheese blend, topped with sun-dried tomatoes, with our signature crostinis and warm garlic bread.",["v"]],
+      ["Baked Brie",17,"Sizzling brie with raspberry preserves and our cranberry maple walnut crostinis.",["v","fav"],"Add extra crostinis +$2"],
+      ["Antipasto Platter",21,"An assortment of fine meats and cheeses, hand-cut daily and paired with gourmet accompaniments and our signature crostinis.",["fav"]],
+      ["Meatballs à la Vino",16,"Zesty house marinara layered over three of our famous homemade meatballs, with garlic bread."],
+      ["Mediterranean 7 Layer Dip",16,"Hummus, tzatziki, cucumber, red onion, tomatoes, kalamata olives and feta, served with toasted pita chips.",["v"]],
+      ["Baked Ricotta Toast with Spicy Bacon Jam",14,"Toasted artisan baguette wedges with a creamy ricotta schmear, house-made bacon jam and roasted red pepper, finished with a balsamic glaze drizzle."],
+      ["Spicy Crab Dip",18,"Lump crab baked in a creamy dip with melted cheeses, garlic and VV secret seasoning, drizzled with sriracha, with our signature crostinis and warm garlic bread.",["fav"]]
+    ]},
+    {t:"Salads",s:"Dressings: house ranch, Caesar, Greek vinaigrette, red wine vinaigrette",items:[
+      ["House Salad",7,"Spring mixed greens, cucumber, tomato and red onion with your choice of dressing.",["v"]],
+      ["Greek",9,"Cucumber, tomato, olives, red onion, feta and Greek dressing.",["v"]],
+      ["Caprese",9,"Fresh mozzarella, tomato, red onion and basil drizzled with balsamic glaze and olive oil.",["v"]],
+      ["Caesar",9,"House-made Caesar, croutons and parmesan.",["v"]],
+      ["Black & Blue",17,"Marinated steak, spring mix, tomato, onion, blue cheese crumbles and Greek vinaigrette.",["fav"]],
+      ["Add a protein",null,"Chicken breast 7 · pan-seared salmon 8 · marinated steak 14."]
+    ]},
+    {t:"Pizza",s:"",items:[
+      ["Four Cheese",15,"A blend of asiago, fontinella and mozzarella topped with shaved parmesan.",["v"]],
+      ["Goat in the Garden",17,"Goat cheese, mozzarella, eggplant, red pepper, squash, zucchini and red onion.",["v","fav"]],
+      ["Sicilian Meats",19,"Pepperoni, Italian sausage, capicola and salami."],
+      ["Villa Margherita",16,"Fresh mozzarella, roma tomatoes and basil.",["v"]]
+    ]},
+    {t:"Handhelds",s:"Served with kettle chips · sub a small house salad, herb-roasted potatoes or tabbouleh salad +$4",items:[
+      ["Vino Hot Ham & Cheese",16,"Black forest ham, pepper jack, tomato and onion with a spicy truffle aioli on a house croissant.",[],"Pair with Willamette Valley Pinot Noir or Sexual Chocolate Red Blend"],
+      ["Ultimate Chicken Salad",14,"Diced chicken, creamy mayonnaise, crisp celery, green onion, sweet grapes and fresh herbs.",[],"Pair with Willamette Valley Pinot Noir or Duckhorn Chardonnay"],
+      ["Italian Beef",18,"Shaved marinated prime beef on a toasted French baguette with mozzarella, served with au jus and giardiniera.",["fav"],"Pair with The Quilt Cabernet or Mollydooker Shiraz"],
+      ["Brie Grilled Cheese",16,"Slow-melted white cheddar and brie on our cranberry walnut bread, baked and served with raspberry preserves.",["v","fav"],"Pair with Auntsfield Sauvignon Blanc or Alverdi Pinot Grigio"],
+      ["Caprese Chicken Sliders",17,"Grilled chicken breast with fresh mozzarella, red onion, tomato, fresh basil and a balsamic glaze.",[],"Pair with Anne Amie Pinot Gris or Pizzolato Sparkling Rosé"],
+      ["Mahi Sliders",18,"Two blackened mahi-mahi sliders with jalapeño lime aioli and tomato on toasted slider buns.",[],"Pair with Heinz Eifel Riesling or Klinker Brick Zinfandel"],
+      ["Greek Pita",16,"A warm pita stuffed with crisp greens, cucumber, grape tomatoes, red onion, feta and creamy house-made tzatziki.",["v"],"Pair with Daou Sauvignon Blanc or Alverdi Pinot Grigio"]
+    ]},
+    {t:"Mains",s:"Ask your server which seasonal desserts are available",items:[
+      ["Traditional Meat Lasagna",24,"Our specialty! Layers of creamy cheese, Italian sausage, seasoned beef and our marinara, served with garlic bread.",["fav"],"Pair with Sexual Chocolate Red Blend or Method Cabernet Sauvignon"],
+      ["Pan Seared Salmon & Seafood Ravioli",25,"Pan-seared Norwegian salmon and fresh pasta pillows stuffed with lobster, shrimp and scallops, in a tomato, basil and wine sauce.",[],"Pair with Duckhorn Chardonnay or Rosa Regale Sparkling Sweet Red"],
+      ["Shrimp & Lobster Mac N Cheese",23,"Lobster and shrimp in a creamy blend of shredded cheeses, herbs and cavatappi, topped with toasted panko and green onion.",["fav"],"Pair with Auntsfield Sauvignon Blanc or Anne Amie Pinot Gris"],
+      ["Baked Cheese Manicotti with Spinach Cream",22,"Fresh pasta tubes stuffed with a blend of cheeses, topped with mozzarella and spinach alfredo.",["v"],"Pair with Jeanne Marie Chardonnay or Anne Amie Pinot Gris"],
+      ["Mediterranean Steak Skewers",26,"Filet tips marinated in Mediterranean spices, with house-made tzatziki and tabbouleh salad.",[],"Pair with Trivento Gold Reserve Malbec or Quilt Cabernet Sauvignon"],
+      ["Mediterranean Chicken Kabobs",21,"Grilled chicken skewered with bell peppers, zucchini and red onion, marinated in lemon, olive oil, garlic and fresh herbs, with herb-roasted potatoes.",[],"Pair with Duckhorn Chardonnay or Auntsfield Sauvignon Blanc"]
+    ]}
+  ]},
+  wines:{label:"Wine",sections:[
+    {t:"Reds",s:"6 oz · 9 oz · bottle",items:[
+      ["Quilt Cabernet","17 · 25 · 53","2023, Napa Valley, CA."],
+      ["Method Cabernet","10 · 14 · 30","2023, California."],
+      ["Trivento Gold Reserve Malbec","11 · 16 · 35","2022, Argentina."],
+      ["Mollydooker The Boxer Shiraz","15 · 22 · 48","2023, South Australia."],
+      ["Klinker Brick Old Vine Zinfandel","11 · 16 · 35","2022, Lodi."],
+      ["Willamette Valley Whole Cluster Pinot Noir","11 · 16 · 35","2023, Oregon."],
+      ["The Prisoner Red Blend","17 · 25 · 53","2024, California."],
+      ["Sexual Chocolate Red Blend","13 · 19 · 41","2022, Napa Valley, CA."]
+    ]},
+    {t:"Whites",s:"6 oz · 9 oz · bottle",items:[
+      ["Duckhorn Chardonnay","13 · 19 · 41","2023, Napa Valley."],
+      ["Jeanne Marie Chardonnay","9 · 13 · 28","2024, California."],
+      ["Anne Amie Pinot Gris","9 · 13 · 28","2024, Willamette Valley, OR."],
+      ["Alverdi Organic Pinot Grigio","9 · 13 · 28","2024, Terre d’Abruzzo, Italy."],
+      ["Daou Sauvignon Blanc","9 · 13 · 28","2023, Paso Robles."],
+      ["Auntsfield Sauvignon Blanc","9 · 13 · 28","2024, Marlborough, NZ."],
+      ["Heinz Eifel Riesling","11 · 16 · 35","2024, Mosel, Germany."],
+      ["Trivento Reserve White Malbec","9 · 13 · 29","2024, Mendoza, Argentina."]
+    ]},
+    {t:"Rosé, sweets & bubbles",s:"6 oz · 9 oz · bottle",items:[
+      ["Movendo Moscato","8 · 12 · 25","Italy."],
+      ["Electra Red Moscato","9 · 13 · 28","Madera, CA."],
+      ["Rosa Regale Sparkling Sweet Red","10 · – · 30","Italy."],
+      ["Pizzolato Sparkling Rosé","10 · – · 28","Spumante Paloma Brut, Italy."]
+    ]},
+    {t:"Sangria",s:"",items:[
+      ["Signature Peach Sangria","Glass 12 · Pitcher 29",""],
+      ["Signature Seasonal Sangria","Glass 12 · Pitcher 29",""]
+    ]}
+  ]},
+  beer:{label:"Local Beer",sections:[
+    {t:"Local craft beers",s:"Ask your server about our featured local craft beers",items:[
+      ["Sun King Sunlight Cream Ale",6.5,"Light and crisp ale. 5.3% ABV, 12 oz can."],
+      ["Sun King Wee Mac Scottish Ale",6.5,"Malty brown with notes of cocoa. 5.3% ABV, 12 oz can."],
+      ["Upland Dragonfly IPA",6.5,"Hops well balanced with a solid malt base. 6.7% ABV, 12 oz can."],
+      ["Upland Wheat Ale",6.5,"Belgian witbier with orange zest and coriander. 4.7% ABV, 12 oz can."],
+      ["Quaff On! Six Foot Strawberry Blonde",6.5,"Classic light blonde ale infused with real strawberries. 4.5% ABV, 12 oz bottle."],
+      ["Quaff On! Busted Knuckle Ale",6.5,"English porter, dark and smooth. 7.2% ABV, 12 oz bottle."],
+      ["Oaken Barrel Razz Wheat Ale",6.5,"Wheat ale with light notes of raspberry. 5% ABV, 12 oz bottle."],
+      ["Oaken Barrel Indiana Amber",6.5,"American amber ale with rich caramel malt flavors. 5.5% ABV, 12 oz bottle."]
+    ]}
+  ]}
+};
+/* dish photos (only where the photo clearly shows that dish) */
+const PHOTO = {"Traditional Meat Lasagna":"lasagna","Shrimp & Lobster Mac N Cheese":"lobster-mac","Black & Blue":"black-and-blue"};
+
+let current = "food", vOnly = false, focusTabAfter = false;
+const tabsEl = document.getElementById("tabs"), chipsEl = document.getElementById("chips"), listEl = document.getElementById("list");
+const BADGE = {v:["v","Vegetarian"],fav:["fav","House favorite"]};
+const money = p => typeof p === "number" ? "$" + (Number.isInteger(p) ? p : p.toFixed(2)) : p;
+const TABKEY = {food:"menu", wines:"wines", beer:"beer"};
+function renderTabs(){
+  tabsEl.innerHTML = "";
+  Object.entries(MENU).forEach(([k,m])=>{
+    const b = document.createElement("button");
+    b.className="tab"; b.id="tab-"+k; b.setAttribute("role","tab"); b.setAttribute("aria-selected",k===current);
+    b.setAttribute("aria-controls","list"); b.tabIndex = k===current?0:-1; b.textContent = m.label;
+    b.onclick = ()=>go(TABKEY[k]);
+    b.onkeydown = e=>{ const keys=Object.keys(MENU); let i=keys.indexOf(k);
+      if(e.key==="ArrowRight") i=(i+1)%keys.length; else if(e.key==="ArrowLeft") i=(i-1+keys.length)%keys.length;
+      else if(e.key==="Home") i=0; else if(e.key==="End") i=keys.length-1; else return;
+      e.preventDefault(); focusTabAfter=true; go(TABKEY[keys[i]]); };
+    tabsEl.appendChild(b);
+  });
+}
+function renderMenu(){
+  const secs = MENU[current].sections;
+  chipsEl.innerHTML = ""; listEl.innerHTML = "";
+  listEl.setAttribute("aria-labelledby","tab-"+current);
+  if(secs.some(s=>s.items.some(i=>(i[3]||[]).includes("v")))){
+    const g = document.createElement("button");
+    g.className="chip v"; g.setAttribute("aria-pressed",vOnly); g.textContent = vOnly?"✓ Vegetarian only":"Vegetarian";
+    g.onclick = ()=>{vOnly=!vOnly; renderMenu();}; chipsEl.appendChild(g);
+  }
+  secs.forEach((s,si)=>{
+    const items = s.items.filter(i=>!vOnly || (i[3]||[]).includes("v"));
+    if(!items.length) return;
+    const id = "sec-"+current+"-"+si;
+    if(secs.length>1){ const c=document.createElement("button"); c.className="chip"; c.textContent=s.t; c.onclick=()=>document.getElementById(id).scrollIntoView({behavior:"smooth"}); chipsEl.appendChild(c); }
+    const el = document.createElement("div"); el.className="msec"; el.id=id;
+    el.innerHTML = `<h3>${s.t}</h3>${s.s?`<div class="sub">${s.s}</div>`:""}<div class="items">${
+      items.map(([n,p,d,tags=[],x])=>`<div class="item${PHOTO[n]?" has-img":""}"><div>
+        <div class="row"><span class="n">${n}</span><span class="lead"></span>${p!=null?`<span class="p">${money(p)}</span>`:""}</div>
+        ${d?`<div class="d">${d}</div>`:""}${x?`<div class="x">${x}</div>`:""}
+        ${tags.length?`<div class="badges">${tags.map(t=>`<span class="b ${BADGE[t][0]}">${BADGE[t][1]}</span>`).join("")}</div>`:""}
+      </div>${PHOTO[n]?`<img class="pic" src="images/${PHOTO[n]}.jpg" alt="${n}" loading="lazy" width="96" height="96" data-cap="${n}">`:""}</div>`).join("")}</div>`;
+    listEl.appendChild(el);
+  });
+  if(!chipsEl.children.length) chipsEl.innerHTML = '<span class="chip static">Walk in or reserve on OpenTable</span>';
+}
+
+/* ---------- pages (hash router) ---------- */
+const VIEW = {"":"home",menu:"menu",wines:"menu",beer:"menu",wine:"wine",events:"events",about:"about"};
+const drawer = document.getElementById("drawer"), burger = document.getElementById("burger");
+function setDrawer(open){drawer.hidden=!open; burger.setAttribute("aria-expanded",open); document.body.style.overflow=open?"hidden":"";}
+burger.onclick=()=>setDrawer(true);
+document.getElementById("close").onclick=()=>setDrawer(false);
+
+/* header logo hidden on home until the hero crest scrolls away */
+let onHome = true, heroVisible = true;
+const syncLogo = ()=>document.body.classList.toggle("logo-hide", onHome && heroVisible);
+const crest = document.querySelector("#v-home .crest");
+new IntersectionObserver(es=>{ heroVisible = es[0].intersectionRatio > .6; syncLogo(); },{rootMargin:"-64px 0px 0px 0px",threshold:[0,.6,1]}).observe(crest);
+
+/* nav: transparent over each page's top photo, solid once scrolled past it */
+const BAR = 64;
+const heroBtn = document.querySelector("#v-home .hero .cta .btn.go"), menubar = document.querySelector("#v-menu .menubar");
+let curView = "home", navTick = false;
+function updateNav(){
+  navTick = false; let solid = true, stuck = false;
+  const head = document.querySelector("#v-"+curView+" .pagehead");
+  if(curView==="home") solid = heroBtn.getBoundingClientRect().bottom < BAR;
+  else if(curView==="menu"){ stuck = menubar.getBoundingClientRect().top <= BAR + .5; solid = stuck; }
+  else if(head) solid = head.getBoundingClientRect().bottom <= BAR;
+  document.body.classList.toggle("nav-solid", solid); menubar.classList.toggle("stuck", stuck);
+}
+window.addEventListener("scroll",()=>{ if(!navTick){ navTick = true; requestAnimationFrame(updateNav); } },{passive:true});
+window.addEventListener("resize",updateNav);
+
+function go(r, fromHash){
+  if(!(r in VIEW)) r="";
+  const v = VIEW[r];
+  onHome = v==="home"; if(onHome) heroVisible = true; syncLogo();
+  document.body.classList.toggle("on-home", onHome);
+  curView = v; document.body.classList.add("photo-head");
+  document.querySelectorAll(".view").forEach(el=>el.hidden = el.id!=="v-"+v);
+  if(v==="menu"){ current = ({menu:"food",wines:"wines",beer:"beer"})[r]; vOnly=false; renderTabs(); renderMenu();
+    if(focusTabAfter){ focusTabAfter=false; document.getElementById("tab-"+current).focus(); } }
+  const navKey = ({wines:"menu",beer:"menu"})[r] || r;
+  document.querySelectorAll("nav a[data-r]").forEach(a=>{ if(a.dataset.r===navKey) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  setDrawer(false);
+  if(!fromHash){ try{ history.pushState(null,"","#/"+r); }catch(e){} }
+  window.scrollTo(0,0); updateNav();
+}
+document.addEventListener("click",e=>{
+  const s = e.target.closest("a[data-scroll]");
+  if(s){ e.preventDefault(); setDrawer(false);
+    const t = document.getElementById(s.dataset.scroll);
+    if(t.closest(".view") && t.closest(".view").hidden) go(t.closest(".view").id==="v-home"?"":t.closest(".view").id.slice(2));
+    t.scrollIntoView({behavior:"smooth"}); return; }
+  const a = e.target.closest("a[data-r]"); if(!a) return;
+  e.preventDefault(); go(a.dataset.r);
+});
+const fromHash = ()=>go((location.hash||"").replace(/^#\/?/,""), true);
+window.addEventListener("popstate",fromHash); window.addEventListener("hashchange",fromHash);
+fromHash();
+
+/* ---------- forms (concept demos: validate, confirm, send nothing) ---------- */
+const emailOK = v => /^\S+@\S+\.\S+$/.test(v);
+document.getElementById("inquiry").addEventListener("submit",e=>{
+  e.preventDefault();
+  const f = e.target, err = document.getElementById("iq-err");
+  const missing = [...f.querySelectorAll("[required]")].filter(el=>!el.value.trim()).map(el=>f.querySelector(`label[for="${el.id}"]`).textContent.replace(/\s*\(.*\)/,"").toLowerCase());
+  const email = document.getElementById("iq-email").value.trim();
+  let msg = missing.length ? "Please add your " + missing.join(", ") + "." : (!emailOK(email) ? "Please enter a valid email address." : "");
+  err.textContent = msg; err.hidden = !msg; if(msg) return;
+  document.getElementById("iq-sent-email").textContent = email; f.hidden = true; document.getElementById("iq-sent").hidden = false;
+});
+document.getElementById("news").addEventListener("submit",e=>{
+  e.preventDefault();
+  const err = document.getElementById("nw-err"), v = document.getElementById("nw-email").value.trim();
+  const msg = emailOK(v) ? "" : "Please enter a valid email address.";
+  err.textContent = msg; err.hidden = !msg; if(msg) return;
+  e.target.hidden = true; document.getElementById("nw-sent").hidden = false;
+});
+
+/* ---------- photo viewer ---------- */
+const ZOOM_SEL = ".strip img, #list img.pic, img.zoomable-one";
+const lb = document.getElementById("lb"), lbImg = document.getElementById("lb-img"), lbCap = document.getElementById("lb-cap"), lbCount = document.getElementById("lb-count"), lbNav = document.getElementById("lb-nav");
+let lbGroup = [], lbIndex = 0, lbOpener = null;
+function capOf(img){ const f = img.closest("figure"); return img.dataset.cap || (f && f.querySelector("figcaption") ? f.querySelector("figcaption").textContent : "") || img.alt || ""; }
+function markZoomable(root){ (root||document).querySelectorAll(ZOOM_SEL).forEach(img=>{ if(img.classList.contains("zoomable")) return; img.classList.add("zoomable"); img.tabIndex=0; img.setAttribute("role","button"); img.setAttribute("aria-label","View larger photo" + (capOf(img) ? ": " + capOf(img) : "")); }); }
+function groupOf(img){ if(img.classList.contains("zoomable-one")) return [img]; const g = img.closest(".strip") || img.closest("#list"); return g ? [...g.querySelectorAll(ZOOM_SEL)] : [img]; }
+function showLb(i){ lbIndex=(i+lbGroup.length)%lbGroup.length; const img=lbGroup[lbIndex]; lbImg.src=img.currentSrc||img.src; lbImg.alt=img.alt; lbCap.textContent=capOf(img); lbCount.textContent=lbGroup.length>1?(lbIndex+1)+" / "+lbGroup.length:""; lbNav.hidden=lbGroup.length<2; }
+function openLb(img){ lbOpener=img; lbGroup=groupOf(img); showLb(lbGroup.indexOf(img)); document.body.style.overflow="hidden"; if(lb.showModal) lb.showModal(); else lb.setAttribute("open",""); document.getElementById("lb-close").focus(); }
+function closeLb(){ if(lb.open) lb.close(); }
+lb.addEventListener("close",()=>{ document.body.style.overflow=""; if(lbOpener) lbOpener.focus({preventScroll:true}); });
+document.getElementById("lb-close").onclick=closeLb;
+document.getElementById("lb-prev").onclick=()=>showLb(lbIndex-1);
+document.getElementById("lb-next").onclick=()=>showLb(lbIndex+1);
+lb.addEventListener("click",e=>{ if(e.target!==lbImg && !e.target.closest("button")) closeLb(); });
+window.addEventListener("hashchange",closeLb); window.addEventListener("popstate",closeLb);
+lb.addEventListener("keydown",e=>{ if(lbGroup.length<2) return; if(e.key==="ArrowRight"){e.preventDefault();showLb(lbIndex+1);} if(e.key==="ArrowLeft"){e.preventDefault();showLb(lbIndex-1);} });
+let tx=null; lb.addEventListener("touchstart",e=>{tx=e.touches[0].clientX;},{passive:true});
+lb.addEventListener("touchend",e=>{ if(tx===null||lbGroup.length<2) return; const dx=e.changedTouches[0].clientX-tx; tx=null; if(Math.abs(dx)>50) showLb(lbIndex+(dx<0?1:-1)); },{passive:true});
+document.addEventListener("click",e=>{ const img=e.target.closest(".zoomable"); if(img && !lb.contains(img)) openLb(img); });
+document.addEventListener("keydown",e=>{ const img=e.target.closest&&e.target.closest(".zoomable"); if(img&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openLb(img);} });
+markZoomable();
+new MutationObserver(()=>markZoomable(document.getElementById("list"))).observe(document.getElementById("list"),{childList:true});
+</script>
+</body>
+</html>

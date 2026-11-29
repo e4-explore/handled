@@ -10,6 +10,7 @@ redesign concept lives at its own path, separate from the home page and from eac
 | `/` | Handled home page (`index.html`) | https://handled-design.vercel.app/ |
 | `/lolas-table/` | Lola's Table (unofficial concept for lolastable.com) | https://handled-design.vercel.app/lolas-table/ |
 | `/upcellar/` | Up Cellar (unofficial concept, Bargersville IN) | https://handled-design.vercel.app/upcellar/ |
+| `/vino-villa/` | Vino Villa (unofficial concept, Greenwood IN) | https://handled-design.vercel.app/vino-villa/ |
 
 These are unofficial pitch mockups, not affiliated with the companies or their live sites.
 
