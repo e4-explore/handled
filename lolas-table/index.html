@@ -44,9 +44,10 @@ header::before,header::after{content:"";position:absolute;inset:0;z-index:-1;poi
 header::before{background:var(--teal)}
 header::after{background:linear-gradient(rgba(11,59,58,.92),rgba(11,59,58,0));opacity:0}
 /* home page: nav floats transparent over the hero, then turns solid (and shows Reserve) once the hero Reserve button has scrolled past */
-body.on-home header{margin-bottom:calc(var(--bar)*-1)}
-body.on-home:not(.nav-solid) header::before{opacity:0}
-body.on-home:not(.nav-solid):not(.logo-hide) header::after{opacity:1}
+/* Home and the menu page: the header floats over the photo until you scroll past it */
+body.on-home header,body.photo-head header{margin-bottom:calc(var(--bar)*-1)}
+body.on-home:not(.nav-solid) header::before,body.photo-head:not(.nav-solid) header::before{opacity:0}
+body.on-home:not(.nav-solid):not(.logo-hide) header::after,body.photo-head:not(.nav-solid) header::after{opacity:1}
 header .hright .btn{transition:opacity .3s ease,transform .3s ease}
 body.on-home:not(.nav-solid) header .hright .btn{opacity:0;transform:translateY(6px);visibility:hidden;pointer-events:none}
 header .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -138,6 +139,11 @@ h2.big{font-family:var(--display);font-weight:400;text-transform:uppercase;font-
 .pagehead .eyebrow{color:var(--gold)}
 .pagehead h2.big{margin-bottom:6px}
 .pagehead p{opacity:.85;max-width:38ch}
+/* Menu: photo with a teal overlay runs behind the header and the Dinner / Brunch / Cocktails tabs (tabs row is 56px) */
+.pagehead.photohead{background:linear-gradient(rgba(11,59,58,.84),rgba(11,59,58,.94)),url("https://images.squarespace-cdn.com/content/v1/69b214ee37f594685605243d/6ff160ae-5c59-44d9-9861-0a879e8cbfca/IMG_6025.jpg?format=1500w") center/cover no-repeat,var(--teal);padding:calc(var(--bar) + 40px) 0 calc(30px + 56px)}
+.pagehead.photohead .sun{margin-top:calc(var(--bar) + 24px)} /* keep the sun clear of the header */
+#v-menu .menubar{margin-top:-56px;background:transparent;transition:background-color .2s ease}
+#v-menu .menubar.stuck{background:var(--teal)}
 .sun{position:absolute;right:-70px;top:-70px;width:220px;height:220px;opacity:1}
 .hero .wrap{position:relative}
 .hsun{right:-130px;top:-110px;width:300px;height:300px;animation:spin 90s linear infinite}
@@ -245,7 +251,10 @@ footer .note{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,246,
   .teasers{grid-template-columns:repeat(3,1fr)}
   .menubar{margin:0}
   .tabs{padding:0;max-width:520px}
-  .chips{border-radius:0 14px 14px 14px}
+  /* gold chip bar (and the tabs row once it sticks) run edge to edge; the box-shadow paints past the
+     content column and clip-path keeps it to the bar's own height, without widening the page */
+  .chips{box-shadow:0 0 0 100vmax var(--gold);clip-path:inset(0 -100vmax);padding-inline:0}
+  #v-menu .menubar.stuck{box-shadow:0 0 0 100vmax var(--teal);clip-path:inset(0 -100vmax)}
   .items{grid-template-columns:1fr 1fr;column-gap:56px}
   .band .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end}
   .band .kain{margin:0;text-align:right}
@@ -386,7 +395,7 @@ footer .note{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,246,
 
 <!-- ================= MENU ================= -->
 <div class="view" id="v-menu" hidden>
-  <div class="pagehead">
+  <div class="pagehead photohead">
     <svg class="sun"><use href="#sun"/></svg>
     <div class="wrap">
       <div class="eyebrow">Let’s eat at Lola’s table</div>
@@ -739,21 +748,30 @@ if("IntersectionObserver" in window){
   window.addEventListener("scroll",()=>{ const b=heroH1.getBoundingClientRect(); heroVisible = b.top > 60 - b.height*.2; syncLogo(); },{passive:true});
 }
 
-/* nav background + Reserve button: appear once the hero Reserve button has scrolled past */
+/* nav background: transparent over the home hero and the menu photo, solid once you scroll past.
+   Home: solid (and Reserve button shown) once the hero Reserve button has scrolled past.
+   Menu: solid once the tabs stick under the header (tabs get a solid background too). */
+const BAR = 60;
 const heroBtn = document.querySelector("#v-home .hero .cta .btn.go");
-const setSolid = v=>document.body.classList.toggle("nav-solid", v);
-if("IntersectionObserver" in window){
-  new IntersectionObserver(es=>{ const e=es[0]; setSolid(!e.isIntersecting && e.boundingClientRect.top < 60); },
-    {rootMargin:"-60px 0px 0px 0px"}).observe(heroBtn);
-} else {
-  window.addEventListener("scroll",()=>setSolid(heroBtn.getBoundingClientRect().bottom < 60),{passive:true});
+const menubar = document.querySelector("#v-menu .menubar");
+let curView = "home", navTick = false;
+function updateNav(){
+  navTick = false;
+  let solid = true, stuck = false;
+  if(curView==="home") solid = heroBtn.getBoundingClientRect().bottom < BAR;
+  else if(curView==="menu"){ stuck = menubar.getBoundingClientRect().top <= BAR + .5; solid = stuck; }
+  document.body.classList.toggle("nav-solid", solid);
+  menubar.classList.toggle("stuck", stuck);
 }
+window.addEventListener("scroll",()=>{ if(!navTick){ navTick = true; requestAnimationFrame(updateNav); } },{passive:true});
+window.addEventListener("resize",updateNav);
 
 function go(r, fromHash){
   if(!(r in VIEW)) r="";
   const v = VIEW[r];
   onHome = v==="home"; if(onHome) heroVisible = true; syncLogo();
   document.body.classList.toggle("on-home", onHome);
+  curView = v; document.body.classList.toggle("photo-head", v==="menu");
   document.querySelectorAll(".view").forEach(el=>el.hidden = el.id!=="v-"+v);
   if(v==="menu"){ if(r!=="menu") current=r; gfOnly=false; renderTabs(); renderMenu();
     if(focusTabAfter){ focusTabAfter=false; document.getElementById("tab-"+current).focus(); } }
@@ -764,6 +782,7 @@ function go(r, fromHash){
   setDrawer(false);
   if(!fromHash){ try{ history.pushState(null,"","#/"+r); }catch(e){} }
   window.scrollTo(0,0);
+  updateNav();
 }
 document.addEventListener("click",e=>{
   const a = e.target.closest("a[data-r]");
