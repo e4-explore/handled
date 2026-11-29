@@ -447,50 +447,15 @@ dialog.lb::backdrop{background:rgba(8,8,8,.95)}
     </div>
   </div>
 
-  <div class="marq" aria-hidden="true"><div>
-    <span>see you upstairs</span><b>✦</b><span>seasonal, ingredient-driven</span><b>✦</b><span>fresh seafood</span><b>✦</b><span>craft cocktails</span><b>✦</b><span>curated wine list</span><b>✦</b><span>rooftop patio</span><b>✦</b>
-    <span>see you upstairs</span><b>✦</b><span>seasonal, ingredient-driven</span><b>✦</b><span>fresh seafood</span><b>✦</b><span>craft cocktails</span><b>✦</b><span>curated wine list</span><b>✦</b><span>rooftop patio</span><b>✦</b>
-  </div></div>
-
-  <section class="center dark" style="margin-top:0">
-    <div class="wrap on-dark">
-      <h2 class="big"><b>Elevated</b> approachable dining</h2>
-      <p class="lead">Seasonal, ingredient-driven food, craft cocktails and a curated wine list, served with polished, easygoing hospitality. Elevated dining that’s easy to enjoy.</p>
-      <div class="carousel" id="feats" role="region" aria-roledescription="carousel" aria-label="What to expect at Up Cellar">
-      <div class="ctrack" id="feats-track" aria-live="off">
-        <div class="feat" role="group" aria-roledescription="slide" aria-label="1 of 3"><img src="images/salad.jpg" alt="A seasonal salad" loading="lazy" width="800" height="535"><div class="ftxt"><h3>Seasonal, ingredient-driven cuisine</h3><p>Fresh seafood, bold flavors and seasonal ingredients, approachable and made for repeat visits.</p></div></div>
-        <div class="feat" role="group" aria-roledescription="slide" aria-label="2 of 3"><img src="images/rose-sour.jpg" alt="A cocktail topped with rose petals" loading="lazy" width="732" height="800"><div class="ftxt"><h3>Wine &amp; cocktails, thoughtfully curated</h3><p>Seasonal cocktails and a diverse wine list chosen to complement the menu.</p></div></div>
-        <div class="feat" role="group" aria-roledescription="slide" aria-label="3 of 3"><img src="images/drink-up-neon.jpg" alt="Drink Up neon sign" loading="lazy" width="1800" height="1229"><div class="ftxt"><h3>A fun speakeasy-inspired spot</h3><p>A warm, playful room and a seasonal rooftop patio for dinners, date nights and evenings at the bar.</p></div></div>
-      </div>
-      <div class="cctrl">
-        <button type="button" class="cpause" id="feats-pause" aria-label="Pause slideshow"><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1"/><rect x="8.5" y="1" width="3.5" height="12" rx="1"/></svg></button>
-        <div class="dots" id="feats-dots"></div>
-      </div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="eyebrow">Weekday features</div>
-      <h2 class="big">Midweek <b>deals</b></h2>
-      <div class="specials">
-        <div class="spec"><span class="day">Wednesday</span><span class="deal">½-priced apps<small>All starters, all night</small></span></div>
-        <div class="spec"><span class="day">Thursday</span><span class="deal">½ off cocktails<small>The full seasonal list</small></span></div>
-        <div class="spec"><span class="day">Sunday</span><span class="deal">½ off wine by the glass<small>Every pour on the list</small></span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="dark">
+  <!-- 1. Plan your visit: hours, location and booking first, since that's what most visitors came for -->
+  <section style="padding-top:48px">
     <div class="wrap split">
-      <div class="on-dark">
+      <div>
         <div class="eyebrow">Plan your visit</div>
-        <h2 class="big">Reservations</h2>
-        <p class="lead">With 74 seats and attentive service, reservations are encouraged at peak times. Walk-ins are always welcome at our high-top tables and, weather permitting, on the rooftop patio.</p>
-        <p class="lead">Up Cellar is family-friendly, and kids are welcome upstairs. Celebrating something? Note it when you book and we’ll help make the evening memorable.</p>
-        <div class="note-box"><b>Accessibility</b>We’re on the second floor, reached by stairs only. Guests with mobility concerns are welcome to dine at Cellar’s Market on the first floor, where our team will be happy to help.</div>
-        <div class="cta" style="margin-top:24px"><a class="btn go ot" target="_blank" rel="noopener">Book on OpenTable</a><a class="btn ghost" href="tel:+13175330845">(317) 533-0845</a></div>
+        <h2 class="big">Hours &amp; <b>reservations</b></h2>
+        <p class="lead">Reservations are encouraged at peak times. Walk-ins are welcome at our high-tops and, weather permitting, on the rooftop patio. Kids are welcome too.</p>
+        <div class="note-box"><b>Upstairs, stairs only</b>Guests with mobility concerns are welcome to dine at Cellar’s Market on the first floor.</div>
+        <div class="cta" style="margin-top:24px"><a class="btn blue ot" target="_blank" rel="noopener">Book on OpenTable</a><a class="btn line" href="tel:+13175330845">(317) 533-0845</a></div>
       </div>
       <div class="cards" style="grid-template-columns:1fr">
         <div class="card"><h3>Hours</h3><ul class="hours"></ul></div>
@@ -504,18 +469,40 @@ dialog.lb::backdrop{background:rgba(8,8,8,.95)}
     </div>
   </section>
 
+  <!-- 2. What it's like -->
+  <section class="center dark">
+    <div class="wrap on-dark">
+      <h2 class="big"><b>Elevated</b> approachable dining</h2>
+      <p class="lead">Seasonal, ingredient-driven food, craft cocktails and a curated wine list, served with polished, easygoing hospitality.</p>
+      <div class="carousel" id="feats" role="region" aria-roledescription="carousel" aria-label="What to expect at Up Cellar">
+      <div class="ctrack" id="feats-track" aria-live="off">
+        <div class="feat" role="group" aria-roledescription="slide" aria-label="1 of 3"><img src="images/salad.jpg" alt="A seasonal salad" loading="lazy" width="800" height="535"><div class="ftxt"><h3>Seasonal, ingredient-driven cuisine</h3><p>Fresh seafood, bold flavors and seasonal ingredients, approachable and made for repeat visits.</p></div></div>
+        <div class="feat" role="group" aria-roledescription="slide" aria-label="2 of 3"><img src="images/rose-sour.jpg" alt="A cocktail topped with rose petals" loading="lazy" width="732" height="800"><div class="ftxt"><h3>Wine &amp; cocktails, thoughtfully curated</h3><p>Seasonal cocktails and a diverse wine list chosen to complement the menu.</p></div></div>
+        <div class="feat" role="group" aria-roledescription="slide" aria-label="3 of 3"><img src="images/drink-up-neon.jpg" alt="Drink Up neon sign" loading="lazy" width="1800" height="1229"><div class="ftxt"><h3>A fun speakeasy-inspired spot</h3><p>A warm, playful room and a seasonal rooftop patio for dinners, date nights and evenings at the bar.</p></div></div>
+      </div>
+      <div class="cctrl">
+        <button type="button" class="cpause" id="feats-pause" aria-label="Pause slideshow"><svg viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1"/><rect x="8.5" y="1" width="3.5" height="12" rx="1"/></svg></button>
+        <div class="dots" id="feats-dots"></div>
+      </div>
+      </div>
+      <div class="cta" style="justify-content:center;margin-top:28px"><a class="btn ghost" href="#/about" data-r="about">Our story</a></div>
+    </div>
+  </section>
+
+  <!-- 3. Reasons to come midweek -->
   <section>
-    <div class="wrap split">
-      <img class="ph zoomable-one" src="images/chandeliers.jpg" alt="Crystal chandeliers over the dining room" loading="lazy" width="1100" height="1052">
-      <div>
-        <div class="eyebrow">Our kitchen</div>
-        <h2 class="big">About <b>Up Cellar</b></h2>
-        <p class="lead">Our culinary team focuses on thoughtful sourcing and seasonal ingredients, working with trusted purveyors and regional farms whenever possible. The menu highlights fresh seafood, seasonal produce and dishes from trusted regional farms, all prepared with an emphasis on quality, balance and approachability.</p>
-        <div class="cta" style="margin-top:24px"><a class="btn line" href="#/about" data-r="about">Learn more</a></div>
+    <div class="wrap">
+      <div class="eyebrow">Weekday features</div>
+      <h2 class="big">Midweek <b>deals</b></h2>
+      <div class="specials">
+        <div class="spec"><span class="day">Wednesday</span><span class="deal">½-priced apps<small>All starters, all night</small></span></div>
+        <div class="spec"><span class="day">Thursday</span><span class="deal">½ off cocktails<small>The full seasonal list</small></span></div>
+        <div class="spec"><span class="day">Sunday</span><span class="deal">½ off wine by the glass<small>Every pour on the list</small></span></div>
       </div>
     </div>
   </section>
 
+  <!-- 4. A look inside -->
   <section>
     <div class="wrap">
       <div class="eyebrow">Look around</div>
@@ -533,6 +520,7 @@ dialog.lb::backdrop{background:rgba(8,8,8,.95)}
     </div>
   </section>
 
+  <!-- 5. What guests say (then Let's Connect and the footer follow on every page) -->
   <div class="quotes" data-quotes></div>
 </div>
 
