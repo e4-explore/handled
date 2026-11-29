@@ -283,7 +283,10 @@ dialog.lb::backdrop{background:rgba(12,9,8,.94)}
   .teasers{grid-template-columns:repeat(3,1fr)}
   .menubar{margin:0}
   .tabs{padding:0;max-width:520px}
-  .chips{border-radius:0 14px 14px 14px}
+  /* gold chip bar (and the tabs row once it sticks) run edge to edge; the box-shadow paints past the
+     content column and clip-path keeps it to the bar's own height, without widening the page */
+  .chips{box-shadow:0 0 0 100vmax var(--brass);clip-path:inset(0 -100vmax);padding-inline:0}
+  #v-menu .menubar.stuck{box-shadow:0 0 0 100vmax var(--night);clip-path:inset(0 -100vmax)}
   .items{grid-template-columns:1fr 1fr;column-gap:56px}
   .about .wrap.split{display:grid;grid-template-columns:420px 1fr;gap:64px;align-items:center}
   .portal{margin:0}
