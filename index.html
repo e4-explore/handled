@@ -305,6 +305,9 @@ dialog.checkout::backdrop { background: rgba(14, 14, 16, .6); }
 .totals div.strong { font-weight: 600; font-size: 19px; color: var(--ink); }
 .checkout-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
 .checkout-fields .f { display: flex; flex-direction: column; gap: 6px; }
+.checkout-fields .f-wide { grid-column: 1 / -1; }
+textarea.input { min-height: 96px; resize: vertical; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; } /* spam honeypot */
 .checkout-fields label { font-weight: 600; font-size: 15px; }
 .checkout-fields label span { font-weight: 400; color: var(--muted); }
 .pay-btn { min-height: 58px; padding: 14px 28px; border: none; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 600; font-size: 19px; cursor: pointer; }
@@ -486,8 +489,8 @@ dialog.checkout::backdrop { background: rgba(14, 14, 16, .6); }
           </div>
 
           <p class="note">An instant template preview with sample text. Your $10 custom preview is designed from your real menu, hours and photos, and the $10 is credited toward your purchase.</p>
-          <button class="btn-sm" type="button" id="preview-add" style="align-self:flex-start">Add a $10 custom preview to my order</button>
-          <p class="added-note" id="preview-added" role="status" hidden>Custom preview added to your order. Pick your options below.</p>
+          <button class="btn-sm" type="button" id="preview-add" style="align-self:flex-start">Add a $10 custom preview to my inquiry</button>
+          <p class="added-note" id="preview-added" role="status" hidden>Custom preview added to your inquiry. Pick your options below.</p>
         </div>
       </div>
     </div>
@@ -497,13 +500,13 @@ dialog.checkout::backdrop { background: rgba(14, 14, 16, .6); }
   <section id="pricing" class="wrap section-pad">
     <div style="display:flex; flex-direction:column; gap:16px">
       <h2 class="h2-xl">Pick what you need.</h2>
-      <p class="lead">Choose a design plan, a website plan, or both. Your total follows you at the bottom of the page. Every plan is month to month.</p>
+      <p class="lead">Choose a design plan, a website plan, or both, then send us your picks. Your estimate follows you at the bottom of the page. Nothing is charged until we've talked and you approve. Every plan is month to month.</p>
     </div>
 
     <div class="group">
       <div class="group-head">
         <h3>1. Design plans</h3>
-        <span style="color: var(--muted)">Unlimited requests. Pause anytime. Billing starts today.</span>
+        <span style="color: var(--muted)">Unlimited requests. Pause anytime. Billing starts once you approve.</span>
       </div>
       <div class="cards">
         <button class="opt" type="button" data-group="design" data-value="essentials" aria-pressed="false">
@@ -610,7 +613,7 @@ dialog.checkout::backdrop { background: rgba(14, 14, 16, .6); }
   <section id="contact" class="contact">
     <div class="wrap section-pad">
       <h2>What is on your list?</h2>
-      <p>Pick your plans above and check out from the bar below, or email us first with questions.</p>
+      <p>Pick your plans above and send them to us from the bar below, or email us first with questions.</p>
       <a class="btn btn-dark" href="mailto:hello@handled.co">Email hello@handled.co</a>
     </div>
   </section>
@@ -622,31 +625,32 @@ dialog.checkout::backdrop { background: rgba(14, 14, 16, .6); }
 </footer>
 
 <!-- Floating order bar -->
-<div class="order-bar" id="order-bar" role="region" aria-label="Your order" hidden>
+<div class="order-bar" id="order-bar" role="region" aria-label="Your inquiry" hidden>
   <div class="summary">
-    <strong id="bar-summary">Build your order</strong>
+    <strong id="bar-summary">Your picks</strong>
     <span class="status" id="bar-status">Pick your options on the page</span>
   </div>
-  <div class="stat"><small>Due today</small><span class="today" id="bar-today">$0</span></div>
+  <div class="stat"><small>Estimated to start</small><span class="today" id="bar-today">$0</span></div>
   <div class="stat" id="bar-then-wrap" hidden><small>Then</small><span class="then" id="bar-then"></span></div>
-  <button class="checkout-btn" type="button" id="open-checkout" disabled>Checkout</button>
+  <button class="checkout-btn" type="button" id="open-checkout" disabled>Send inquiry</button>
 </div>
 
-<!-- Checkout dialog -->
+<!-- Inquiry dialog (class names still say "checkout" so a pay-now step can reuse them later) -->
 <dialog class="checkout" id="checkout" aria-labelledby="checkout-title">
   <div class="checkout-inner">
     <div class="checkout-head">
-      <h2 id="checkout-title">Checkout</h2>
-      <button class="close-btn" type="button" id="close-checkout" aria-label="Close checkout">
+      <h2 id="checkout-title">Send your inquiry</h2>
+      <button class="close-btn" type="button" id="close-checkout" aria-label="Close">
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#0E0E10" stroke-width="2.5" stroke-linecap="round"><path d="M3 3l12 12M15 3L3 15"/></svg>
       </button>
     </div>
 
     <form class="checkout-form" id="checkout-form" novalidate>
+      <p class="note" style="font-size:16px">Here's what you picked. Send it over and we'll reply within one business day to talk it through. Nothing is charged now.</p>
       <ul class="lines" id="co-lines"></ul>
       <div class="totals">
-        <div class="strong"><span>Due today</span><span id="co-today"></span></div>
-        <div id="co-later-row" hidden><span>Due when you approve and launch</span><span id="co-later"></span></div>
+        <div class="strong"><span>Estimated to start</span><span id="co-today"></span></div>
+        <div id="co-later-row" hidden><span>At launch</span><span id="co-later"></span></div>
         <div id="co-then-row" hidden><span>Then</span><span id="co-then"></span></div>
       </div>
       <div class="checkout-fields">
@@ -664,16 +668,18 @@ dialog.checkout::backdrop { background: rgba(14, 14, 16, .6); }
             <option value="none">I do not have one yet</option>
           </select>
         </div>
+        <div class="f f-wide"><label for="f-message">Anything else? <span>(optional)</span></label><textarea class="input" id="f-message" placeholder="What you need, timing, questions"></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="f-hp">Leave this empty</label><input id="f-hp" type="text" tabindex="-1" autocomplete="off"></div>
       </div>
       <p class="error" id="co-error" role="alert" hidden></p>
-      <button class="pay-btn" type="submit" id="co-pay">Pay today</button>
-      <p class="note" style="font-size:14px">Secure checkout. You get a receipt by email, and you can manage your card and invoices anytime. Plans are month to month.</p>
+      <button class="pay-btn" type="submit" id="co-pay">Send inquiry</button>
+      <p class="note" style="font-size:14px">No payment is taken. Prices shown are estimates; we confirm everything with you before any work or billing starts.</p>
     </form>
 
     <div class="done" id="co-done" role="status" hidden>
-      <span class="badge">Order received</span>
-      <p class="big">Thanks, <span id="co-done-name"></span>. A receipt is on its way to <strong id="co-done-email"></strong>.</p>
-      <p class="muted">Next, you get one short intake form for your logo, hours, menu and photos. If you ordered a custom preview, it arrives by email, and the $10 comes off your purchase when you go ahead.</p>
+      <span class="badge">Inquiry sent</span>
+      <p class="big">Thanks, <span id="co-done-name"></span>. We'll reply to <strong id="co-done-email"></strong> within one business day.</p>
+      <p class="muted">We'll go over your picks, answer questions and confirm pricing. Once you approve, we'll send a link to get started.</p>
       <button class="btn-ghost" type="button" id="co-back" style="min-height:48px; font-size:16px; padding:10px 22px">Back to the page</button>
     </div>
   </div>
@@ -689,14 +695,48 @@ dialog.checkout::backdrop { background: rgba(14, 14, 16, .6); }
   var CONFIG = {
     // Where "Ask for a quote" and the contact button point (update the mailto links in the HTML too).
     contactEmail: 'hello@handled.co',
-    // Called when someone submits the checkout form. Replace the body with a
-    // Stripe Checkout redirect or a fetch() to your backend / form service.
-    // `order` holds everything: items, totals, contact details, site, template.
-    submitOrder: function (order) {
-      console.log('Order submitted (no backend connected yet):', order);
-      return Promise.resolve({ ok: true });
+    // Inquiries are emailed to this address through FormSubmit (formsubmit.co, free, no account).
+    // The FIRST inquiry sends an activation email to this address: click the link in it once,
+    // then every inquiry after that arrives in this inbox. After activating, you can replace the
+    // address with the random string FormSubmit gives you so the email isn't in the page source.
+    inquiryEmail: 'hello@handled.co',
+    // Called when someone submits the inquiry form. Later, a "pay now" / "subscribe now"
+    // option can branch here to a Stripe Checkout redirect instead.
+    submitInquiry: function (inquiry) {
+      return fetch('https://formsubmit.co/ajax/' + CONFIG.inquiryEmail, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(inquiryEmailFields(inquiry))
+      }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'Send failed');
+        return j;
+      }); });
     }
   };
+
+  // Turns an inquiry into the fields shown in the email you receive.
+  function inquiryEmailFields(q) {
+    var c = q.contact;
+    return {
+      _subject: 'New Handled inquiry: ' + c.business + (q.summary ? ' (' + q.summary + ')' : ''),
+      _template: 'box',
+      _replyto: c.email,
+      _honey: q.honeypot,
+      Name: c.name,
+      Business: c.business,
+      Email: c.email,
+      Phone: c.phone || '-',
+      'Current website': c.website || '-',
+      'Controls domain': c.domain || '-',
+      Selections: q.items.map(function (it) { return it.label + ': ' + it.price + ' (' + it.when + ')'; }).join('\n'),
+      'Estimated to start': q.today,
+      'At launch': q.later || '-',
+      Then: q.recurring || '-',
+      Billing: q.selection.billing,
+      'Preview style': q.preview ? q.template : '-',
+      Message: c.message || '-'
+    };
+  }
 
   /* ======================================================================
      PRICING: one place to change prices
@@ -726,17 +766,17 @@ dialog.checkout::backdrop { background: rgba(14, 14, 16, .6); }
     var freeHosting = !!design && s.web === 'hosting';
     var launchFlow = !!web && !design;
     var period = yearly ? 'per year, from launch' : 'per month, from launch';
-    var oneWhen = s.preview && launchFlow ? 'when you approve and launch' : 'today';
+    var oneWhen = s.preview && launchFlow ? 'at launch' : 'to start';
     var items = [], oneTime = 0, webRecurring = 0, planRecurring = 0, upkeepMonthly = 0, designM = design ? design.price : 0;
 
-    if (design) items.push({ label: design.label, when: 'per month, starting today', price: fmt(design.price) });
+    if (design) items.push({ label: design.label, when: 'per month, once approved', price: fmt(design.price) });
     if (web) {
       if (freeHosting) items.push({ label: 'Hosting', when: 'free while you are a design member', price: '$0' });
       else { webRecurring += web.price; planRecurring = web.price; items.push({ label: web.label, when: period, price: fmt(web.price * mult) }); }
     }
     if (design && web) items.push({ label: 'Website redesign', when: 'handled as a design request', price: '$0' });
     if (setup) { oneTime += setup.price; items.push({ label: setup.label, when: oneWhen, price: fmt(setup.price) }); }
-    if (s.preview) items.push({ label: 'Custom website preview' + (s.site ? ' for ' + s.site : ''), when: 'today', price: fmt(PREVIEW_FEE) });
+    if (s.preview) items.push({ label: 'Custom website preview' + (s.site ? ' for ' + s.site : ''), when: 'to start', price: fmt(PREVIEW_FEE) });
     if (adds.photo) { oneTime += PHOTO_FROM; items.push({ label: 'Photo shoot (starting price)', when: oneWhen, price: fmt(PHOTO_FROM) }); }
     if (adds.search) {
       oneTime += SEARCH_SETUP;
@@ -751,11 +791,11 @@ dialog.checkout::backdrop { background: rgba(14, 14, 16, .6); }
       credit = oneTime > 0 ? PREVIEW_FEE : 0;
       today = PREVIEW_FEE;
       later = Math.max(0, oneTime - credit);
-      if (credit) items.push({ label: 'Preview credit', when: 'when you approve and launch', price: '−' + fmt(PREVIEW_FEE) });
+      if (credit) items.push({ label: 'Preview credit', when: 'at launch', price: '−' + fmt(PREVIEW_FEE) });
     } else {
       credit = s.preview && (design || oneTime > 0) ? PREVIEW_FEE : 0;
       today = designM + oneTime + (s.preview ? PREVIEW_FEE : 0) - credit;
-      if (credit) items.push({ label: 'Preview credit', when: design ? 'applied to your first month' : 'applied today', price: '−' + fmt(PREVIEW_FEE) });
+      if (credit) items.push({ label: 'Preview credit', when: design ? 'applied to your first month' : 'applied at start', price: '−' + fmt(PREVIEW_FEE) });
     }
 
     var rec = [];
@@ -769,9 +809,10 @@ dialog.checkout::backdrop { background: rgba(14, 14, 16, .6); }
       }
     }
 
-    var ready = !!s.preview || !!design || (!!web && !!setup);
+    var ready = !!(design || web || setup || s.preview || adds.photo || adds.search);
     var missing = '';
-    if (!ready) missing = web && !setup ? 'Choose a setup option for your website' : 'Choose a design or website plan, or start with a $10 preview';
+    if (!ready) missing = 'Choose a design or website plan, or start with a $10 preview';
+    var hint = web && !design && !setup ? 'Pick a setup option, or ask us about it' : '';
 
     var parts = [];
     if (design) parts.push(design.label.replace(' design plan', ''));
@@ -783,7 +824,7 @@ dialog.checkout::backdrop { background: rgba(14, 14, 16, .6); }
 
     return {
       items: items, today: fmt(today), later: later ? fmt(later) : '', recurring: rec.join(' + '),
-      ready: ready, missing: missing, summary: parts.join(' · '),
+      ready: ready, missing: missing, hint: hint, summary: parts.join(' · '),
       site: s.site, business: s.business,
       selection: { design: s.design, web: s.web, setup: s.setup, billing: s.billing, adds: Object.assign({}, adds), preview: s.preview },
       flags: { studio: studio, designPicked: !!design, showSetup: !!web && !design, redesignIncluded: !!web && !!design, yearly: yearly }
@@ -829,8 +870,8 @@ dialog.checkout::backdrop { background: rgba(14, 14, 16, .6); }
     var hasSelection = !!(state.design || state.web || state.setup || state.preview || state.adds.photo || state.adds.search);
     $('order-bar').hidden = !hasSelection;
     document.body.classList.toggle('has-order', hasSelection);
-    $('bar-summary').textContent = o.summary || 'Build your order';
-    $('bar-status').textContent = o.ready ? 'Ready to check out' : (o.missing || 'Pick your options on the page');
+    $('bar-summary').textContent = o.summary || 'Your picks';
+    $('bar-status').textContent = o.ready ? (o.hint || 'Ready to send') : (o.missing || 'Pick your options on the page');
     $('bar-today').textContent = o.today;
     $('bar-then-wrap').hidden = !o.recurring;
     $('bar-then').textContent = o.recurring;
@@ -944,13 +985,12 @@ dialog.checkout::backdrop { background: rgba(14, 14, 16, .6); }
     $('co-today').textContent = o.today;
     $('co-later-row').hidden = !o.later; $('co-later').textContent = o.later;
     $('co-then-row').hidden = !o.recurring; $('co-then').textContent = o.recurring;
-    $('co-pay').textContent = 'Pay ' + o.today + ' today';
 
     if (!$('f-website').value && o.site) $('f-website').value = o.site;
     if (!$('f-business').value && o.business) $('f-business').value = o.business;
 
     $('checkout-form').hidden = false; $('co-done').hidden = true; $('co-error').hidden = true;
-    $('checkout-title').textContent = 'Checkout';
+    $('checkout-title').textContent = 'Send your inquiry';
     if (!dlg.open) dlg.showModal();
   }
   function closeCheckout() { if (dlg.open) dlg.close(); if (opener && opener.focus) opener.focus(); }
@@ -968,20 +1008,31 @@ dialog.checkout::backdrop { background: rgba(14, 14, 16, .6); }
     if (!/^\S+@\S+\.\S+$/.test(email)) { err.textContent = 'That email address does not look right.'; err.hidden = false; return; }
     err.hidden = true;
 
-    var order = Object.assign({}, lastOrder, {
+    var domainSel = $('f-domain');
+    var inquiry = Object.assign({}, lastOrder, {
       template: template,
-      contact: { name: name, business: biz, email: email, phone: $('f-phone').value.trim(), website: $('f-website').value.trim(), domain: $('f-domain').value }
+      preview: state.preview,
+      honeypot: $('f-hp').value,
+      contact: { name: name, business: biz, email: email, phone: $('f-phone').value.trim(), website: $('f-website').value.trim(),
+                 domain: domainSel.value ? domainSel.options[domainSel.selectedIndex].text : '', message: $('f-message').value.trim() }
     });
-    var btn = $('co-pay'); btn.disabled = true;
-    CONFIG.submitOrder(order).then(function () {
+    var btn = $('co-pay'); btn.disabled = true; btn.textContent = 'Sending…';
+    CONFIG.submitInquiry(inquiry).then(function () {
       $('co-done-name').textContent = name;
       $('co-done-email').textContent = email;
       $('checkout-form').hidden = true; $('co-done').hidden = false;
-      $('checkout-title').textContent = 'You are all set';
+      $('checkout-title').textContent = 'Thanks, we got it';
     }, function () {
-      err.textContent = 'Something went wrong sending your order. Please try again or email ' + CONFIG.contactEmail + '.';
+      // Fallback: offer a pre-filled email with the same details.
+      var f = inquiryEmailFields(inquiry), body = Object.keys(f).filter(function (k) { return k.charAt(0) !== '_'; })
+        .map(function (k) { return k + ': ' + f[k]; }).join('\n');
+      var a = document.createElement('a');
+      a.href = 'mailto:' + CONFIG.contactEmail + '?subject=' + encodeURIComponent(f._subject) + '&body=' + encodeURIComponent(body);
+      a.textContent = 'email it to us instead';
+      err.textContent = 'Something went wrong sending your inquiry. Please try again, or ';
+      err.appendChild(a); err.appendChild(document.createTextNode('.'));
       err.hidden = false;
-    }).then(function () { btn.disabled = false; });
+    }).then(function () { btn.disabled = false; btn.textContent = 'Send inquiry'; });
   });
 
   showStep(1);
