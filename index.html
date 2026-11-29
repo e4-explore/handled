@@ -699,7 +699,7 @@ textarea.input { min-height: 96px; resize: vertical; }
     // The FIRST inquiry sends an activation email to this address: click the link in it once,
     // then every inquiry after that arrives in this inbox. After activating, you can replace the
     // address with the random string FormSubmit gives you so the email isn't in the page source.
-    inquiryEmail: 'hello@handled.co',
+    inquiryEmail: 'ethanphilipgrove@gmail.com', // temporary until a handled.co inbox exists
     // Called when someone submits the inquiry form. Later, a "pay now" / "subscribe now"
     // option can branch here to a Stripe Checkout redirect instead.
     submitInquiry: function (inquiry) {
@@ -1027,7 +1027,7 @@ textarea.input { min-height: 96px; resize: vertical; }
       var f = inquiryEmailFields(inquiry), body = Object.keys(f).filter(function (k) { return k.charAt(0) !== '_'; })
         .map(function (k) { return k + ': ' + f[k]; }).join('\n');
       var a = document.createElement('a');
-      a.href = 'mailto:' + CONFIG.contactEmail + '?subject=' + encodeURIComponent(f._subject) + '&body=' + encodeURIComponent(body);
+      a.href = 'mailto:' + CONFIG.inquiryEmail + '?subject=' + encodeURIComponent(f._subject) + '&body=' + encodeURIComponent(body);
       a.textContent = 'email it to us instead';
       err.textContent = 'Something went wrong sending your inquiry. Please try again, or ';
       err.appendChild(a); err.appendChild(document.createTextNode('.'));
