@@ -272,6 +272,7 @@ footer .note{margin-top:22px;opacity:.65;font-size:12.5px}
   h1.hlogo img{height:340px}
   .strip{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(4,1fr);overflow:visible;margin:0;padding:4px 0 0}
   .strip.three{grid-template-columns:repeat(3,1fr)}
+  .strip.compact{max-width:760px}
   .item.has-img{grid-template-columns:minmax(0,1fr) 96px}
   .item .pic{width:96px;height:96px}
   footer .cols{grid-template-columns:repeat(3,1fr)}
@@ -421,6 +422,15 @@ footer .note{margin-top:22px;opacity:.65;font-size:12.5px}
       <div class="chips" id="chips"></div>
     </div>
     <div id="list" role="tabpanel" tabindex="-1" aria-live="polite"></div>
+    <div class="msec">
+      <h3>From the bar</h3>
+      <div class="sub">Award-winning cocktails, made to the season</div>
+      <div class="strip three compact" style="margin-top:14px">
+        <figure><img src="images/cocktail-mint.jpg" alt="Tropical cocktail garnished with fresh mint" loading="lazy" width="506" height="900"><figcaption>Bright and tropical</figcaption></figure>
+        <figure><img src="images/cocktail-pink.jpg" alt="Pink cocktail over crushed ice" loading="lazy" width="675" height="900"><figcaption>Something pink</figcaption></figure>
+        <figure><img src="images/cocktail-rocks.jpg" alt="Cocktail on the rocks with an orange twist" loading="lazy" width="900" height="506"><figcaption>Stirred, on the rocks</figcaption></figure>
+      </div>
+    </div>
     <div class="fine">
       <p><b>Cocktail and wine lists</b> rotate with the season. Ask your server for tonight’s list.</p>
       <p>Not all ingredients are listed on the menu. If you have a food allergy, please tell your server.</p>
