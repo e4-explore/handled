@@ -3,9 +3,19 @@
   "cleanUrls": true,
   "trailingSlash": true,
   "headers": [
+    { "source": "/lolas-table(/.*)?", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
+    { "source": "/upcellar(/.*)?", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
+    { "source": "/vino-villa(/.*)?", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
+    { "source": "/small-town-painters(/.*)?", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
+    { "source": "/404.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
+    {
+      "source": "/brand/((?!tokens\\.css$|assets/favicon/|assets/social/og-image\\.png$|assets/logo/onhand-logo-forest\\.svg$|assets/icon/onhand-icon-forest\\.svg$).*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
     {
       "source": "/(.*)",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+      "has": [{ "type": "host", "value": "(.*\\.)?vercel\\.app" }],
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     }
   ]
 }

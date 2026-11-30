@@ -1,4 +1,4 @@
-# Handled concept templates
+# Onhand concept templates
 
 Every concept is one self-contained folder (`<slug>/index.html` + `<slug>/images/`). Nothing is shared at
 runtime between folders, so each client's site can be handed over on its own. "Template" here means the
@@ -37,7 +37,8 @@ Swap per business:
 4. `<title>`, meta description, footer note (mention that estimator prices are samples).
 
 ## Rules for every concept
-- `noindex` meta on the page (plus `robots.txt` and the `X-Robots-Tag` header from `vercel.json`).
+- `noindex` meta on the page **and** a `noindex, nofollow` header entry for the folder in `vercel.json`
+  (the site is indexable by default). Never list concept folders in `robots.txt` or `sitemap.xml`.
 - Ribbon: "Buy as is for $495 · Want changes? Request a quote".
 - Footer says it's an unofficial concept, not affiliated with the business.
 - Only real content. Sample figures (like quote rates) are labelled as samples.
