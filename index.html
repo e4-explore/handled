@@ -650,7 +650,8 @@ textarea.input { min-height: 96px; resize: vertical; }
 
 <footer class="site-footer wrap">
   <span class="flogo"><img src="/brand/assets/logo/onhand-logo-forest.svg" alt="Onhand" width="895" height="197" loading="lazy"><span>Design and websites for small businesses · © 2026 Onhand</span></span>
-  <span>Designed and built by Ethan</span>
+  <a class="contact-email" href="mailto:hello@onhand.design" data-label="{email}">hello@onhand.design</a>
+  <span>Designed and built by <a href="mailto:ethan@onhand.design">Ethan</a></span>
 </footer>
 
 <!-- Floating order bar -->
@@ -734,7 +735,7 @@ textarea.input { min-height: 96px; resize: vertical; }
     // The FIRST inquiry sends an activation email to this address: click the link in it once,
     // then every inquiry after that arrives in this inbox. After activating, you can replace the
     // address with the random string FormSubmit gives you so the email isn't in the page source.
-    inquiryEmail: 'ethanphilipgrove@gmail.com', // form delivery only (FormSubmit); temporary until the onhand.design inbox is set up
+    inquiryEmail: CONTACT_EMAIL,
     // Called when someone submits the inquiry form. Later, a "pay now" / "subscribe now"
     // option can branch here to a Stripe Checkout redirect instead.
     submitInquiry: function (inquiry) {
