@@ -715,6 +715,7 @@ textarea.input { min-height: 96px; resize: vertical; }
   </div>
 </dialog>
 
+<script src="/inquiry-config.js"></script>
 <script>
 (function () {
   'use strict';
@@ -731,18 +732,20 @@ textarea.input { min-height: 96px; resize: vertical; }
 
   var CONFIG = {
     contactEmail: CONTACT_EMAIL,
-    // Inquiries are emailed to this address through FormSubmit (formsubmit.co, free, no account).
-    // The FIRST inquiry sends an activation email to this address: click the link in it once,
-    // then every inquiry after that arrives in this inbox. After activating, you can replace the
-    // address with the random string FormSubmit gives you so the email isn't in the page source.
-    inquiryEmail: CONTACT_EMAIL,
+    // Inquiries are emailed to hello@onhand.design through Web3Forms (web3forms.com, free plan).
+    // The access key lives in /inquiry-config.js so it can be changed without touching this page.
+    // Web3Forms keys are meant to be public in page source.
+    web3formsKey: window.ONHAND_WEB3FORMS_KEY || '',
     // Called when someone submits the inquiry form. Later, a "pay now" / "subscribe now"
     // option can branch here to a Stripe Checkout redirect instead.
     submitInquiry: function (inquiry) {
-      return fetch('https://formsubmit.co/ajax/' + CONFIG.inquiryEmail, {
+      var f = inquiryEmailFields(inquiry), payload = { access_key: CONFIG.web3formsKey, subject: f._subject, from_name: 'Onhand website', replyto: f._replyto };
+      if (f._honey) payload.botcheck = true;
+      Object.keys(f).forEach(function (k) { if (k.charAt(0) !== '_') payload[k] = f[k]; });
+      return fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(inquiryEmailFields(inquiry))
+        body: JSON.stringify(payload)
       }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) {
         if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'Send failed');
         return j;
@@ -755,7 +758,6 @@ textarea.input { min-height: 96px; resize: vertical; }
     var c = q.contact;
     return {
       _subject: 'New Onhand inquiry: ' + c.business + (q.summary ? ' (' + q.summary + ')' : ''),
-      _template: 'box',
       _replyto: c.email,
       _honey: q.honeypot,
       Name: c.name,
