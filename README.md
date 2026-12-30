@@ -53,6 +53,8 @@ link to them from the home page.
     so Google indexes only onhand.design.
   - Each concept page also carries its own robots noindex meta tag.
 
+This repo uses the @claude workflow: tag `@claude` in an issue or comment and it opens a pull request.
+
 ## Deploy on Vercel
 
 Import the repo in Vercel with the framework preset "Other" and no build command.
