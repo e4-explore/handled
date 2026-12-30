@@ -13,6 +13,7 @@ which concept links already sent to businesses use, so keep it working)
 | `/upcellar/` | Up Cellar (unofficial concept, Bargersville IN) | https://handled-design.vercel.app/upcellar/ |
 | `/vino-villa/` | Vino Villa (unofficial concept, Greenwood IN) | https://handled-design.vercel.app/vino-villa/ |
 | `/small-town-painters/` | Small Town Painters (unofficial concept, Greenwood IN) | https://handled-design.vercel.app/small-town-painters/ |
+| `/roscoes-tacos/` | Roscoe's Tacos (unofficial concept, Greenwood IN) | https://handled-design.vercel.app/roscoes-tacos/ |
 
 These are unofficial pitch mockups, not affiliated with the companies or their live sites.
 
