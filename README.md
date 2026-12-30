@@ -13,6 +13,7 @@ which concept links already sent to businesses use, so keep it working)
 | `/upcellar/` | Up Cellar (unofficial concept, Bargersville IN) | https://handled-design.vercel.app/upcellar/ |
 | `/vino-villa/` | Vino Villa (unofficial concept, Greenwood IN) | https://handled-design.vercel.app/vino-villa/ |
 | `/small-town-painters/` | Small Town Painters (unofficial concept, Greenwood IN) | https://handled-design.vercel.app/small-town-painters/ |
+| `/yokohama/` | Yokohama Japanese Cuisine & Sushi (unofficial concept, Greenwood IN) | https://onhand.design/yokohama/ |
 
 These are unofficial pitch mockups, not affiliated with the companies or their live sites.
 
