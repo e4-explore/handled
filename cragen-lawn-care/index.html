@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cragen Lawn Care — Redesign Concept</title>
+<meta name="description" content="Cragen Lawn Care: family-owned lawn care in Greenwood, Indiana since 1977. Weed control and fertilizer, core aeration, grub prevention, seeding and lawn renovation. Unofficial redesign concept.">
+<meta name="theme-color" content="#1F3F8F">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!--
+  HOME-SERVICES TEMPLATE (Cragen Lawn Care concept)
+  Per business, swap: SITE, QUOTE_CONFIG, --accent colour, images/, and the section copy in <main>.
+  The quote builder (CSS block ".qb" + <script id="quote-builder">) is the shared component. See TEMPLATES.md.
+-->
+<style>
+:root{
+  --accent:#1F3F8F;        /* Cragen logo blue, darkened a touch for white text (9.9:1) */
+  --accent-ink:#FFFFFF;
+  --accent-soft:#E8EEFA;
+  --grass:#2E6B2E;         /* lawn green, 5.9:1 on white */
+  --grass-soft:#EAF3E4;
+  --ink:#14203A;
+  --muted:#3B465C;
+  --muted-2:#586277;
+  --line:#DDE3EC;
+  --soft:#F1F5EA;
+  --paper:#FFFFFF;
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:14px;
+  --bar:64px;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;overflow-x:hidden}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);font-size:17px;line-height:1.55;padding-bottom:calc(76px + env(safe-area-inset-bottom));overflow-x:hidden}
+a{color:var(--accent)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+img{max-width:100%;display:block}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+section{scroll-margin-top:calc(var(--bar) + 8px)}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.01em}
+h2.sec{font-weight:700;font-size:clamp(30px,6.4vw,42px);line-height:1.12}
+.eyebrow{font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--grass)}
+.lead{color:var(--muted);font-size:18px;max-width:60ch}
+
+.ribbon{background:var(--grass);color:#fff;font-size:12px;font-weight:700;text-align:center;padding:5px 12px;letter-spacing:.03em}
+.topbar{background:var(--ink);color:#E8ECF1;font-size:14px}
+.topbar .wrap{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;align-items:center;padding-top:9px;padding-bottom:9px}
+.topbar a{color:#fff;font-weight:600;text-decoration:none}
+
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line);height:var(--bar)}
+header .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-width:0}
+.brand img{width:46px;height:46px;flex:none}
+.brand span{font:700 19px/1.05 var(--display);white-space:nowrap}
+nav.top{display:none;gap:24px;align-items:center;font-weight:600;font-size:16px}
+nav.top a{color:var(--ink);text-decoration:none}
+nav.top a:hover{color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;border:1.5px solid transparent;font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap}
+.btn.go{background:var(--accent);color:var(--accent-ink)}
+.btn.go:hover{filter:brightness(1.12)}
+.btn.line{border-color:var(--ink);color:var(--ink)}
+.btn.light{background:#fff;color:var(--ink)}
+.btn.ghost{border-color:#fff;color:#fff}
+header .btn{min-height:42px;padding:0 16px;font-size:15px}
+.burger{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;flex:none}
+.burger svg{width:22px;height:22px}
+.drawer{position:fixed;inset:0;z-index:50;background:#fff;padding:14px 20px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow-y:auto}
+.drawer .dtop{display:flex;justify-content:space-between;align-items:center;height:50px}
+.drawer nav{display:grid;margin-top:18px}
+.drawer nav a{font:700 28px/1 var(--display);color:var(--ink);text-decoration:none;padding:18px 0;border-bottom:1px solid var(--line)}
+.drawer .dfoot{margin-top:auto;padding-top:22px;color:var(--muted);font-size:15px;line-height:1.7}
+
+/* hero */
+.hero{padding:40px 0 52px}
+.hero .wrap{display:grid;gap:30px;align-items:center}
+.hero .wrap>*{min-width:0}
+.hero h1{font-weight:800;font-size:clamp(38px,10.5vw,64px);line-height:1.03;letter-spacing:-.02em;margin:14px 0 18px}
+.hero p.sub{font-size:19px;color:var(--muted);max-width:36ch}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.hero .cta .btn{flex:1 1 180px;min-height:54px;white-space:normal;text-align:center}
+.ticks{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px;color:var(--muted)}
+.ticks li{display:flex;gap:8px;align-items:center}
+.ticks svg{flex:none}
+.hero .photo{position:relative}
+.hero .photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:52% 50%;border-radius:20px}
+.hero .chip{margin-top:12px;background:var(--grass-soft);border:1px solid #CFE2C4;border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:center}
+.hero .chip .ico{width:42px;height:42px;border-radius:10px;background:var(--grass);display:grid;place-items:center;flex:none}
+.hero .chip strong{display:block;font-size:15px}
+.hero .chip span{font-size:14px;color:var(--muted)}
+
+.band{background:var(--soft)}
+.pad{padding:64px 0}
+.why{display:grid;gap:16px;margin-top:28px}
+.why div{background:#fff;border-radius:16px;padding:22px;border:1px solid #E3EAD8}
+.why h3{font-weight:700;font-size:19px;margin-bottom:6px}
+.why p{font-size:16px;color:var(--muted)}
+
+.program{list-style:none;padding:0;display:grid;gap:14px;margin-top:28px;counter-reset:p}
+.program li{background:#fff;border:1px solid var(--line);border-left:6px solid var(--grass);border-radius:14px;padding:20px 20px 20px 18px;display:grid;grid-template-columns:44px 1fr;gap:4px 14px;align-items:start}
+.program .n{grid-row:1/3;width:44px;height:44px;border-radius:50%;background:var(--grass);color:#fff;display:grid;place-items:center;font:700 20px/1 var(--display)}
+.program h3{font-weight:700;font-size:21px;line-height:1.25}
+.program p{font-size:16px;color:var(--muted)}
+
+.svc{display:grid;gap:18px;margin-top:28px}
+.svc article{border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:10px;background:#fff}
+.svc .ico{width:48px;height:48px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+.svc h3{font-weight:700;font-size:21px;line-height:1.25}
+.svc p{font-size:16px;color:var(--muted)}
+.svc .more{margin-top:auto;font-weight:700;font-size:16px;min-height:44px;display:inline-flex;align-items:center}
+.steps{list-style:none;padding:0;display:grid;gap:16px;margin-top:28px}
+.steps li{background:#fff;border-top:4px solid var(--accent);padding:24px;display:flex;flex-direction:column;gap:8px}
+.steps b{font:700 15px/1 var(--display);color:var(--accent)}
+.steps h3{font-weight:700;font-size:21px}
+.steps p{font-size:16px;color:var(--muted)}
+
+.photos{display:grid;gap:12px;margin-top:26px}
+.photos img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px}
+
+.faq{display:grid;gap:10px;margin-top:26px;max-width:860px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px}
+.faq summary{list-style:none;cursor:pointer;padding:16px 48px 16px 18px;font-weight:600;font-size:17px;position:relative;min-height:56px;display:flex;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);font:700 24px/1 var(--display);color:var(--accent)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 18px 18px;color:var(--muted);font-size:16px}
+
+.owners{display:grid;gap:16px;margin-top:26px}
+.owners div{border:1px solid var(--line);border-radius:16px;padding:24px;background:#fff}
+.owners h3{font-weight:700;font-size:22px}
+.owners .role{display:block;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--grass);margin:2px 0 10px}
+.owners p{font-size:16px;color:var(--muted)}
+.guar{background:var(--accent);color:#fff;border-radius:20px;padding:28px 24px;margin-top:22px}
+.guar h3{font-size:26px;font-weight:700}
+.guar p{margin-top:8px;font-size:18px;color:#E6ECFA;max-width:62ch}
+.guar .src{font-size:13px;color:#C9D5F2;margin-top:10px}
+
+footer{background:var(--ink);color:#E8ECF1}
+footer .cta-row{display:flex;flex-wrap:wrap;gap:22px;justify-content:space-between;align-items:flex-end;padding:56px 0 36px}
+footer h2{font:700 clamp(30px,6.4vw,44px)/1.1 var(--display);color:#fff}
+footer .cta-row p{color:#C5CDD8;margin-top:8px}
+footer .cta-row .btns{display:flex;flex-wrap:wrap;gap:12px}
+.fgrid{display:grid;gap:22px;border-top:1px solid #34405A;padding:28px 0;font-size:15px}
+.fgrid strong{display:block;color:#fff;margin-bottom:6px}
+.fgrid a,.fgrid span{color:#C5CDD8}
+.fgrid a{display:block;min-height:32px}
+footer .note{border-top:1px solid #34405A;padding:18px 0 28px;font-size:12.5px;color:#A5B0C3}
+footer .note a{color:#C9D5F2}
+
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.dock a{min-height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:7px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink)}
+.dock a.go{background:var(--accent);border-color:var(--accent);color:#fff}
+.dock svg{width:18px;height:18px}
+
+/* ═══════════════ QUOTE BUILDER (shared home-services component; style only) ═══════════════ */
+.qb{background:#fff;border:1px solid #E2E5EA;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:24px;max-width:860px;margin:0 auto;text-align:left}
+.qb h3{font:700 19px/1.3 var(--display)}
+.qb .qb-sample{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:6px 12px;border-radius:999px;background:#FFF4D6;color:#6B4A00;font-size:13px;font-weight:700}
+.qb .qb-progress{list-style:none;padding:0;display:flex;gap:8px}
+.qb .qb-progress li{flex:1;display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--muted-2)}
+.qb .qb-progress li::before{content:"";height:6px;border-radius:999px;background:#E3E7EC}
+.qb .qb-progress li.done::before{background:var(--accent)}
+.qb .qb-progress li.now{color:var(--ink)}
+.qb .qb-types{display:grid;gap:14px}
+.qb .qb-type{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;padding:20px;border-radius:16px;border:2px solid #C9CFD8;background:#fff;color:var(--ink)}
+.qb .qb-type[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}
+.qb .qb-type b{font:700 20px/1.2 var(--display)}
+.qb .qb-type span{font-size:15px;color:var(--muted)}
+.qb .qb-body{display:grid;gap:24px}
+.qb .qb-mini{position:sticky;top:calc(var(--bar) + 8px);z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-radius:12px;background:var(--ink);color:#fff;box-shadow:0 6px 18px rgba(27,36,48,.18)}
+.qb .qb-mini span{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:.8}
+.qb .qb-mini b{font:800 18px/1 var(--display);white-space:nowrap}
+.qb .qb-controls{display:flex;flex-direction:column;gap:22px;min-width:0}
+.qb .qb-group{display:flex;flex-direction:column;gap:10px;border:0;padding:0}
+.qb .qb-group legend,.qb .qb-group .qb-title{font:700 17px/1.3 var(--display);padding:0}
+.qb .qb-hint{font-size:14px;color:var(--muted-2);margin-top:-6px}
+.qb .qb-pills{display:flex;flex-wrap:wrap;gap:8px}
+.qb .qb-pill{min-height:44px;padding:9px 16px;border-radius:999px;border:1.5px solid #8A93A0;background:#fff;color:var(--ink);font-weight:600;font-size:15px}
+.qb .qb-pill[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.qb .qb-count{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #E6E9EE}
+.qb .qb-count .l b{display:block;font-weight:600}
+.qb .qb-count .l span{font-size:14px;color:var(--muted-2)}
+.qb .qb-count .c{display:flex;align-items:center;gap:8px;flex:none}
+.qb .qb-count button{width:44px;height:44px;border-radius:50%;border:1.5px solid #8A93A0;background:#fff;color:var(--ink);display:grid;place-items:center}
+.qb .qb-count button:disabled{border-color:#D3D8DF;color:#A3ABB6;cursor:not-allowed}
+.qb .qb-count output{min-width:28px;text-align:center;font:700 19px/1 var(--display)}
+.qb .qb-num{display:flex;align-items:center;gap:10px}
+.qb .qb-num input{width:150px;height:48px;padding:0 14px;border:1.5px solid #8A93A0;border-radius:10px;font-size:16px}
+.qb aside{background:#F3F5F8;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px;align-self:start}
+.qb aside .k{font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#4A5462}
+.qb aside .range{font:800 32px/1.1 var(--display);letter-spacing:-.015em}
+.qb aside ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--muted)}
+.qb aside li{display:flex;justify-content:space-between;gap:12px}
+.qb aside li b{font-weight:600;flex:none}
+.qb aside .fine{font-size:13px;color:var(--muted-2)}
+.qb .qb-primary{width:100%;min-height:52px;border-radius:12px;border:0;background:var(--accent);color:#fff;font-weight:700;font-size:16px}
+.qb .qb-primary:disabled{background:#9AA3AF;cursor:not-allowed}
+.qb .qb-link{min-height:44px;background:none;border:0;padding:0;font-weight:600;font-size:15px;color:var(--ink);text-decoration:underline;align-self:flex-start}
+.qb .qb-sum{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;align-items:center;background:#F3F5F8;border-radius:14px;padding:14px 18px}
+.qb .qb-sum span{display:block;font-size:14px;color:#4A5462}
+.qb .qb-sum strong{font:800 22px/1.2 var(--display)}
+.qb .qb-fields{display:grid;gap:14px}
+.qb label.f{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+.qb label.f input,.qb label.f textarea{height:48px;padding:0 14px;border:1.5px solid #8A93A0;border-radius:10px;font-size:16px;color:var(--ink)}
+.qb label.f textarea{height:auto;min-height:92px;padding:12px 14px;resize:vertical}
+.qb .qb-err{color:#B42318;font-weight:600;font-size:15px}
+.qb .qb-done{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.qb .qb-done .ok{width:56px;height:56px;border-radius:50%;background:#E3F4EA;color:#1E7A4F;display:grid;place-items:center}
+.qb .qb-done h3{font-size:24px}
+.qb .qb-done p{color:var(--muted)}
+@media (min-width:640px){.qb{padding:32px}.qb .qb-types{grid-template-columns:1fr 1fr}.qb .qb-fields{grid-template-columns:1fr 1fr}}
+@media (min-width:860px){.qb .qb-body{grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:28px}.qb .qb-mini{display:none}}
+/* ═══════════════ end QUOTE BUILDER styles ═══════════════ */
+
+@media (min-width:860px){
+  body{padding-bottom:0}
+  .dock,.burger{display:none}
+  nav.top{display:flex}
+  .hero{padding:72px 0 80px}
+  .hero .wrap{grid-template-columns:1.1fr 1fr;gap:48px}
+  .hero .photo img{aspect-ratio:5/6}
+  .pad{padding:80px 0}
+  .why{grid-template-columns:repeat(4,1fr)}
+  .svc{grid-template-columns:repeat(4,1fr)}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .program li{padding:24px}
+  .owners{grid-template-columns:1fr 1fr}
+  .fgrid{grid-template-columns:repeat(4,1fr)}
+  .guar{padding:36px}
+}
+</style>
+</head>
+<body>
+<div class="ribbon">Buy as is for $495 · Want changes? Request a quote</div>
+<div class="topbar"><div class="wrap"><span>Office hours Monday–Friday, 8:00am–4:00pm</span><a class="tel" href="tel:+13178822525">Call (317) 882-2525</a></div></div>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="images/logo.png" alt="" width="820" height="811"><span>Cragen<br>Lawn Care</span></a>
+    <nav class="top" aria-label="Main">
+      <a href="#program">Lawn program</a><a href="#services">Services</a><a href="#tips">Tips &amp; FAQs</a><a href="#about">Meet the owners</a><a href="#contact">Contact</a>
+      <a class="btn go" href="#estimate">Instant estimate</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="dtop"><span class="brand"><img src="images/logo.png" alt="" width="820" height="811"><span>Cragen<br>Lawn Care</span></span>
+    <button class="burger" id="close" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <nav aria-label="Mobile"><a href="#estimate">Instant estimate</a><a href="#program">Lawn program</a><a href="#services">Services</a><a href="#tips">Tips &amp; FAQs</a><a href="#about">Meet the owners</a><a href="#contact">Contact</a></nav>
+  <div class="dfoot"><a class="tel" href="tel:+13178822525">(317) 882-2525</a> · <a class="mail" href="mailto:Contact@CragenLawn.com">Contact@CragenLawn.com</a><br>2595 Endress Pl, Greenwood, IN 46143</div>
+</div>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Family-owned lawn care · Greenwood, IN · Since 1977</p>
+        <h1>A lawn worth coming home to.</h1>
+        <p class="sub">Weed control, fertilizer, aeration, grub prevention and seeding for lawns across Indianapolis and surrounding cities. Get a ballpark online, then a free lawn analysis.</p>
+        <div class="cta">
+          <a class="btn go" href="#estimate">Get my instant estimate</a>
+          <a class="btn line tel" href="tel:+13178822525">Call (317) 882-2525</a>
+        </div>
+        <ul class="ticks">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E6B2E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Free lawn analysis</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E6B2E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Make it right or refund</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E6B2E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Faith. Family. Excellence.</li>
+        </ul>
+      </div>
+      <div class="photo">
+        <img src="images/family-lawn.jpg" alt="A father lifting his young son in the air on a green front lawn" width="1920" height="815">
+        <div class="chip"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V11M12 11c0-4 3-6 7-6 0 4-3 6-7 6zM12 15c0-3-2-5-6-5 0 3 2 5 6 5z"/></svg></span><span><strong>Serving the Indianapolis area since 1977</strong><span>Owned by Bill and Michael Cragen</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band pad" aria-labelledby="why-h">
+    <div class="wrap">
+      <h2 class="sec" id="why-h">Why Cragen Lawn Care?</h2>
+      <div class="why">
+        <div><h3>Family owned since 1977</h3><p>We have proudly served customers throughout Indianapolis and surrounding cities for decades.</p></div>
+        <div><h3>Our own fertilizer blends</h3><p>We blend our own fertilizer mix for each application, matched to what your lawn needs that season.</p></div>
+        <div><h3>A simple guarantee</h3><p>If you aren’t satisfied with the work we do, we will work to make it right or refund your money.</p></div>
+        <div><h3>Free lawn analysis</h3><p>Schedule a free lawn analysis and pricing for your home, and we’ll work with you to reach your lawn’s full potential.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="program" class="pad" aria-labelledby="prog-h">
+    <div class="wrap">
+      <p class="eyebrow">Weed control and fertilizer</p>
+      <h2 class="sec" id="prog-h">The Cragen Five Star Program</h2>
+      <p class="lead" style="margin-top:12px">Five applications timed to the season, from early spring through early winter.</p>
+      <ol class="program">
+        <li><span class="n" aria-hidden="true">1</span><h3>Early Spring</h3><p>A pre-emergent herbicide is applied for effective control of annual grasses (crabgrass, foxtail, etc.) before they germinate. We blend our own fertilizer mix for your lawn’s early spring feeding. Broadleaf weed controls are added as soil temperatures increase.</p></li>
+        <li><span class="n" aria-hidden="true">2</span><h3>Late Spring</h3><p>Fertilizer is again blended for your lawn’s growing needs. Broadleaf weed controls are applied as needed to eliminate unsightly pests such as dandelions and clover. A general insecticide is added to control many lawn damaging insects.</p></li>
+        <li><span class="n" aria-hidden="true">3</span><h3>Summer</h3><p>A summer fertilizer is blended together for a light feeding of your lawn. Broadleaf weed controls are applied as well as a general insecticide.</p></li>
+        <li><span class="n" aria-hidden="true">4</span><h3>Early Fall</h3><p>We formulate our fall fertilizer to provide feeding for the fall growing season. Broadleaf weed controls are applied as necessary.</p></li>
+        <li><span class="n" aria-hidden="true">5</span><h3>Late Fall – Early Winter</h3><p>A granular fertilizer application made in late fall when your lawn is storing up nutrients for the winter. This provides extra nutrients to increase the root system, which creates a much quicker green-up in the spring. It has proven to be a very successful application for both new and established lawns.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="services" class="band pad" aria-labelledby="svc-h">
+    <div class="wrap">
+      <p class="eyebrow">Everything your lawn needs</p>
+      <h2 class="sec" id="svc-h">Services</h2>
+      <div class="svc">
+        <article><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V11M12 11c0-4 3-6 7-6 0 4-3 6-7 6zM12 15c0-3-2-5-6-5 0 3 2 5 6 5z"/></svg></span>
+          <h3>Weed control &amp; fertilizer</h3><p>Our exceptional care starts with the Five Star Program: timed weed control and our own blended fertilizer, season by season.</p><a class="more" href="#estimate">Price a lawn program →</a></article>
+        <article><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="8" r="1.4"/><circle cx="12" cy="8" r="1.4"/><circle cx="17" cy="8" r="1.4"/><circle cx="7" cy="15" r="1.4"/><circle cx="12" cy="15" r="1.4"/><circle cx="17" cy="15" r="1.4"/><path d="M4 20h16"/></svg></span>
+          <h3>Core aeration</h3><p>Aeration reduces compaction to increase water flow, air penetration and root development, and it aids in thatch control. We recommend aerating every three to five years for best results.</p><a class="more" href="#estimate">Price an aeration →</a></article>
+        <article><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v5c0 4-3 7-7 9-4-2-7-5-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <h3>Grub prevention</h3><p>Applied before grub worms begin doing damage in the fall. It keeps grub populations in your lawn to a tolerable level, minimizing and in most cases eliminating damage.</p><a class="more" href="#estimate">Price grub control →</a></article>
+        <article><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M6 20c0-4 1-7 3-9M12 20c0-6 0-10 2-14M18 20c0-4-1-7-3-9"/></svg></span>
+          <h3>Seeding &amp; renovation</h3><p>Depending on your lawn’s needs, we either multi-aerate and then broadcast seed over it, or slice-seed the lawn. We evaluate your lawn first and make the proper recommendations.</p><a class="more" href="#estimate">Price a renovation →</a></article>
+      </div>
+      <div class="photos">
+        <img src="images/backyard-lawn.jpg" alt="A thick, evenly mowed backyard lawn with a wooden play set beside a pond" loading="lazy" width="1920" height="815">
+      </div>
+    </div>
+  </section>
+
+  <section id="estimate" class="pad" aria-labelledby="est-h">
+    <div class="wrap">
+      <div style="text-align:center;max-width:640px;margin:0 auto 28px">
+        <h2 class="sec" id="est-h">What might my lawn care cost?</h2>
+        <p class="lead" style="margin:10px auto 0">Answer a few quick questions for a ballpark range. No email needed to see it. Prices shown are sample figures, not Cragen Lawn Care’s rates.</p>
+      </div>
+      <div class="qb" id="qb" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="band pad" aria-labelledby="how-h">
+    <div class="wrap">
+      <h2 class="sec" id="how-h">How it works</h2>
+      <ol class="steps">
+        <li><b>01</b><h3>Try the estimator</h3><p>Pick your services and lawn size for a sample ballpark in about a minute.</p></li>
+        <li><b>02</b><h3>Free lawn analysis and pricing</h3><p>Ask for a free lawn analysis, and Bill or Michael’s team will price it for your home.</p></li>
+        <li><b>03</b><h3>Care through the seasons</h3><p>Applications are timed to the season, and if you’re not satisfied, we’ll make it right or refund the application.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="tips" class="pad" aria-labelledby="tips-h">
+    <div class="wrap">
+      <p class="eyebrow">Straight from Cragen Lawn Care</p>
+      <h2 class="sec" id="tips-h">Lawn tips &amp; FAQs</h2>
+      <div class="faq">
+        <details><summary>How long should I wait to walk on the grass after an application?</summary><p>We recommend you wait until the grass dries. This usually takes about an hour and a half to two hours.</p></details>
+        <details><summary>How long after the application do I need to wait until I can mow?</summary><p>You will need to wait 24 hours so the product can make its way into the roots of the plant and is no longer above the surface of the soil.</p></details>
+        <details><summary>What happens if it rains after the application?</summary><p>A light rain after the application is actually good for the effectiveness of the application. When it rains, the pores of the plant (both weed and grass) open up and soak in the weed control and fertilizer more quickly. However, if it’s raining too hard, the weed control can potentially wash off the leaf surface. If this happens, contact us so we can make it right. Rain has no negative effect on the crab grass pre-emergent, insecticide, or fertilizer we use in any of our applications.</p></details>
+        <details><summary>Is there a benefit to raising the mowing height?</summary><p>Keeping your blades at their highest setting will give you the best results. Crab grass, weeds, and other undesirable plants require an abundance of sunlight to grow, so keeping your blades high shades the soil and prevents those plants from growing. It also lets the plant store more moisture in the leaf tissue, which gives your lawn a darker shade of green and keeps it green longer when there are multiple weeks without rain.</p></details>
+        <details><summary>Should I bag my grass clippings when I mow?</summary><p>We recommend that you don’t bag grass clippings. Grass clippings will decompose and return moisture and fertilizer to the lawn.</p></details>
+        <details><summary>What is the best time of the year to put seed down?</summary><p>The best times of the year to put seed down are early spring and early fall. Those seasons generally have cooler temperatures that allow the seed to grow better. Keeping your seeded area(s) watered consistently is the key to success.</p></details>
+        <details><summary>When will I start seeing my new seed grow?</summary><p>Air temperature, ground temperature, available moisture and sunlight affect germination times. Most rye and fescue seeds will germinate in 7–14 days. Kentucky bluegrasses germinate in 20–35 days. All seeds applied to your lawn by Cragen Lawn Care are perennial.</p></details>
+        <details><summary>When can people and pets go onto the seeded areas?</summary><p>People and pet traffic should be kept to a minimum for the first six weeks. Brand new seedlings have a very shallow root that can be dislodged from the soil, killing that seedling.</p></details>
+      </div>
+      <p style="margin-top:18px;color:var(--muted);font-size:15px">More answers, including seeding and watering instructions, are on the <a href="https://www.cragenlawn.com/tips-faqs/" target="_blank" rel="noopener">official Tips &amp; FAQs page</a>.</p>
+    </div>
+  </section>
+
+  <section id="about" class="band pad" aria-labelledby="about-h">
+    <div class="wrap">
+      <p class="eyebrow">Faith. Family. Excellence.</p>
+      <h2 class="sec" id="about-h">Meet the owners</h2>
+      <p class="lead" style="margin-top:12px">Our mission is grounded in faith, family and excellence. Thank you for your support, and we look forward to serving you! <em>— Bill and Michael Cragen</em></p>
+      <div class="owners">
+        <div><h3>Bill Cragen</h3><span class="role">Owner</span><p>Bill Cragen is one of the original owners. He graduated from Center Grove High School in Greenwood, IN. He and his wife, Melody, met at Franklin College and have been married for over 40 years. They have two children and two grandchildren.</p></div>
+        <div><h3>Michael Cragen</h3><span class="role">Owner</span><p>Michael Cragen is Bill’s son. He graduated from Center Grove High School in 2004. He began working for the company in 2010 as a lawn applicator and became co-owner in 2015. Michael and his wife, Emily, were married in 2011 and have two sons.</p></div>
+      </div>
+      <div class="guar">
+        <h3>Our guarantee</h3>
+        <p>If you are ever dissatisfied with the results of any of our services or applications after following our professional recommendations, we will work with you to your satisfaction or refund the cost of that application.</p>
+        <p class="src">Source: cragenlawn.com, Our Guarantee</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px"><a class="btn light" href="#estimate">Start an estimate</a><a class="btn ghost tel" href="tel:+13178822525">Call (317) 882-2525</a></div>
+      </div>
+      <div class="photos" style="margin-top:22px"><img src="images/dog-on-grass.jpg" alt="A small white dog running across green grass with a tennis ball" loading="lazy" width="1920" height="815" style="aspect-ratio:21/9"></div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="cta-row">
+      <div><h2>Ready for a lawn worth coming home to?</h2><p>Get a sample ballpark now, or call the office to schedule your free lawn analysis.</p></div>
+      <div class="btns"><a class="btn light" href="#estimate">Instant estimate</a><a class="btn ghost tel" href="tel:+13178822525">(317) 882-2525</a></div>
+    </div>
+    <div class="fgrid">
+      <div><strong>Cragen Lawn Care</strong><span>2595 Endress Pl<br>Greenwood, IN 46143</span></div>
+      <div><strong>Contact</strong><a class="tel" href="tel:+13178822525">(317) 882-2525</a><a class="mail" href="mailto:Contact@CragenLawn.com">Contact@CragenLawn.com</a></div>
+      <div><strong>Office hours</strong><span>Monday–Friday<br>8:00am–4:00pm</span></div>
+      <div><strong>Official site</strong><a href="https://www.cragenlawn.com/" target="_blank" rel="noopener">cragenlawn.com</a></div>
+    </div>
+    <div class="note">Unofficial redesign concept, not affiliated with Cragen Lawn Care. Content and photos from <a href="https://www.cragenlawn.com/" target="_blank" rel="noopener">cragenlawn.com</a> (checked December 31, 2026). Estimator prices are sample figures for demonstration, not Cragen Lawn Care’s rates.</div>
+  </div>
+</footer>
+
+<div class="dock" role="navigation" aria-label="Quick actions">
+  <a class="tel" href="tel:+13178822525"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call</a>
+  <a class="sms" href="sms:+13178822525"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Text</a>
+  <a class="go" href="#estimate">Estimate</a>
+</div>
+
+<script>
+/* ═══════════════ BUSINESS CONTENT (swap per business) ═══════════════ */
+const SITE = {
+  name: "Cragen Lawn Care",
+  phone: "+13178822525",
+  phoneLabel: "(317) 882-2525",
+  email: "Contact@CragenLawn.com"
+};
+
+/* Quote builder config. RATES ARE SAMPLE NUMBERS for the concept, not the business's pricing. */
+const SIZES = [["s","Under 5,000 sq ft"],["m","5,000–10,000"],["l","10,000–15,000"],["xl","15,000+"]];
+const SIZE_NAME = { s: "under 5,000", m: "5,000–10,000", l: "10,000–15,000", xl: "15,000+" };
+const QUOTE_CONFIG = {
+  sampleNote: "Sample prices for this concept. Real rates are set by Cragen Lawn Care.",
+  fine: "A sample range, not a real price. Cragen Lawn Care prices your home after a free lawn analysis.",
+  range: [0.9, 1.15], roundTo: 10,
+  steps: ["Service", "Details", "Free analysis"],
+  contactTitle: "Where should we reach you about a free lawn analysis?",
+  successTitle: name => `Thanks, ${name}. You’re on the list.`,
+  successBody: (who, sum, range) => `In a real build, the Cragen team would reach out at ${who} to schedule your free lawn analysis. Your sample ballpark for ${sum} is <strong>${range}</strong>.`,
+  timeOptions: [["am","Weekday morning"],["pm","Weekday afternoon"]],
+  rates: {
+    app:  { s: 55, m: 70, l: 90, xl: 120 },
+    grub: { s: 45, m: 60, l: 80, xl: 105 },
+    aer:  { s: 90, m: 120, l: 160, xl: 210 },
+    slice:{ s: 250, m: 400, l: 600, xl: 850 },
+    multi:{ s: 300, m: 480, l: 700, xl: 980 }
+  },
+  types: [
+    { id: "program", label: "Weed control & fertilizer", desc: "The Five Star Program: up to five seasonal applications",
+      summary: s => { const n = ["a1","a2","a3","a4","a5"].filter(k => s[k]).length; return `Lawn program · ${n} application${n === 1 ? "" : "s"} · ${SIZE_NAME[s.size]} sq ft`; },
+      controls: [
+        { kind: "choice", key: "size", title: "Lawn size", hint: "A rough guess is fine. The free analysis confirms it.", def: "m", options: SIZES },
+        { kind: "toggles", title: "Which applications?", hint: "All five make up the Five Star Program.", options: [["a1","1 Early Spring",true],["a2","2 Late Spring",true],["a3","3 Summer",true],["a4","4 Early Fall",true],["a5","5 Late Fall – Early Winter",true]] },
+        { kind: "toggles", title: "Add-ons", hint: "Pick any that apply.", options: [["grubAdd","Grub prevention",false],["aerAdd","Core aeration",false]] }
+      ] },
+    { id: "aeration", label: "Core aeration", desc: "Reduces compaction and helps with thatch control",
+      summary: s => `Core aeration · ${SIZE_NAME[s.size]} sq ft`,
+      controls: [
+        { kind: "choice", key: "size", title: "Lawn size", hint: "A rough guess is fine. The free analysis confirms it.", def: "m", options: SIZES }
+      ] },
+    { id: "grub", label: "Grub prevention", desc: "Applied before grubs begin damaging your lawn in the fall",
+      summary: s => `Grub prevention · ${SIZE_NAME[s.size]} sq ft`,
+      controls: [
+        { kind: "choice", key: "size", title: "Lawn size", hint: "A rough guess is fine. The free analysis confirms it.", def: "m", options: SIZES }
+      ] },
+    { id: "seed", label: "Seeding & renovation", desc: "Slice-seeding, or multi-aerate and broadcast seed",
+      summary: s => `Seeding · ${s.method === "slice" ? "slice-seed" : "multi-aerate and seed"} · ${SIZE_NAME[s.size]} sq ft`,
+      controls: [
+        { kind: "choice", key: "size", title: "Lawn size", hint: "A rough guess is fine. The free analysis confirms it.", def: "m", options: SIZES },
+        { kind: "choice", key: "method", title: "Method", hint: "Cragen evaluates your lawn and recommends the right one.", def: "slice", options: [["slice","Slice-seed"],["multi","Multi-aerate and broadcast seed"]] }
+      ] }
+  ],
+  price(s, R) {
+    const lines = [], add = (label, amount) => amount > 0 && lines.push({ label, amount });
+    const sz = s.size;
+    if (s.type === "program") {
+      const names = { a1: "Early Spring", a2: "Late Spring", a3: "Summer", a4: "Early Fall", a5: "Late Fall – Early Winter" };
+      Object.keys(names).forEach(k => s[k] && add(names[k] + " application", R.app[sz]));
+      if (lines.length || s.grubAdd || s.aerAdd) {
+        if (s.grubAdd) add("Grub prevention", R.grub[sz]);
+        if (s.aerAdd) add("Core aeration", R.aer[sz]);
+      }
+    } else if (s.type === "aeration") add("Core aeration", R.aer[sz]);
+    else if (s.type === "grub") add("Grub prevention", R.grub[sz]);
+    else if (s.type === "seed") add(s.method === "slice" ? "Slice-seeding" : "Multi-aerate and broadcast seed", R[s.method][sz]);
+    return lines;
+  }
+};
+</script>
+
+<script id="quote-builder">
+/* ═══════════════ QUOTE BUILDER (shared home-services component; copy unchanged, configure via QUOTE_CONFIG) ═══════════════
+   Steps: 1 pick a project type → 2 answer controls, live ballpark range + line items → 3 contact details → 4 confirmation.
+   Concept demo: the contact step validates and confirms, but sends nothing. */
+function QuoteBuilder(root, C, site) {
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const money = n => "$" + Math.round(n).toLocaleString("en-US");
+  const r10 = n => Math.round(n / 10) * 10, rN = n => Math.round(n / (C.roundTo || 50)) * (C.roundTo || 50);
+  let S;
+  const fresh = () => {
+    S = { step: 1, type: null, name: "", phone: "", email: "", zip: "", notes: "", time: (C.timeOptions[0] || [])[0], tried: false };
+    C.types.forEach(t => t.controls.forEach(c => {
+      if (c.kind === "counter") c.items.forEach(i => { if (!(i.key in S)) S[i.key] = i.def || 0; });
+      else if (c.kind === "toggles") c.options.forEach(([k, , d]) => { if (!(k in S)) S[k] = !!d; });
+      else if (!(c.key in S)) S[c.key] = c.def;
+    }));
+  };
+  const type = () => C.types.find(t => t.id === S.type);
+  const estimate = () => {
+    if (!S.type) return { lines: [], total: 0 };
+    const lines = C.price(S, C.rates).map(l => ({ label: l.label, amount: r10(l.amount) }));
+    const total = lines.reduce((a, l) => a + l.amount, 0);
+    return { lines, total, low: rN(total * C.range[0]), high: rN(total * C.range[1]) };
+  };
+  const rangeText = e => e.total ? money(e.low) + " – " + money(e.high) : "—";
+  const pill = (on, attrs, label) => `<button type="button" class="qb-pill" aria-pressed="${on}" ${attrs}>${esc(label)}</button>`;
+  const control = c => {
+    if (c.kind === "counter") return `<div class="qb-group" role="group" aria-label="${esc(c.title)}"><span class="qb-title">${esc(c.title)}</span>${c.items.map(i => `
+      <div class="qb-count"><div class="l"><b>${esc(i.label)}</b><span>${esc(i.hint || "")}</span></div>
+        <div class="c"><button type="button" data-inc="${i.key}" data-d="-1" aria-label="Fewer ${esc(i.label.toLowerCase())}" ${S[i.key] <= 0 ? "disabled" : ""}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        <output aria-live="polite">${S[i.key]}</output>
+        <button type="button" data-inc="${i.key}" data-d="1" aria-label="More ${esc(i.label.toLowerCase())}" ${S[i.key] >= (i.max || 99) ? "disabled" : ""}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div></div>`).join("")}</div>`;
+    const head = `<span class="qb-title">${esc(c.title)}</span>${c.hint ? `<p class="qb-hint">${esc(c.hint)}</p>` : ""}`;
+    if (c.kind === "toggles") return `<div class="qb-group" role="group" aria-label="${esc(c.title)}">${head}<div class="qb-pills">${c.options.map(([k, l]) => pill(!!S[k], `data-toggle="${k}"`, l)).join("")}</div></div>`;
+    if (c.kind === "number") return `<div class="qb-group">${head}<label class="qb-num"><input type="number" inputmode="numeric" min="${c.min || 0}" step="${c.step || 1}" value="${S[c.key]}" data-num="${c.key}" aria-label="${esc(c.title)}"><span>${esc(c.unit || "")}</span></label></div>`;
+    return `<div class="qb-group" role="group" aria-label="${esc(c.title)}">${head}<div class="qb-pills">${c.options.map(([v, l]) => pill(S[c.key] === v, `data-choose="${c.key}" data-v='${JSON.stringify(v)}'`, l)).join("")}</div></div>`;
+  };
+  const progress = () => `<ol class="qb-progress" aria-label="Progress">${C.steps.map((l, i) => `<li class="${i + 1 <= Math.min(S.step, 3) ? "done" : ""} ${i + 1 === S.step ? "now" : ""}">${esc(l)}</li>`).join("")}</ol>`;
+  const render = (focusSel) => {
+    const e = estimate(), t = type();
+    let h = `<span class="qb-sample"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h0"/></svg>${esc(C.sampleNote)}</span>` + progress();
+    if (S.step === 1) h += `<div><h3 style="margin-bottom:14px">What kind of project is it?</h3><div class="qb-types">${C.types.map(x => `<button type="button" class="qb-type" aria-pressed="${S.type === x.id}" data-type="${x.id}"><b>${esc(x.label)}</b><span>${esc(x.desc)}</span></button>`).join("")}</div></div>`;
+    if (S.step === 2) h += `<div class="qb-mini" aria-hidden="true"><span>Your ballpark</span><b>${rangeText(e)}</b></div><div class="qb-body"><div class="qb-controls">${t.controls.map(control).join("")}</div>
+      <aside aria-label="Your estimate"><span class="k">Your ballpark</span><span class="range">${rangeText(e)}</span>
+        <ul>${e.lines.map(l => `<li><span>${esc(l.label)}</span><b>${money(l.amount)}</b></li>`).join("")}</ul>
+        <p class="fine">${esc(C.fine || "A range, not a final price.")}</p>
+        <button type="button" class="qb-primary" data-go="3" ${e.total ? "" : "disabled"}>Request a free quote</button>
+        ${e.total ? "" : `<p class="fine">Add at least one item to see a price.</p>`}
+        <button type="button" class="qb-link" data-go="1">Change project type</button></aside></div>`;
+    if (S.step === 3) {
+      const nameOk = S.name.trim().length > 1, reachOk = S.phone.replace(/\D/g, "").length >= 10 || /\S+@\S+\.\S+/.test(S.email);
+      h += `<form class="qb-form" novalidate style="display:flex;flex-direction:column;gap:20px">
+        <div class="qb-sum"><div><span>${esc(t.summary(S))}</span><strong>${rangeText(e)}</strong></div><button type="button" class="qb-link" data-go="2">Edit details</button></div>
+        <h3>${esc(C.contactTitle)}</h3>
+        <div class="qb-fields">
+          <label class="f">Full name<input name="name" autocomplete="name" value="${esc(S.name)}"></label>
+          <label class="f">Mobile phone<input name="phone" type="tel" autocomplete="tel" value="${esc(S.phone)}"></label>
+          <label class="f">Email<input name="email" type="email" autocomplete="email" value="${esc(S.email)}"></label>
+          <label class="f">Project ZIP code<input name="zip" inputmode="numeric" autocomplete="postal-code" value="${esc(S.zip)}"></label>
+        </div>
+        <div class="qb-group" role="group" aria-label="Best time to reach you"><span class="qb-title" style="font:600 14px var(--body)">Best time to reach you</span><div class="qb-pills">${C.timeOptions.map(([v, l]) => pill(S.time === v, `data-time="${v}"`, l)).join("")}</div></div>
+        <label class="f">Anything we should know? (optional)<textarea name="notes" rows="3">${esc(S.notes)}</textarea></label>
+        ${S.tried && !(nameOk && reachOk) ? `<p class="qb-err" role="alert">Add your name and a phone number or email so we can reach you.</p>` : ""}
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><button type="submit" class="qb-primary" style="width:auto;padding:0 26px">Request my free quote</button><span class="fine" style="font-size:13px;color:var(--muted-2)">Concept demo: nothing is sent.</span></div>
+      </form>`;
+    }
+    if (S.step === 4) {
+      const first = S.name.trim().split(/\s+/)[0] || "there";
+      h += `<div class="qb-done"><span class="ok"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span>
+        <h3 role="status">${esc(C.successTitle(first))}</h3><p>${C.successBody(esc(S.phone.trim() || S.email.trim()), esc(t.summary(S).toLowerCase().replace(" · ", ", ")), rangeText(e))}</p>
+        <p>Rather talk now? Call or text <a href="tel:${site.phone}"><b>${esc(site.phoneLabel || "")}</b></a>.</p>
+        <p class="fine" style="font-size:13px">Concept demo: this form isn’t connected, so nothing was sent.</p>
+        <button type="button" class="qb-link" data-reset>Start another estimate</button></div>`;
+    }
+    root.innerHTML = h;
+    if (focusSel) { const f = root.querySelector(focusSel); if (f) f.focus({ preventScroll: true }); }
+  };
+  root.addEventListener("click", ev => {
+    const b = ev.target.closest("button"); if (!b || !root.contains(b)) return;
+    let focus = null;
+    if (b.dataset.type) { S.type = b.dataset.type; S.step = 2; focus = ".qb-controls button, .qb-controls input"; }
+    else if (b.dataset.inc) { S[b.dataset.inc] = Math.max(0, S[b.dataset.inc] + +b.dataset.d); focus = `[data-inc="${b.dataset.inc}"][data-d="${b.dataset.d}"]`; }
+    else if (b.dataset.toggle) { S[b.dataset.toggle] = !S[b.dataset.toggle]; focus = `[data-toggle="${b.dataset.toggle}"]`; }
+    else if (b.dataset.choose) { S[b.dataset.choose] = JSON.parse(b.dataset.v); focus = `[data-choose="${b.dataset.choose}"][aria-pressed="true"]`; }
+    else if (b.dataset.time) { S.time = b.dataset.time; focus = `[data-time="${b.dataset.time}"]`; }
+    else if (b.dataset.go) { S.step = +b.dataset.go; focus = S.step === 3 ? 'input[name="name"]' : S.step === 1 ? ".qb-type" : ".qb-controls button"; }
+    else if ("reset" in b.dataset) { fresh(); focus = ".qb-type"; }
+    else return;
+    render(focus);
+    if (b.dataset.go || b.dataset.type || "reset" in b.dataset) root.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  });
+  root.addEventListener("input", ev => {
+    const el = ev.target;
+    if (el.dataset.num) { S[el.dataset.num] = Math.max(0, +el.value || 0); const e = estimate(); const a = root.querySelector("aside"); if (a) { a.querySelector(".range").textContent = rangeText(e); a.querySelector("ul").innerHTML = e.lines.map(l => `<li><span>${esc(l.label)}</span><b>${money(l.amount)}</b></li>`).join(""); a.querySelector(".qb-primary").disabled = !e.total; } const m = root.querySelector(".qb-mini b"); if (m) m.textContent = rangeText(e); }
+    else if (el.name && el.name in S) S[el.name] = el.value;
+  });
+  root.addEventListener("submit", ev => {
+    ev.preventDefault();
+    const nameOk = S.name.trim().length > 1, reachOk = S.phone.replace(/\D/g, "").length >= 10 || /\S+@\S+\.\S+/.test(S.email);
+    if (!(nameOk && reachOk)) { S.tried = true; render(".qb-err"); return; }
+    S.step = 4; render(".qb-done h3");
+  });
+  fresh(); render();
+}
+</script>
+
+<script>
+/* ═══════════════ PAGE WIRING ═══════════════ */
+document.querySelectorAll(".tel").forEach(a => a.href = "tel:" + SITE.phone);
+document.querySelectorAll(".sms").forEach(a => a.href = "sms:" + SITE.phone);
+document.querySelectorAll(".mail").forEach(a => a.href = "mailto:" + SITE.email);
+QuoteBuilder(document.getElementById("qb"), QUOTE_CONFIG, SITE);
+
+/* mobile menu */
+const drawer = document.getElementById("drawer"), burger = document.getElementById("burger");
+const setDrawer = open => { drawer.hidden = !open; burger.setAttribute("aria-expanded", open); document.body.style.overflow = open ? "hidden" : ""; if (open) document.getElementById("close").focus(); };
+burger.onclick = () => setDrawer(true);
+document.getElementById("close").onclick = () => { setDrawer(false); burger.focus(); };
+drawer.addEventListener("click", e => { if (e.target.closest("a")) setDrawer(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !drawer.hidden) { setDrawer(false); burger.focus(); } });
+</script>
+</body>
+</html>
