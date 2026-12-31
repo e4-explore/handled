@@ -46,3 +46,4 @@ Swap per business:
 
 ## Changelog
 - Small Town Painters: created the home-services template and the shared quote builder (ported from the Claude Design canvas).
+- Above the Cut Restoration: second home-services concept (roofing); reuses the shared quote builder unchanged, only `QUOTE_CONFIG` differs.
