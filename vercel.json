@@ -4,6 +4,7 @@
   "trailingSlash": true,
   "headers": [
     { "source": "/lolas-table(/.*)?", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
+    { "source": "/yokohama(/.*)?", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
     { "source": "/upcellar(/.*)?", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
     { "source": "/vino-villa(/.*)?", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
     { "source": "/small-town-painters(/.*)?", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
