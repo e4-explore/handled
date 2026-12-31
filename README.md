@@ -12,7 +12,10 @@ which concept links already sent to businesses use, so keep it working)
 | `/lolas-table/` | Lola's Table (unofficial concept for lolastable.com) | https://handled-design.vercel.app/lolas-table/ |
 | `/upcellar/` | Up Cellar (unofficial concept, Bargersville IN) | https://handled-design.vercel.app/upcellar/ |
 | `/vino-villa/` | Vino Villa (unofficial concept, Greenwood IN) | https://handled-design.vercel.app/vino-villa/ |
+| `/smocktown-brewery/` | Smocktown Brewery (unofficial concept, Greenwood IN) | https://onhand.design/smocktown-brewery/ |
 | `/small-town-painters/` | Small Town Painters (unofficial concept, Greenwood IN) | https://handled-design.vercel.app/small-town-painters/ |
+| `/yokohama/` | Yokohama Japanese Cuisine & Sushi (unofficial concept, Greenwood IN) | https://onhand.design/yokohama/ |
+| `/roscoes-tacos/` | Roscoe's Tacos (unofficial concept, Greenwood IN) | https://handled-design.vercel.app/roscoes-tacos/ |
 | `/our-table/` | Our Table American Bistro (unofficial concept, Bargersville IN) | https://onhand.design/our-table/ |
 
 These are unofficial pitch mockups, not affiliated with the companies or their live sites.
