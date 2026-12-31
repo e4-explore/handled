@@ -16,6 +16,7 @@ which concept links already sent to businesses use, so keep it working)
 | `/small-town-painters/` | Small Town Painters (unofficial concept, Greenwood IN) | https://handled-design.vercel.app/small-town-painters/ |
 | `/yokohama/` | Yokohama Japanese Cuisine & Sushi (unofficial concept, Greenwood IN) | https://onhand.design/yokohama/ |
 | `/roscoes-tacos/` | Roscoe's Tacos (unofficial concept, Greenwood IN) | https://handled-design.vercel.app/roscoes-tacos/ |
+| `/our-table/` | Our Table American Bistro (unofficial concept, Bargersville IN) | https://onhand.design/our-table/ |
 
 These are unofficial pitch mockups, not affiliated with the companies or their live sites.
 

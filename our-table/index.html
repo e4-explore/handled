@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Our Table American Bistro — Redesign Concept</title>
+<meta name="description" content="Our Table American Bistro, 5080 IN-135, Suite A, Bargersville, Indiana. Scratch-made flatbreads, crispy-fried chicken sliders, fresh seafood and steaks. Readable menus, hours and reservations.">
+<meta name="theme-color" content="#17120F">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* palette: hearth-lit charcoal, copper and cream, taken from the room's stone wall and copper pendant lights */
+  --coal:#17120F;          /* header, footer, dark sections */
+  --brown:#2A201A;         /* raised dark surfaces */
+  --copper:#E3A468;        /* accent on dark (buttons, highlights) */
+  --copper-d:#8A4A17;      /* accent text on cream, 6:1 */
+  --cream:#F6EFE4;         /* page */
+  --paper:#FFFBF4;         /* cards */
+  --ink:#241A14;
+  --muted:#5E5046;
+  --line:rgba(36,26,20,.18);
+  --on-dark:#F6EFE4;
+  --head:"Lora",Georgia,"Times New Roman",serif;
+  --font:"Nunito Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --bar:60px;
+  --r:10px;
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--ink);background:var(--cream);line-height:1.55;padding-bottom:calc(72px + env(safe-area-inset-bottom));overflow-x:hidden}
+a{color:inherit}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--copper);outline-offset:2px;border-radius:4px}
+.cream :focus-visible,.card :focus-visible,.item :focus-visible{outline-color:var(--copper-d)}
+[hidden]{display:none!important}
+
+.ribbon{background:var(--copper);color:var(--coal);font-size:12px;font-weight:800;text-align:center;padding:6px 12px;letter-spacing:.03em}
+
+/* type */
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;color:var(--copper-d)}
+.on-dark .eyebrow,.pagehead .eyebrow,.hero .eyebrow{color:var(--copper)}
+h2.big{font-family:var(--head);font-weight:600;font-size:clamp(28px,7.4vw,42px);line-height:1.15;margin:8px 0 18px}
+h2.big i{font-weight:500;color:var(--copper-d)}
+.on-dark h2.big i,.pagehead h2.big i,.hero h2.big i{color:var(--copper)}
+h3.t{font-family:var(--head);font-weight:600;font-size:clamp(20px,5vw,25px);line-height:1.25}
+p.lead{font-size:17.5px;max-width:62ch}
+p.lead+p.lead{margin-top:14px}
+
+/* header */
+header{position:sticky;top:0;z-index:30;background:var(--coal);color:var(--on-dark);height:var(--bar);border-bottom:1px solid rgba(227,164,104,.25)}
+header .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mark{display:inline-flex;flex-direction:column;text-decoration:none;line-height:1}
+.mark b{font-family:var(--head);font-size:24px;font-weight:700;letter-spacing:.01em}
+.mark small{font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--copper);font-weight:800;margin-top:3px}
+nav.top{display:none;gap:22px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+nav.top a{text-decoration:none;opacity:.85;padding:6px 0;border-bottom:2px solid transparent}
+nav.top a:hover{opacity:1}
+nav.top a[aria-current=page]{opacity:1;border-color:var(--copper)}
+.hright{display:flex;align-items:center;gap:8px}
+.hright .tel{display:none;font-weight:800;text-decoration:none;font-size:15px;padding:0 6px}
+.burger{width:44px;height:44px;border-radius:var(--r);border:1px solid rgba(246,239,228,.35);background:transparent;color:var(--on-dark);display:grid;place-items:center}
+.burger svg{width:22px;height:22px}
+.drawer{position:fixed;inset:0;z-index:50;background:var(--coal);color:var(--on-dark);padding:20px 24px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow-y:auto}
+.drawer .dtop{display:flex;justify-content:space-between;align-items:center;height:44px}
+.drawer nav{margin-top:20px;display:grid}
+.drawer nav a{font-family:var(--head);font-weight:600;font-size:26px;line-height:1;text-decoration:none;padding:17px 0;border-bottom:1px solid rgba(246,239,228,.15)}
+.drawer nav a[aria-current=page]{color:var(--copper)}
+.drawer .dfoot{margin-top:auto;padding-top:24px;font-size:16px;line-height:1.7}
+.drawer .dfoot .btn{margin-bottom:14px;width:100%}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 22px;border-radius:999px;border:2px solid transparent;font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.btn.go{background:var(--copper);color:var(--coal)}
+.btn.go:hover{background:#EDB67F}
+.btn.ghost{border-color:rgba(246,239,228,.65);color:var(--on-dark)}
+.btn.ghost:hover{background:rgba(246,239,228,.1)}
+.btn.dark{background:var(--coal);color:var(--on-dark)}
+.btn.line{border-color:var(--coal);color:var(--coal)}
+header .btn{min-height:40px;padding:0 16px;font-size:12px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.cta .btn{flex:1 1 140px;min-height:52px}
+
+/* top photo */
+.hero,.pagehead{position:relative;overflow:hidden;color:var(--on-dark);
+  /* photo under at least 78% charcoal so light text over it always passes contrast */
+  background:linear-gradient(rgba(23,18,15,.8),rgba(23,18,15,.9)),var(--img) center/cover,var(--coal)}
+.hero{--img:url(images/bar.jpg);padding:52px 0 56px}
+.hero h1{font-family:var(--head);font-weight:700;font-size:clamp(44px,13vw,84px);line-height:1;letter-spacing:-.01em}
+.hero h1 small{display:block;font-family:var(--font);font-size:clamp(12px,3.4vw,16px);letter-spacing:.3em;text-transform:uppercase;color:var(--copper);margin-top:12px;font-weight:800}
+.hero .kicker{font-family:var(--head);font-style:italic;font-size:clamp(22px,6vw,32px);margin:26px 0 8px}
+.hero .sub{font-size:17px;max-width:42ch;margin-bottom:26px;opacity:.95}
+.pills{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:22px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.pills span+span::before{content:"✦";font-size:10px;color:var(--copper);margin-right:14px;vertical-align:2px}
+@media (max-width:359px){.mark small{letter-spacing:.12em;font-size:9px}.mark b{font-size:22px}}
+@media (max-width:420px){.pills span+span::before{display:none}.pills{gap:4px 14px}}
+.pagehead{padding:48px 0 40px}
+.pagehead h2.big{margin-bottom:10px}
+.pagehead p{max-width:54ch;font-size:17px}
+.pagehead .cta{margin-top:24px}
+.pagehead.under-tabs{padding-bottom:30px}
+
+/* sections */
+section{padding:56px 0 0}
+section.dark{background:var(--coal);color:var(--on-dark);padding:56px 0;margin-top:56px}
+section.warm{background:var(--brown);color:var(--on-dark);padding:56px 0;margin-top:56px}
+section.last{padding-bottom:56px}
+.center{text-align:center}
+.center p.lead{margin-left:auto;margin-right:auto}
+.split{display:grid;gap:28px;align-items:center}
+.split > *{min-width:0}
+.split img.ph{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r)}
+.note-box{margin-top:22px;padding:16px 18px;border-radius:var(--r);background:rgba(138,74,23,.1);border-left:4px solid var(--copper-d);font-size:15px}
+.dark .note-box,.warm .note-box{background:rgba(227,164,104,.12);border-left-color:var(--copper)}
+.note-box b{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:4px}
+
+/* feature trio */
+.trio{display:grid;gap:18px;margin-top:26px;text-align:left}
+.trio figure{margin:0;background:var(--brown);border-radius:var(--r);overflow:hidden;border:1px solid rgba(227,164,104,.25)}
+.trio img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.trio figcaption{padding:16px 18px 20px}
+.trio h3{font-family:var(--head);font-size:21px;font-weight:600;color:var(--copper);margin-bottom:6px}
+.trio p{font-size:16px;opacity:.95}
+
+/* cards, hours */
+.cards{display:grid;gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:22px;color:var(--ink)}
+.card h3{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--copper-d);margin-bottom:12px;font-weight:800}
+.hours{list-style:none;padding:0}
+.hours li{display:flex;justify-content:space-between;gap:12px;padding:9px 10px;border-radius:8px;font-size:16px}
+.hours li.today{background:var(--coal);color:var(--on-dark);font-weight:800}
+.hours li.shut span:last-child{color:var(--muted)}
+.hours li.today.shut span:last-child{color:rgba(246,239,228,.8)}
+address{font-style:normal;font-family:var(--head);font-weight:600;font-size:21px;line-height:1.3;margin-bottom:6px}
+.card .meta{color:var(--muted);font-size:14px;margin-bottom:16px}
+.links{display:grid;gap:10px}
+.links .btn{width:100%}
+
+/* recognition */
+.recog{display:grid;gap:22px;align-items:center;justify-items:center;text-align:center}
+.recog img{width:150px;height:150px}
+.recog p{max-width:46ch}
+
+/* menu */
+.menuinfo{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-size:15px;font-weight:700}
+.menuinfo a{text-decoration-thickness:2px;text-underline-offset:3px}
+.menubar{position:sticky;top:var(--bar);z-index:20;background:var(--coal);margin:0 -20px}
+.tabs{display:flex;gap:6px;padding:10px 20px 0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;min-height:46px;border-radius:var(--r) var(--r) 0 0;border:1px solid rgba(246,239,228,.4);border-bottom:0;background:transparent;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--on-dark);padding:0 14px}
+.tab[aria-selected=true]{background:var(--copper);color:var(--coal);border-color:var(--copper)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 20px;background:var(--copper);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{display:inline-flex;align-items:center;flex:none;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid rgba(23,18,15,.6);background:transparent;color:var(--coal);font-size:14px;font-weight:700;white-space:nowrap}
+.chip.gf{border:2px solid var(--coal);font-weight:800}
+.chip[aria-pressed=true]{background:var(--coal);color:var(--on-dark)}
+.chip:hover{background:rgba(23,18,15,.1)}
+.chip[aria-pressed=true]:hover{background:var(--coal)}
+.menubar :focus-visible{outline-color:var(--coal)}
+.tabs :focus-visible{outline-color:var(--copper)}
+.msec{padding-top:34px;scroll-margin-top:calc(var(--bar) + 124px)}
+.msec h3{font-family:var(--head);font-weight:600;font-size:24px;line-height:1.2}
+.msec .sub{color:var(--muted);font-size:14.5px;margin-top:4px}
+.items{display:grid;margin-top:8px}
+.item{padding:15px 0;border-bottom:1px dashed var(--line)}
+.item.has-img{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:14px;align-items:start}
+.item .pic{width:84px;height:84px;border-radius:8px;object-fit:cover}
+.item .row{display:flex;align-items:baseline;gap:10px}
+.item .n{font-weight:800;font-size:16.5px;line-height:1.3;min-width:0;overflow-wrap:anywhere}
+.item .lead{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px);min-width:12px}
+.item .p{font-weight:800;font-size:16px;color:var(--copper-d);text-align:right}
+.item .d{color:var(--muted);font-size:15px;margin-top:4px;max-width:58ch}
+.item .x{font-size:13.5px;color:var(--copper-d);font-weight:700;margin-top:4px}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.b{font-size:11.5px;font-weight:800;letter-spacing:.04em;padding:3px 9px;border-radius:999px;background:rgba(36,26,20,.08);color:var(--ink)}
+.b.gf{background:rgba(227,164,104,.45)}
+.b.v{background:rgba(138,74,23,.15);color:var(--copper-d)}
+.empty{padding:24px 0;color:var(--muted)}
+.fine{margin-top:30px;padding:18px;border-radius:var(--r);background:rgba(36,26,20,.06);font-size:13.5px;color:var(--muted)}
+.fine p+p{margin-top:8px}
+.fine b{color:var(--ink)}
+.fine a{color:var(--ink)}
+
+/* photo strips */
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,72%);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;padding:4px 20px 12px;margin:0 -20px;scrollbar-width:thin}
+.strip figure{margin:0;scroll-snap-align:start}
+.strip img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}
+.strip figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.dark .strip figcaption,.warm .strip figcaption{color:rgba(246,239,228,.8)}
+.strip.wide img{aspect-ratio:4/3}
+
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
+.fact{border-radius:var(--r);padding:16px 18px;background:var(--paper);border:1px solid var(--line)}
+.fact b{display:block;font-family:var(--head);font-size:30px;font-weight:700;color:var(--copper-d)}
+.fact span{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.steps{margin:16px 0 0;padding-left:20px;font-size:16.5px}
+.steps li{margin-top:8px}
+
+/* forms (demo only) */
+.form{display:grid;gap:14px;margin-top:20px}
+.form .row2{display:grid;gap:14px}
+.field{display:grid;gap:6px}
+.field label,.field legend{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.field .opt{font-weight:600;letter-spacing:0;text-transform:none;opacity:.8}
+.input{width:100%;min-height:50px;border-radius:8px;border:1.5px solid rgba(36,26,20,.4);background:#fff;padding:12px 14px;font-size:16px;color:var(--ink)}
+textarea.input{min-height:110px;resize:vertical}
+fieldset.field{border:0;padding:0;min-width:0}
+.radios{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:4px}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.4;cursor:pointer}
+.check input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--copper-d)}
+.err{color:#B3261E;font-size:14px;font-weight:700}
+.form .btn{justify-self:start;min-height:52px;padding:0 30px}
+.sent{margin-top:20px;padding:20px;border-radius:var(--r);background:rgba(138,74,23,.1);border:1px solid rgba(138,74,23,.35)}
+.sent b{display:block;font-size:18px;margin-bottom:4px}
+.sent small{display:block;opacity:.85;margin-top:6px}
+
+/* about */
+.portrait{max-width:420px;margin:0 auto;width:100%}
+.portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}
+.people{display:grid;gap:14px;margin-top:22px}
+.person{padding:20px;border-radius:var(--r);background:var(--paper);border:1px solid var(--line)}
+.person h3{font-family:var(--head);font-size:22px;font-weight:600}
+.person .role{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--copper-d);margin:2px 0 10px}
+.person p{font-size:16px;color:var(--muted)}
+
+/* footer */
+footer{background:var(--coal);color:var(--on-dark);padding:44px 0 32px;font-size:15px;border-top:1px solid rgba(227,164,104,.25);margin-top:56px}
+footer .mark b{font-size:30px}
+.fgrid{display:grid;gap:22px;margin-top:28px;padding-top:26px;border-top:1px solid rgba(246,239,228,.15)}
+.fcol h3{font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--copper);margin-bottom:8px}
+.fcol p,.fcol dl{line-height:1.6}
+.fcol dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0}
+.fcol dt{opacity:.8}
+.fcol dd{margin:0}
+.fcol a{text-underline-offset:3px}
+.social{display:flex;gap:10px;margin-top:4px}
+.social a{width:44px;height:44px;border-radius:999px;border:1px solid rgba(246,239,228,.45);display:grid;place-items:center}
+.social svg{width:20px;height:20px}
+.flinks{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;padding-top:20px;border-top:1px solid rgba(246,239,228,.15)}
+.flinks a{text-underline-offset:3px}
+footer .note{margin-top:18px;opacity:.8;font-size:13px;max-width:78ch}
+
+/* mobile dock: Call / Map / Reserve */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--paper);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.dock a{min-height:50px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:7px;font-weight:800;font-size:15px;text-decoration:none;border:2px solid var(--coal);color:var(--coal)}
+.dock a.go{background:var(--coal);color:#fff}
+.dock svg{width:18px;height:18px;flex:none}
+
+/* lightbox */
+.zoomable{cursor:zoom-in}
+dialog.lb{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(10,8,6,.96);color:var(--on-dark)}
+dialog.lb::backdrop{background:rgba(10,8,6,.96)}
+.lb-inner{height:100%;display:grid;grid-template-rows:auto 1fr auto;padding:12px 12px calc(16px + env(safe-area-inset-bottom))}
+.lb-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}
+.lb-stage{min-height:0;position:relative;margin:8px 0}
+.lb-stage img{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;width:auto;height:auto;border-radius:6px}
+.lb-cap{text-align:center;font-size:16px;font-weight:700;min-height:1.4em}
+.lb-nav{display:flex;justify-content:center;gap:12px;margin-top:10px}
+.lb button{width:48px;height:48px;border-radius:999px;border:1px solid rgba(246,239,228,.4);background:rgba(246,239,228,.08);color:var(--on-dark);display:grid;place-items:center}
+.lb button svg{width:22px;height:22px}
+
+@media (min-width:860px){
+  body{padding-bottom:0}
+  .dock,.burger{display:none}
+  nav.top{display:flex}
+  .hright .tel{display:inline}
+  .cta .btn{flex:0 0 auto;padding:0 30px}
+  .hero{padding:90px 0 100px}
+  .trio{grid-template-columns:repeat(3,1fr)}
+  .split{grid-template-columns:1fr 1fr;gap:56px}
+  .split.rev > :first-child{order:2}
+  .menubar{margin:0}
+  .tabs{padding-inline:0}
+  .tab{flex:0 0 auto;padding:0 26px}
+  .chips{box-shadow:0 0 0 100vmax var(--copper);clip-path:inset(0 -100vmax);padding-inline:0}
+  .menubar{box-shadow:0 0 0 100vmax var(--coal);clip-path:inset(0 -100vmax)}
+  .items{grid-template-columns:1fr 1fr;column-gap:56px}
+  .item.has-img{grid-template-columns:minmax(0,1fr) 96px}
+  .item .pic{width:96px;height:96px}
+  .strip{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(4,1fr);overflow:visible;margin:0;padding:4px 0 0}
+  .strip.three{grid-template-columns:repeat(3,1fr)}
+  .form .row2{grid-template-columns:1fr 1fr}
+  .people{grid-template-columns:1fr 1fr}
+  .recog{grid-template-columns:auto 1fr;justify-items:start;text-align:left;gap:40px}
+  .fgrid{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="ribbon">Buy as is for $495 · Want changes? Request a quote</div>
+
+<header>
+  <div class="wrap">
+    <a class="mark" href="#/" data-r=""><b>Our Table</b><small>American Bistro</small></a>
+    <nav class="top" aria-label="Main">
+      <a href="#/menu" data-r="menu">Menu</a>
+      <a href="#/reservations" data-r="reservations">Reservations</a>
+      <a href="#/events" data-r="events">Events</a>
+      <a href="#/about" data-r="about">Our Story</a>
+    </nav>
+    <div class="hright">
+      <a class="tel" href="tel:+13175302624">(317) 530-2624</a>
+      <a class="btn go ot" target="_blank" rel="noopener">Reserve</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="dtop">
+    <span class="mark"><b>Our Table</b><small>American Bistro</small></span>
+    <button class="burger" id="close" aria-label="Close menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <nav aria-label="Mobile">
+    <a href="#/" data-r="">Home</a>
+    <a href="#/menu" data-r="menu">Menu</a>
+    <a href="#/reservations" data-r="reservations">Reservations</a>
+    <a href="#/events" data-r="events">Events</a>
+    <a href="#/about" data-r="about">Our Story</a>
+  </nav>
+  <div class="dfoot">
+    <a class="btn go ot" target="_blank" rel="noopener">Reserve on OpenTable</a>
+    <a class="btn ghost" href="tel:+13175302624">Call (317) 530-2624</a><br>
+    <span class="today-line"></span><br>
+    5080 IN-135, Suite A · Bargersville, IN 46106
+  </div>
+</div>
+
+<main>
+
+<!-- ================= HOME ================= -->
+<div class="view" id="v-home">
+  <div class="hero">
+    <div class="wrap">
+      <h1>Our Table<small>American Bistro</small></h1>
+      <p class="kicker">Enjoy the Moment!</p>
+      <p class="sub">Handmade artisan flatbreads, crispy-fried chicken sliders, fresh seafood and steaks, made from scratch in Bargersville, south of Indianapolis.</p>
+      <div class="cta">
+        <a class="btn go ot" target="_blank" rel="noopener">Reserve a table</a>
+        <a class="btn ghost" href="#/menu" data-r="menu">Read the menu</a>
+      </div>
+      <div class="pills"><span>Patio &amp; bar seating, first come</span><span class="today-line"></span></div>
+    </div>
+  </div>
+
+  <section style="padding-top:48px">
+    <div class="wrap split">
+      <div>
+        <div class="eyebrow">Plan your visit</div>
+        <h2 class="big">Hours &amp; <i>reservations</i></h2>
+        <p class="lead">Reservations are highly recommended. First-come, first-served seating is available on the patio (weather permitting) and in the bar (guests 21+).</p>
+        <p class="lead">Prefer to call? Reservations are also taken by phone during business hours. That line does not receive messages.</p>
+        <div class="cta" style="margin-top:24px"><a class="btn dark ot" target="_blank" rel="noopener">Book on OpenTable</a><a class="btn line" href="tel:+13175302624">Call (317) 530-2624</a></div>
+      </div>
+      <div class="cards">
+        <div class="card"><h3>Hours</h3><ul class="hours"></ul></div>
+        <div class="card">
+          <h3>Find us</h3>
+          <address>5080 IN-135, Suite A<br>Bargersville, IN 46106</address>
+          <p class="meta">South side of Indianapolis</p>
+          <div class="links"><a class="btn dark map" target="_blank" rel="noopener">Get directions</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap on-dark center">
+      <div class="eyebrow">Made from scratch</div>
+      <h2 class="big">Fresh, handmade, <i>never rushed</i></h2>
+      <p class="lead">Chef Joe and his team make their offerings from scratch with fresh ingredients.</p>
+      <div class="trio">
+        <figure><img src="images/hummus.jpg" alt="White bean hummus with grilled vegetables, pickled onion and naan" loading="lazy" width="720" height="960"><figcaption><h3>Artisan flatbreads &amp; starters</h3><p>Handmade flatbreads, baked goat cheese with warm house-made focaccia, and white bean hummus.</p></figcaption></figure>
+        <figure><img src="images/sliders.jpg" alt="Plate of sliders with fries on a wooden board" loading="lazy" width="1000" height="742"><figcaption><h3>Signature sliders</h3><p>Crispy-fried chicken sliders on house-made brioche, plus a smash burger and beef tenderloin sliders.</p></figcaption></figure>
+        <figure><img src="images/filet.jpg" alt="Char-grilled filet of beef with whipped potatoes and crispy onion strings" loading="lazy" width="1000" height="750"><figcaption><h3>Seafood &amp; steaks</h3><p>Fresh seafood flown in daily and char-grilled filet of beef.</p></figcaption></figure>
+      </div>
+      <div class="cta" style="justify-content:center;margin-top:28px"><a class="btn ghost" href="#/about" data-r="about">Meet the team</a></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap recog">
+      <img src="images/opentable-icon-2026.png" alt="OpenTable ICON 2026 badge" width="240" height="240" loading="lazy">
+      <div>
+        <div class="eyebrow">Recognition</div>
+        <h2 class="big">An OpenTable <i>ICON</i> for 2026</h2>
+        <p class="lead">Our Table was recognized as a 2026 ICON restaurant through OpenTable, and as one of OpenTable’s Top 100 Restaurants for 2023 and 2024.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">Look around</div>
+      <h2 class="big">Inside <i>Our Table</i></h2>
+      <div class="strip">
+        <figure><img src="images/dining-room.jpg" alt="Dining room with a stone fireplace and dark wood tables" loading="lazy" width="1000" height="750" style="aspect-ratio:4/5"><figcaption>The dining room</figcaption></figure>
+        <figure><img src="images/old-fashioned.jpg" alt="Old fashioned cocktail with a cherry and orange peel" loading="lazy" width="720" height="960"><figcaption>Old Fashioned</figcaption></figure>
+        <figure><img src="images/apple-pie.jpg" alt="Warm apple pie with caramel sauce and cheesecake" loading="lazy" width="1000" height="750"><figcaption>Dessert</figcaption></figure>
+        <figure><img src="images/patio.jpg" alt="Patio seating with string lights along the stone building" loading="lazy" width="720" height="900"><figcaption>The patio</figcaption></figure>
+        <figure><img src="images/hearth-pour.jpg" alt="Wine poured beside the stone fireplace" loading="lazy" width="1000" height="750"><figcaption>By the hearth</figcaption></figure>
+        <figure><img src="images/bartender.jpg" alt="Bartender shaking a cocktail in front of the wine shelves" loading="lazy" width="1000" height="750"><figcaption>The bar</figcaption></figure>
+        <figure><img src="images/chef-plating.jpg" alt="Chef plating a dish in the kitchen" loading="lazy" width="1000" height="667"><figcaption>From the kitchen</figcaption></figure>
+        <figure><img src="images/pb-torte.jpg" alt="Peanut butter torte with chocolate sticks" loading="lazy" width="1000" height="750"><figcaption>Peanut Butter Torte</figcaption></figure>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= MENU ================= -->
+<div class="view" id="v-menu" hidden>
+  <div class="pagehead under-tabs" style="--img:url(images/filet.jpg)">
+    <div class="wrap">
+      <div class="eyebrow">Dinner · Cocktails · Wine · Kids · Dessert</div>
+      <h2 class="big">Our <i>menu</i></h2>
+      <p>Prepared from scratch by Executive Chef Joe Miller and Executive Pastry Chef Tanya Smith.</p>
+      <div class="menuinfo"><span class="today-line"></span><a href="tel:+13175302624">Call (317) 530-2624</a><a class="ot" target="_blank" rel="noopener">Reserve</a></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="menubar">
+      <div class="tabs" role="tablist" aria-label="Menus" id="tabs"></div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div id="list" role="tabpanel" tabindex="-1" aria-live="polite"></div>
+    <div class="fine">
+      <p><b>AGF</b> available to be prepared gluten-friendly · <b>GF</b> gluten-friendly · <b>VG</b> vegetarian · <b>V</b> vegan. Not every ingredient is listed on the menu; please alert your server to any allergies and dietary restrictions before ordering.</p>
+      <p>20% gratuity is added to all parties of 8 or more. No outside food or drink, thank you for supporting the kitchen.</p>
+      <p>Consuming raw or undercooked meats, poultry or eggs will increase your risk of food-borne illness, especially if you have certain medical conditions.</p>
+      <p id="menu-src"></p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= RESERVATIONS ================= -->
+<div class="view" id="v-reserve" hidden>
+  <div class="pagehead" style="--img:url(images/server-pouring.jpg)">
+    <div class="wrap">
+      <div class="eyebrow">Plan your visit</div>
+      <h2 class="big">Reservations</h2>
+      <p>Book online through OpenTable, or call during business hours.</p>
+      <div class="cta">
+        <a class="btn go ot" target="_blank" rel="noopener">Book on OpenTable</a>
+        <a class="btn ghost" href="tel:+13175302624">Call (317) 530-2624</a>
+      </div>
+    </div>
+  </div>
+  <section class="last">
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <h3 class="t">Good to know</h3>
+        <p class="lead" style="margin-top:14px">Reservations are highly recommended.</p>
+        <p class="lead">First-come, first-served seating is available on the patio (weather permitting) and in the bar (guests 21+).</p>
+        <p class="lead">Call-in reservations are taken during business hours. The phone line does not receive messages, so please call again or book online.</p>
+        <p class="lead">A 20% gratuity is added to all parties of 8 or more.</p>
+        <div class="note-box"><b>Holidays</b>The restaurant posts holiday closures on its website. Please confirm the date before you visit.</div>
+      </div>
+      <div class="cards">
+        <div class="card"><h3>When we’re open</h3><ul class="hours"></ul></div>
+        <div class="card">
+          <h3>Where to find us</h3>
+          <address>5080 IN-135, Suite A<br>Bargersville, IN 46106</address>
+          <div class="links" style="margin-top:12px"><a class="btn dark map" target="_blank" rel="noopener">Get directions</a><a class="btn line" href="#/menu" data-r="menu">Read the menu</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= EVENTS ================= -->
+<div class="view" id="v-events" hidden>
+  <div class="pagehead" style="--img:url(images/private-dining.jpg)">
+    <div class="wrap">
+      <div class="eyebrow">Private dining</div>
+      <h2 class="big">Private <i>events</i></h2>
+      <p>A cozy, intimate wine cellar at the back of the restaurant, connected to the demo kitchen.</p>
+      <div class="cta"><a class="btn go" href="#inquiry" data-scroll="inquiry">Send an inquiry</a><a class="btn ghost" href="mailto:events@ourtablerestaurant.com">Email events</a></div>
+    </div>
+  </div>
+  <section class="last">
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <div class="eyebrow">The private dining room</div>
+        <h2 class="big">Up to <i>24 guests</i></h2>
+        <div class="facts"><div class="fact"><b>24</b><span>Guests, total</span></div><div class="fact"><b>14</b><span>At one large table</span></div></div>
+        <p class="lead">Sliding glass doors close for more privacy. The demo kitchen doors can open so appetizers can be displayed on a butcher block table. Groups of 15 or more are split across two tables.</p>
+        <h3 class="t" style="margin-top:28px">Requests</h3>
+        <p class="lead" style="margin-top:8px">Champagne poured on arrival, decanted wine, pre-ordered appetizers, parting gifts such as macarons or a croissant, and other guest-requested enhancements.</p>
+        <h3 class="t" style="margin-top:28px">Booking</h3>
+        <ol class="steps">
+          <li>Book at least two months ahead to help secure availability and special requests.</li>
+          <li>Menu pre-selection is required for parties over 18, from the full menu or a designed Select Menu.</li>
+          <li>A Pre-Selection Spreadsheet is sent 1–2 months before the event and is due back two weeks before.</li>
+        </ol>
+      </div>
+      <div class="card" style="padding:26px" id="inquiry">
+        <h3>Event inquiry</h3>
+        <p class="meta" style="margin:0">Ask about availability and pricing. You can also email info@ourtablerestaurant.com.</p>
+        <form class="form" id="inquiryform" novalidate>
+          <div class="field"><label for="iq-name">Name</label><input class="input" id="iq-name" autocomplete="name" required></div>
+          <div class="row2">
+            <div class="field"><label for="iq-email">Email</label><input class="input" id="iq-email" type="email" autocomplete="email" required></div>
+            <div class="field"><label for="iq-phone">Phone <span class="opt">(optional)</span></label><input class="input" id="iq-phone" type="tel" autocomplete="tel"></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label for="iq-date">Event date</label><input class="input" id="iq-date" type="date" required></div>
+            <div class="field"><label for="iq-guests">Guests</label><input class="input" id="iq-guests" type="number" min="1" max="24" inputmode="numeric" required></div>
+          </div>
+          <div class="field"><label for="iq-msg">Tell us more <span class="opt">(optional)</span></label><textarea class="input" id="iq-msg" placeholder="What you’re celebrating, timing, requests"></textarea></div>
+          <p class="err" id="iq-err" role="alert" hidden></p>
+          <button class="btn dark" type="submit">Send inquiry</button>
+        </form>
+        <div class="sent" id="iq-sent" role="status" hidden><b>Thanks, we’ll be in touch.</b>The team would reply to <span id="iq-sent-email"></span>.<small>Concept demo: this form isn’t connected, so nothing was sent.</small></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<div class="view" id="v-about" hidden>
+  <div class="pagehead" style="--img:url(images/dining-room.jpg)">
+    <div class="wrap">
+      <div class="eyebrow">Our story</div>
+      <h2 class="big">Enjoy the <i>moment</i></h2>
+      <p>Chef Joe’s motto, and the way the restaurant is run.</p>
+    </div>
+  </div>
+  <section>
+    <div class="wrap split">
+      <div class="portrait"><img src="images/chef-plating.jpg" alt="Chef plating a dish in the kitchen" loading="lazy" width="1000" height="667"></div>
+      <div>
+        <div class="eyebrow">A place for loved ones and community</div>
+        <h2 class="big">Built by a <i>family</i></h2>
+        <p class="lead">Owner Joe Miller and his wife Ginger long wanted to open a restaurant for their loved ones and community. Business partners and family Laura and Ken Fikes helped make it happen.</p>
+        <p class="lead">Joe started in the restaurant industry at fourteen at a locally owned restaurant and catering business, where he learned the value of welcoming everyone. He credits his life as a husband and father of five for his motto, “Enjoy the Moment!”</p>
+      </div>
+    </div>
+  </section>
+  <section class="last">
+    <div class="wrap">
+      <div class="eyebrow">Our team</div>
+      <h2 class="big">In the <i>kitchen</i></h2>
+      <div class="people">
+        <div class="person"><h3>Joe Miller</h3><div class="role">Executive Chef · Owner</div><p>Trained professionally at Ivy Tech, including studies in France, and apprenticed and competed with Chef Alex Darvichi in California, New York and Germany. He spent twenty years as Executive Chef at a Midwest country club while studying food and wine in Napa Valley and New York City.</p></div>
+        <div class="person"><h3>Tanya Smith</h3><div class="role">Executive Pastry Chef · Baker</div><p>Earned an associate’s degree in Baking and Pastry from the Art Institute in Indianapolis, then spent over ten years at Circle City Sweets, rising to Head Baker with a focus on French-style pastries and breads.</p></div>
+      </div>
+      <div class="cta" style="margin-top:28px"><a class="btn dark" href="#/menu" data-r="menu">Read the menu</a><a class="btn line ot" target="_blank" rel="noopener">Reserve a table</a></div>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="mark" href="#/" data-r=""><b>Our Table</b><small>American Bistro</small></a>
+    <div class="fgrid">
+      <div class="fcol"><h3>Hours</h3><dl><dt>Tue–Thu</dt><dd>5 PM – 9 PM</dd><dt>Fri–Sat</dt><dd>5 PM – 9:30 PM</dd><dt>Sun–Mon</dt><dd>Closed</dd></dl></div>
+      <div class="fcol"><h3>Address</h3><p><a class="map" target="_blank" rel="noopener">5080 IN-135, Suite A<br>Bargersville, IN 46106</a></p></div>
+      <div class="fcol"><h3>Phone &amp; email</h3><p><a href="tel:+13175302624">(317) 530-2624</a><br><a href="mailto:info@ourtablerestaurant.com">info@ourtablerestaurant.com</a><br><a href="mailto:events@ourtablerestaurant.com">events@ourtablerestaurant.com</a></p></div>
+      <div class="fcol"><h3>Connect</h3>
+        <div class="social">
+          <a href="https://www.facebook.com/OurTableRestaurant/" target="_blank" rel="noopener" aria-label="Our Table on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8V6.3c0-.8.2-1.3 1.4-1.3H17V2h-2.6C11.3 2 10 3.6 10 6.2V8H8v3h2v11h4V11h2.7l.4-3H14z"/></svg></a>
+          <a href="https://www.instagram.com/ourtablerestaurant/" target="_blank" rel="noopener" aria-label="Our Table on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <nav class="flinks" aria-label="Footer">
+      <a href="#/menu" data-r="menu">Menu</a><a href="#/reservations" data-r="reservations">Reservations</a><a href="#/events" data-r="events">Events</a><a href="#/about" data-r="about">Our Story</a><a href="https://www.ourtablerestaurant.com/" target="_blank" rel="noopener">Official website</a>
+    </nav>
+    <div class="note">Unofficial redesign concept, not affiliated with Our Table American Bistro. Content, menus and prices come from ourtablerestaurant.com (home, Our Story, Our Team and Events pages) and its PDF menus (dinner dated 11/6/26, dessert 11/10/26, kids 7/8/25, plus the cocktail and wine cellar lists), read on December 30, 2026. They may have changed; check the official site before you visit.</div>
+  </div>
+</footer>
+
+<dialog class="lb" id="lb" aria-label="Photo viewer">
+  <div class="lb-inner">
+    <div class="lb-top"><span id="lb-count"></span>
+      <button type="button" id="lb-close" aria-label="Close photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="lb-stage"><img id="lb-img" alt=""></div>
+    <div>
+      <div class="lb-cap" id="lb-cap"></div>
+      <div class="lb-nav" id="lb-nav">
+        <button type="button" id="lb-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button type="button" id="lb-next" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<div class="dock" role="navigation" aria-label="Quick actions">
+  <a href="tel:+13175302624"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call</a>
+  <a class="map" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Map</a>
+  <a class="go ot" target="_blank" rel="noopener">Reserve</a>
+</div>
+
+<script>
+/* ---------- shared links ---------- */
+const OT = "https://www.ourtablerestaurant.com/reservations";
+const MAP = "https://www.google.com/maps/search/?api=1&query=Our+Table+American+Bistro+5080+IN-135+Suite+A+Bargersville+IN+46106";
+document.querySelectorAll(".ot").forEach(a=>a.href=OT);
+document.querySelectorAll(".map").forEach(a=>a.href=MAP);
+
+/* ---------- hours (today highlighted); [open, close] in 24h decimal hours ---------- */
+const TZ = "America/Indiana/Indianapolis";
+const DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const HOURS = {2:[17,21],3:[17,21],4:[17,21],5:[17,21.5],6:[17,21.5]};
+const fmt = h => { const m = Math.round((h%1)*60); return ((Math.floor(h)%12)||12) + (m?":"+String(m).padStart(2,"0"):"") + (h<12?" AM":" PM"); };
+(function(){
+  const now = new Date(new Date().toLocaleString("en-US",{timeZone:TZ}));
+  const d = now.getDay(), h = HOURS[d];
+  document.querySelectorAll(".hours").forEach(ul=>{
+    [2,3,4,5,6,0,1].forEach(i=>{
+      const t = HOURS[i], li = document.createElement("li");
+      if(i===d) li.classList.add("today");
+      if(!t) li.classList.add("shut");
+      li.innerHTML = `<span>${DAYS[i]}</span><span>${t?fmt(t[0])+" – "+fmt(t[1]):"Closed"}</span>`;
+      ul.appendChild(li);
+    });
+  });
+  const line = "Tue–Thu 5–9 PM · Fri–Sat 5–9:30 PM · Closed Sun–Mon";
+  document.querySelectorAll(".today-line").forEach(el=>el.textContent = line);
+})();
+
+/* ---------- menu data: [name, price, description, tags, extra] ----------
+   price: a number (shown as $n) or a string shown as-is (e.g. "14 | 58").
+   tags: agf, gf, vg, v as printed on the restaurant's menu. extra: a small note under the description.
+   Transcribed from the restaurant's PDF menus, read December 30, 2026. */
+const sp = list => list.map(s=>{ const [n,p]=s.split("|"); return [n.trim(),p.trim()]; });
+const MENU = {
+  dinner:{label:"Dinner",pdf:["Dinner menu (PDF, dated 11/6/26)","https://www.ourtablerestaurant.com/s/Our-Table-Dinner-Menu-2026-with-prices.pdf"],sections:[
+    {t:"Small plates & starters",s:"",items:[
+      ["Frites & Sauces",15.95,"Crispy house fries, sea salt, choice of 3 sauces: chipotle aioli, horseradish crème, chili hollandaise, ketchup, garlic aioli, sweet & smoky BBQ, signature cocktail sauce.",[]],
+      ["Chef’s Cajun Truffle Frites",15.95,"White truffle oil, Cajun season, feta, chili hollandaise."],
+      ["Edamame",10.95,"Irish butter, fleur de sel, fresh orange zest.",["vg","gf"]],
+      ["White Bean Hummus",19.95,"Signature white bean hummus, grilled vegetables, pickled onion, tomato-cucumber pico, olives, feta, tzatziki, warm garlic naan.",["vg","agf"]],
+      ["Crispy Vidalia Onion Strings",11.95,"Hand-breaded, served with horseradish crème."],
+      ["Shrimp Cocktail",15.95,"Wild Argentinian shrimp, signature horseradish cocktail sauce, fresh lemon, flatbread crisp.",["gf"],"GF without flatbread"],
+      ["Baked Capriole Farm’s Goat Cheese",18.95,"Spicy tomato sauce, piquillo-fennel jam, aged balsamic, fresh basil, warm house-made focaccia.",["vg"]]
+    ]},
+    {t:"Artisan flatbreads",s:"",items:[
+      ["Margherita",18.95,"Fresh mozzarella, Roma tomatoes, fresh basil, house marinara, goat cheese, aged balsamic, arugula.",["vg"],"Suggested pairing: Pike Road, Pinot Gris, 9"],
+      ["Italian Sausage",18.95,"Old world Italian sausage, goat cheese, mozzarella, sliced red onion, house marinara, fresh basil.",[],"Suggested pairing: Auntsfield Estate, Sauvignon Blanc, 13"],
+      ["Mushroom & Bacon",19.95,"Sautéed local mushrooms, apple smoked bacon, caramelized onions, mozzarella, goat cheese, white truffle oil, fresh arugula.",[],"Suggested pairing: 41 Forty-One Pinot Noir, 9"]
+    ]},
+    {t:"Soup & salads",s:"",items:[
+      ["Chef’s Soup of the Day","Cup 6.95 | Bowl 8.95","Please ask your server about today’s featured soup."],
+      ["House",9.95,"Crisp iceberg, seasonal greens, marinated Roma tomatoes, sliced red onion, alfalfa sprouts, mozzarella, sunflower seeds.",["vg","gf"]],
+      ["Wedge",12.95,"Iceberg lettuce, tomatoes, apple smoked bacon, crumbled blue cheese, crispy Vidalia onion, creamy Parmesan dressing."],
+      ["Caesar",10.95,"Crisp chopped romaine hearts, signature Caesar dressing, house croutons, shaved Parmigiano-Reggiano, marinated Roma tomatoes."],
+      ["Harvest",14.95,"Organic greens, fresh avocado, sliced orange, dried cranberries, candied walnuts, red onion, crumbled feta, balsamic-basil vinaigrette.",["vg","gf"]],
+      ["Add to any salad: Crispy Seared ‘Faroe Island’ Salmon Fillet","+21.95","Chef’s suggestion."],
+      ["Add to any salad: Chicken Milanese or Crispy Chicken Breast","+14.95","Chef’s suggestion."],
+      ["Dressings","","Buttermilk ranch (VG, GF) · creamy Parmesan (GF) · blue cheese (VG, GF) · balsamic-basil vinaigrette (V, GF) · Caesar (GF) · Brickhouse sesame-ginger vinaigrette (V, GF)."]
+    ]},
+    {t:"Large plates",s:"",items:[
+      ["Crispy Seared ‘Faroe Island’ Salmon Fillet",36.95,"Oven-roasted potatoes, charred broccoli, Swiss chard, sweet corn ragout, tomato-cucumber pico.",["gf"],"Suggested pairing: 41 Forty-One Pinot Noir, 9 | Pike Road, Pinot Gris, 9"],
+      ["Char-Grilled Filet of Beef",56.95,"Creamy house whipped potatoes, roasted vegetables, herb butter, crispy Vidalia onion strings. Enhance your steak: Gorgonzola crust 4.95, sautéed mushrooms 4.95, chili hollandaise 2.95.",["gf"],"GF without onion strings · Suggested pairing: Brancatelli, Valle delle Stelle, Cabernet, 16"],
+      ["Sautéed Walleye ‘Almondine’",34.95,"Creamy whipped potatoes, caramelized butternut squash, Swiss chard, green beans, broccoli, lemon beurre blanc, brown butter, toasted almonds.",["agf"],"Suggested pairing: Sonoma-Cutrer, Chardonnay, 13"],
+      ["Old World Lasagna",26.95,"Fresh pasta, old world Italian sausage, beef Bolognese, creamy ricotta, house-made marinara, mozzarella.",[],"Suggested pairing: Decoy ‘by Duckhorn’ Red Blend, 11"],
+      ["Shrimp Bucatini ‘Diablo’",29.95,"Bucatini pasta, wild Argentinian shrimp, tomato-vodka sauce, Italian sausage, mushrooms, goat cheese, grated Romano.",[],"Suggested pairing: Auntsfield Estate, Sauvignon Blanc, 13 | Fidelity, Zinfandel, 12"],
+      ["Chicken Provencal",29.95,"Lightly breaded chicken breast, roasted vegetables and Provencal sauce with lemons, capers, artichokes, mushrooms, fresh herbs and tomatoes, with oven-roasted potatoes or creamy house whipped potatoes. Salmon Provencal available, 36.95 (GF).",[],"Suggested pairing: Sonoma-Cutrer, Chardonnay, 13"]
+    ]},
+    {t:"Signature burger & sliders",s:"Served with house frites or marinated arugula. Substitute a cup of soup or roasted vegetables +3.00",items:[
+      ["Crispy Chicken Slider (2)",19.95,"Crispy hand-breaded buttermilk chicken breast, sliced pickles, shredded lettuce, tomato, chipotle aioli, house-made brioche bun."],
+      ["Beef Tenderloin Sliders (2)",32.95,"Char-crusted ‘Fischer Farms’ tenderloin of beef, crispy onion strings, horseradish crème fraîche, toasted brioche bun."],
+      ["Smash Burger",19.95,"Two char-crusted premium beef patties, American cheese, smoked bacon, special sauce, house-made brioche bun, lettuce, tomato, onion, pickle."]
+    ]},
+    {t:"Sides",s:"",items:[
+      ["House Frites",5.95,"",["vg"]],
+      ["Herb Roasted Potatoes",5.95,"",["v","gf"]],
+      ["Creamy House Whipped Potatoes",5.95,"",["gf"]],
+      ["Roasted Vegetables",8.95,"",["vg","gf"]],
+      ["Marinated Organic Arugula",4.95,"Tossed with lemon vinaigrette.",["v","gf"]]
+    ]}
+  ]},
+  cocktails:{label:"Cocktails",pdf:["Spirits list (PDF)","https://www.ourtablerestaurant.com/s/Spirits-2-26-26.pdf"],sections:[
+    {t:"Signature cocktails",s:"From the dinner menu",items:[
+      ["Ann’s DOTD (Drink of the Day)",12,"8th Day gin, St-Elder, fresh grapefruit, pomegranate juice, fresh basil."],
+      ["Old Fashioned",12,"Bulleit, Demerara sugar cube, Angostura bitters, Luxardo cherry.",[],"Smoked +2"],
+      ["1930 Margarita",12,"Reposado tequila, Cointreau, agave, fresh lime juice, Tajín rim."],
+      ["Armadillo Sour",12,"Disaronno amaretto, fresh lemon, simple syrup, Luxardo cherry."],
+      ["Harvest Mule",14,"Tito’s vodka, house-made cranberry juice, rosemary-sage simple syrup, ginger beer, orange bitters."],
+      ["Apple Cider Bourbon",15,"Woodford Reserve, local cider, lemon, thyme-infused simple syrup."],
+      ["Espresso Martini",13,"Vanilla vodka, Kahlúa, Hubbard & Cravens espresso.",[],"Pumpkin cold foam +2"],
+      ["Nutty Irishman",14,"Irish cream, Disaronno amaretto, Jameson whiskey."]
+    ]},
+    {t:"Mocktails",s:"",items:[
+      ["Annie’s Mocktail",8,"Fresh grapefruit, pomegranate juice, simple syrup, fresh basil."],
+      ["Pineapple Nojito",8,"Pineapple juice, lime juice, simple syrup, fresh mint, club soda."],
+      ["Oasis",8,"Coconut cream, fresh orange juice, pineapple juice, Sprite."],
+      ["Mock-A-Rita",8,"Pomegranate juice, lime juice, agave, fresh mint, club soda, sugar rim."]
+    ]},
+    {t:"Whiskey, bourbon & rye",s:"Neat or on the rocks · 1.5 oz | 2 oz | 3 oz",items:sp([
+      "Angel’s Envy|13 | 17 | 25","Angel’s Envy Rye|22 | 29 | 43","Baker’s 13 Year|29 | 41 | 55","Basil Hayden’s|12 | 16 | 23","Bone Snapper Rye|8 | 10 | 15","Buffalo Trace|9 | 11 | 17","Bulleit|8 | 10 | 15","Bulleit Rye|8 | 10 | 15","Crown Royal|8 | 11 | 15","Early Times|6 | 9 | 10","Elijah Craig|8 | 11 | 15","Four Roses, Small Batch|10 | 13 | 19","Jack Daniel’s|7 | 9 | 13","Jameson|10 | 13 | 19","Heaven Hill, 7yr Bottled in Bond|13 | 17 | 26","Knob Creek|14 | 19 | 27","Maker’s Mark|11 | 15 | 21","Maker’s Mark ‘7yr Cask Strength’|13 | 17 | 26","Michter’s, Small Batch|12 | 16 | 25","Nikka ‘Coffee Malt’|13 | 18 | 25","Old Forester 1897|13 | 18 | 25","Old Forester 1920|15 | 19 | 29","Old Fitzgerald ‘7yr Bottled in Bond’|15 | 21 | 31","Penelope ‘Barrel Strength’|16 | 21 | 31","Rabbit Hole ‘Dareringer’|20 | 26 | 39","Russell’s Reserve 10 Yr|13 | 18 | 25","WhistlePig Rye ‘Farmstock’|17 | 23 | 33","WhistlePig ‘6yr Piggyback’|10 | 13 | 20","Wild Turkey 101|11 | 15 | 21","Willett ‘Pot Still’ Reserve|14 | 19 | 27","Woodford Reserve|8 | 11 | 15","Woodford Reserve ‘Double Oaked’|13 | 18 | 25","Yellowstone ‘Toasted’|11 | 15 | 21"])},
+    {t:"Scotch",s:"1.5 oz | 2 oz | 3 oz",items:sp(["Dewar’s ‘White Label’|10 | 13 | 19","Glenlivet 12 Year|13 | 18 | 25","Johnnie Walker Blue|64 | 88 | 138","Johnnie Walker Black|10 | 13 | 19","Macallan 12 Year|24 | 32 | 47"])},
+    {t:"Vodka",s:"1.5 oz | 2 oz | 3 oz",items:sp(["Grey Goose|8 | 11 | 15","Ketel One|8 | 11 | 15","Pearl Vanilla|6 | 9 | 11","Hoosa|7 | 10 | 14","Tito’s|7 | 10 | 14"])},
+    {t:"Gin",s:"1.5 oz | 2 oz | 3 oz",items:sp(["8th Day|7 | 9 | 13","Bombay Sapphire|9 | 11 | 17","Beefeater|7 | 9 | 13","Hendrick’s|7 | 9 | 13","Tanqueray|7 | 9 | 13"])},
+    {t:"Rum",s:"1.5 oz | 2 oz | 3 oz",items:sp(["Bacardi|7 | 9 | 13","Bumbu|9 | 11 | 17","Captain Morgan|7 | 9 | 13","Malibu|7 | 9 | 13"])},
+    {t:"Tequila & mezcal",s:"1.5 oz | 2 oz | 3 oz",items:sp(["Jose Cuervo, Silver|7 | 9 | 13","Mi Campo, Reposado|7 | 9 | 13","Patrón, Silver|13 | 17 | 25","400 Conejos, Mezcal|8 | 11 | 15","Don Julio, Blanco|16 | 21 | 32","Don Fulano|12 | 16 | 24","Clase Azul, Reposado|43 | 57 | 86","Don Julio 1942, Extra Añejo|43 | 57 | 86","Komos Añejo Cristalino|30 | 40 | 59"])},
+    {t:"Beer & other drinks",s:"From the dinner menu",items:[
+      ["Draft beer, 16 oz","6–7.5","Guinness Draught 7 · Sun King Sunlight Cream Ale 7 · 3 Floyds Zombie Dust IPA 7.5 · Samuel Adams Oktoberfest 7 · Ruby Bloom Amber Ale 7 · Center Point Blood Orange IPA 7 · Smithwick’s Irish Red Ale 7 · Michelob Ultra 6."],
+      ["Bottled beer","5–7","Sierra Nevada Pale Lager 5 · Blue Moon 5 · Wee-Mac Scottish Brown Ale, Sun King (16 oz) 7 · Stella Artois 5 · Budweiser, Coors Light, Miller Lite, Corona, Michelob Ultra, Bud Light, Modelo Especial 5."],
+      ["Non-alcoholic beer","6–7","Guinness Zero 7 · Heineken 0.0 6 · Athletic Hazy IPA 6."],
+      ["Cold beverages","","Fountain: Coke, Diet Coke, Sprite, Coke Zero, root beer, lemonade 3.25 · iced tea 3.25 · Saratoga 4.25 · Perrier 4.25 · Acqua Panna, still 9."]
+    ]}
+  ]},
+  wine:{label:"Wine",pdf:["Wine Cellar list (PDF)","https://www.ourtablerestaurant.com/s/The-Wine-Cellar-4-17-2026.pdf"],sections:[
+    {t:"By the glass",s:"Glass | bottle · from the dinner menu",items:[
+      ["Benvolio, Prosecco",12,"Vento, Italy."],
+      ["Bargemone, Rosé","14 | 58","Côtes de Provence, France."],
+      ["Pike Road, Pinot Gris","9 | 34","Willamette Valley, Oregon."],
+      ["Auntsfield Estate, Sauvignon Blanc","13 | 50","Marlborough, New Zealand."],
+      ["Seven Daughter, Moscato","9 | 34","Italy."],
+      ["Dr. Loosen ‘Gray Slate’, Riesling","10 | 38","Mosel, Germany."],
+      ["Sonoma-Cutrer, Chardonnay","13 | 50","Sonoma Coast, California."],
+      ["Fidelity, Zinfandel","12 | 46","Alexander Valley, California."],
+      ["Trapiche Broquel, Malbec","9 | 34","Mendoza, Argentina."],
+      ["41 Forty-One, Pinot Noir","9 | 34","Monterey County."],
+      ["Argyle ‘Bloom House’, Pinot Noir","16 | 62","Willamette Valley, Oregon."],
+      ["Decoy by Duckhorn, Red Blend","11 | 42","Sonoma County, California."],
+      ["The Fableist, Cabernet","13 | 50","Paso Robles, California."],
+      ["Brancatelli, Valle delle Stelle, Cabernet","16 | 62","Toscana, Italy."]
+    ]},
+    {t:"The Wine Cellar: white & rosé",s:"Bottle prices",items:[
+      ["Thistle & Weed, Chenin Blanc",55,"2022 Western Cape, South Africa."],["Antonella Corda, Vermentino",48,"2024 Sardinia, Italy."],["Feast, Moschofilero",48,"2024 Peloponnese, Greece."],["Pike Road, Pinot Gris",34,"2025 Willamette Valley, Oregon."],["Samuel Billaud, Chablis",64,"2021 Burgundy, France."],["Sonoma-Cutrer, Chardonnay",50,"2023 Sonoma Coast, California."],["Rombauer, Chardonnay",79,"2023 Carneros, California."],["Auntsfield Estate, Sauvignon Blanc",50,"2024 Marlborough, New Zealand."],["Blue Quail, Sauvignon Blanc",42,"2024 Potter Valley, California."],["Smith-Madrone, Riesling",75,"2018 Napa Valley, California."],["August Kesseler, Riesling",38,"2023 Mosel, Germany."],["Dr. Loosen ‘Gray Slate’, Riesling",38,"2023 Mosel, Germany."],["Seven Daughter, Moscato",34,"2024 Vento, Italy."],["Bargemone, Rosé",58,"2025 Côtes de Provence, France."]
+    ]},
+    {t:"Sparkling & dessert",s:"Bottle prices unless noted",items:[
+      ["Il Ceppo, Glera Prosecco",38,"Veneto, Italy."],["Zardetto, Prosecco","12","Vento, Italy · 187 ml."],["Demarie Birbet, Sparkling Red",55,"Piedmont, Italy."],["Mallow Run, Sparkling Catawba",38,"Bargersville, IN."],["Pizzolato, Sparkling Rosé","45 | 15","Veneto, Italy · 750 ml | 187 ml."],["Louis De Grenelle, Sparkling Corail Rosé",48,"Saumur, France."],["Veuve Clicquot, Champagne","137 | 69","France · 750 ml | split 375 ml."],["Nicolas Feuillatte, Champagne",72,"France · split 375 ml."],["Lionne Royal, Brut Champagne",75,"France."],["Château Laribotte, Sauternes",48,"2019 Bordeaux, France · split 375 ml."]
+    ]},
+    {t:"Sommelier selection",s:"Bottle prices",items:[
+      ["Opus One, Bordeaux Red Blend",549,"2018 Napa Valley, California."],["Cocodrilo, Red Blend",67,"2022 Mendoza, Argentina."],["Perl, Red Blend",134,"2021 Paso Robles, California."],["L’Arco Veronese ‘Pario’, Red Blend",119,"2021 Veneto, Italy."],["Château Pégau, Plan Pégau, Rhône Blend",57,"2018 Rhône Valley, France."],["Argyle ‘Nuthouse’, Pinot Noir",79,"2022 Willamette Valley, Oregon."],["Paul Hobbs, Cabernet Sauvignon",175,"2019 Napa Valley, California."],["Two Hands ‘Bella’s Garden’, Shiraz",124,"2020 Barossa Valley, Australia."],["Damilano, Cannubi, Barolo",135,"2020 Piedmont, Italy."],["Luigi Giordano Cavanna, Barbaresco",72,"2022 Piedmont, Italy."],["Pedralonga Serea, Albariño",48,"2023 Galicia, Spain."]
+    ]},
+    {t:"Red: Pinot Noir & lighter reds",s:"Bottle prices",items:[
+      ["King Estate, Pinot Noir",57,"2023 Willamette Valley, Oregon."],["En Route, Pinot Noir",84,"2022 Russian River Valley."],["41 Forty-One, Pinot Noir",34,"2021 Monterey County."],["Argyle ‘Bloom House’, Pinot Noir",62,"2024 Willamette Valley, Oregon."],["Louis Latour Gevrey-Chambertin, Pinot Noir",164,"2022 Burgundy, France."],["Faiveley Bourgogne, Pinot Noir",85,"2022 Burgundy, France."],["Heredia Cubillo Crianza, Rioja",59,"2017 Rioja, Spain."],["Dufaitre Côte de Brouilly, Gamay",64,"2020 Beaujolais, France."],["Viña Zorzal, Garnacha",44,"2023 Navarra, Spain."],["Los Vascos Cromas Gran Reserva, Carmenere",48,"2020 Colchagua Valley, Chile."]
+    ]},
+    {t:"Red: Zinfandel, Merlot, Malbec & Syrah",s:"Bottle prices",items:[
+      ["Fidelity, Zinfandel",46,"2023 Alexander Valley, California."],["Saldo, Zinfandel",58,"2023 Dry Creek, California."],["VGS, Zinfandel",115,"2021 Sonoma, California."],["Emmolo by Caymus, Merlot",69,"2022 Napa Valley, California."],["Carol Shelton, Coquille Rouge",46,"2020 Central Coast."],["Trapiche Broquel, Malbec",34,"2023 Mendoza, Argentina."],["Bramare, Malbec",82,"2022 Mendoza, Argentina."],["Catena ‘La Consulta’, Malbec",65,"2022 Mendoza, Argentina."],["Mollydooker ‘The Boxer’, Shiraz",54,"2025 McLaren Vale, South Australia."],["Los Vascos Cromas Gran Reserva, Syrah",59,"2020 Colchagua Valley, Chile."]
+    ]},
+    {t:"Red: Cabernet Sauvignon",s:"Bottle prices",items:[
+      ["The Fableist",46,"2023 Paso Robles, California."],["Brancatelli, Valle delle Stelle",62,"2022 Toscana, Italy."],["Far Niente, Estate Bottled",198,"2020 Napa Valley, California."],["Jordan",99,"2020 Alexander Valley, California."],["Trefethen Estate",92,"2021 Napa Valley, California."],["Silver Oak, Alexander",165,"2021 Alexander Valley, California."],["Silver Oak, Napa",249,"2019 Napa Valley, California."],["Mt. Veeder",142,"2023 Napa Valley, California."],["Duckhorn",79,"2022 Napa Valley, California."],["Sequoia Grove",99,"2021 Napa Valley, California."],["Caymus",165,"2023 Napa Valley, California."],["Stag’s Leap ‘Artemis’",172,"2022 Napa Valley, California."],["Bella Union by Far Niente",93,"2023 Napa Valley, California."],["Nickel & Nickel ‘State Ranch’",179,"2022 Napa Valley, California."],["Quilt",65,"2023 Napa Valley, California."],["Frank Family Vineyards",115,"2022 Napa Valley, California."],["Heitz Cellar",138,"2019 Napa Valley, California."]
+    ]},
+    {t:"Red: blends & Italian",s:"Bottle prices",items:[
+      ["The Prisoner, Red Blend",99,"2023 Napa Valley, California."],["Decoy, Red Blend",42,"2023 California."],["L’Arco Rosso del Veronese, Red Blend",68,"2021 Veneto, Italy."],["Rocim Mariana Tinto, Red Blend",48,"2023 Alentejo, Portugal."],["Château Maurac, Bordeaux",62,"2019 Bordeaux, France."],["St. Supéry Elu, Bordeaux Red Blend",139,"2019 Napa Valley, California."],["Caburnio Toscana, Super Tuscan",59,"2018 Tuscany, Italy."],["Altesino, Brunello di Montalcino",99,"2020 Tuscany, Italy."]
+    ]}
+  ]},
+  kids:{label:"Kids",pdf:["Children’s menu (PDF, dated 7/8/25)","https://www.ourtablerestaurant.com/s/Kids-Menu-7-8-25.pdf"],sections:[
+    {t:"Kids menu",s:"For ages 12 and under · every entrée includes 1 side and 1 drink",items:[
+      ["Grilled Cheese",5.95,"Butter toasted with American cheese."],
+      ["Chicken Tenders (3)",7.95,"Breaded chicken tenders."],
+      ["Mac & Cheese",5.95,"Elbow pasta in creamy cheese sauce."],
+      ["Kids Noodles",6.95,"Bucatini pasta tossed with your choice of butter, marinara or Alfredo."]
+    ]},
+    {t:"Sides & drinks",s:"",items:[
+      ["Side choices","","French fries · whipped potatoes · seasonal vegetable · applesauce · kids house salad (chopped iceberg, tomato, mozzarella, choice of dressing). Additional side 2.25."],
+      ["Drinks","","Soda · lemonade · milk."]
+    ]}
+  ]},
+  dessert:{label:"Dessert",pdf:["Dessert menu (PDF, dated 11/10/26)","https://www.ourtablerestaurant.com/s/Dessert-Menu-2026-with-prices.pdf"],sections:[
+    {t:"Dessert",s:"All desserts available à la mode (vanilla bean ice cream) +2",items:[
+      ["Crème Brûlée",9,"Fresh seasonal berries."],
+      ["Peanut Butter Torte",10,"Creamy peanut butter mousse, chocolate ganache, old-fashioned chocolate cake, peanut crunch."],
+      ["Warm Apple Pie",12,"Granny Smith apple, cinnamon streusel, Woodford Reserve caramel sauce."],
+      ["Chocolate-Raspberry Mousse Cake",10,"Crème anglaise, fresh berries."],
+      ["S’more Pot de Crème",10,"Chocolate cream, toasted marshmallow, house-made graham cracker."]
+    ]}
+  ]}
+};
+
+/* ---------- dish photos (by item name) ---------- */
+const PHOTO = {
+  "Char-Grilled Filet of Beef":"filet","White Bean Hummus":"hummus","Warm Apple Pie":"apple-pie","Peanut Butter Torte":"pb-torte","Old Fashioned":"old-fashioned"
+};
+
+/* ---------- menu rendering ---------- */
+let current = "dinner", dietOnly = false, focusTabAfter = false;
+const tabsEl = document.getElementById("tabs"), chipsEl = document.getElementById("chips"), listEl = document.getElementById("list");
+const BADGE = {agf:["gf","AGF"],gf:["gf","GF"],vg:["v","VG"],v:["v","V"]};
+const BADGE_LABEL = {agf:"Available gluten-friendly",gf:"Gluten-friendly",vg:"Vegetarian",v:"Vegan"};
+const money = p => typeof p === "number" ? "$" + p.toFixed(2).replace(/\.00$/,"") : (p === "" ? "" : p);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const isGF = i => (i[3]||[]).some(t=>t==="gf"||t==="agf");
+
+function renderTabs(){
+  tabsEl.innerHTML = "";
+  Object.entries(MENU).forEach(([k,m])=>{
+    const b = document.createElement("button");
+    b.className="tab"; b.id="tab-"+k; b.setAttribute("role","tab"); b.setAttribute("aria-selected",k===current);
+    b.setAttribute("aria-controls","list"); b.tabIndex = k===current?0:-1;
+    b.textContent = m.label;
+    b.onclick = ()=>go(k);
+    b.onkeydown = e=>{
+      const keys=Object.keys(MENU); let i=keys.indexOf(k);
+      if(e.key==="ArrowRight") i=(i+1)%keys.length;
+      else if(e.key==="ArrowLeft") i=(i-1+keys.length)%keys.length;
+      else if(e.key==="Home") i=0; else if(e.key==="End") i=keys.length-1; else return;
+      e.preventDefault(); focusTabAfter=true; go(keys[i]);
+    };
+    tabsEl.appendChild(b);
+  });
+  const sel = document.getElementById("tab-"+current);
+  if(sel && tabsEl.scrollTo) tabsEl.scrollTo({left:Math.max(0,sel.offsetLeft-20)});
+}
+function renderMenu(){
+  const m = MENU[current], secs = m.sections;
+  chipsEl.innerHTML = ""; listEl.innerHTML = "";
+  listEl.setAttribute("aria-labelledby","tab-"+current);
+  if(secs.some(s=>s.items.some(isGF))){
+    const g = document.createElement("button");
+    g.className="chip gf"; g.setAttribute("aria-pressed",dietOnly); g.textContent = dietOnly?"✓ Gluten-friendly options":"Gluten-friendly options";
+    g.onclick = ()=>{dietOnly=!dietOnly; renderMenu();};
+    chipsEl.appendChild(g);
+  }
+  secs.forEach((s,si)=>{
+    const items = s.items.filter(i=>!dietOnly || isGF(i));
+    if(!items.length) return;
+    const id = "sec-"+current+"-"+si;
+    if(secs.length>1){
+      const c = document.createElement("button");
+      c.className="chip"; c.textContent=s.t;
+      c.onclick=()=>document.getElementById(id).scrollIntoView({behavior:"smooth"});
+      chipsEl.appendChild(c);
+    }
+    const el = document.createElement("div");
+    el.className="msec"; el.id=id;
+    el.innerHTML = `<h3>${esc(s.t)}</h3>${s.s?`<div class="sub">${esc(s.s)}</div>`:""}<div class="items">${
+      items.map(([n,p,d,tags=[],x])=>`<div class="item${PHOTO[n]?" has-img":""}"><div>
+        <div class="row"><span class="n">${esc(n)}</span>${p!==""&&p!=null?`<span class="lead"></span><span class="p">${esc(money(p))}</span>`:""}</div>
+        ${d?`<div class="d">${esc(d)}</div>`:""}
+        ${x?`<div class="x">${esc(x)}</div>`:""}
+        ${tags.length?`<div class="badges">${tags.map(t=>`<span class="b ${BADGE[t][0]}" aria-label="${BADGE_LABEL[t]}">${BADGE[t][1]}</span>`).join("")}</div>`:""}
+      </div>${PHOTO[n]?`<img class="pic" src="images/${PHOTO[n]}.jpg" alt="${esc(n)}" loading="lazy" width="96" height="96" data-cap="${esc(n)}">`:""}</div>`).join("")}</div>`;
+    listEl.appendChild(el);
+  });
+  if(!listEl.children.length) listEl.innerHTML = '<p class="empty">Nothing on this menu is marked gluten-friendly. Ask your server.</p>';
+  document.getElementById("menu-src").innerHTML = `Source: <a href="${m.pdf[1]}" target="_blank" rel="noopener">${esc(m.pdf[0])}</a>. Menus change; the restaurant’s own PDF is the final word.`;
+}
+
+/* ---------- pages (hash router) ---------- */
+const VIEW = {"":"home",menu:"menu",dinner:"menu",cocktails:"menu",wine:"menu",kids:"menu",dessert:"menu",reservations:"reserve",events:"events",about:"about"};
+const drawer = document.getElementById("drawer"), burger = document.getElementById("burger");
+function setDrawer(open){drawer.hidden=!open; burger.setAttribute("aria-expanded",open); document.body.style.overflow=open?"hidden":"";}
+burger.onclick=()=>setDrawer(true);
+document.getElementById("close").onclick=()=>setDrawer(false);
+
+function go(r, fromHash){
+  if(!(r in VIEW)) r="";
+  const v = VIEW[r];
+  document.querySelectorAll(".view").forEach(el=>el.hidden = el.id!=="v-"+v);
+  if(v==="menu"){ if(r!=="menu") current=r; dietOnly=false; renderTabs(); renderMenu();
+    if(focusTabAfter){ focusTabAfter=false; document.getElementById("tab-"+current).focus(); } }
+  const navKey = MENU[r] ? "menu" : r;
+  document.querySelectorAll("nav a[data-r]").forEach(a=>{
+    if(a.dataset.r===navKey) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
+  });
+  setDrawer(false);
+  if(!fromHash){ try{ history.pushState(null,"","#/"+r); }catch(e){} }
+  window.scrollTo(0,0);
+}
+document.addEventListener("click",e=>{
+  const s = e.target.closest("a[data-scroll]");
+  if(s){ e.preventDefault(); document.getElementById(s.dataset.scroll).scrollIntoView({behavior:"smooth"}); return; }
+  const a = e.target.closest("a[data-r]");
+  if(!a) return;
+  e.preventDefault(); go(a.dataset.r);
+});
+const fromHash = ()=>go((location.hash||"").replace(/^#\/?/,""), true);
+window.addEventListener("popstate",fromHash);
+window.addEventListener("hashchange",fromHash);
+fromHash();
+
+/* ---------- event inquiry (concept demo: validate, then show a confirmation; nothing is sent) ---------- */
+document.getElementById("inquiryform").addEventListener("submit",e=>{
+  e.preventDefault();
+  const f = e.target, err = document.getElementById("iq-err");
+  const missing = [...f.querySelectorAll("[required]")].filter(el=>!el.value.trim()).map(el=>f.querySelector(`label[for="${el.id}"]`).textContent.replace(/\s*\(.*\)/,"").toLowerCase());
+  const email = document.getElementById("iq-email").value.trim(), guests = +document.getElementById("iq-guests").value;
+  let msg = "";
+  if(missing.length) msg = "Please add your " + missing.join(", ") + ".";
+  else if(!/^\S+@\S+\.\S+$/.test(email)) msg = "Please enter a valid email address.";
+  else if(guests > 24) msg = "The private dining room holds up to 24. For larger groups, please call.";
+  err.textContent = msg; err.hidden = !msg; if(msg) return;
+  document.getElementById("iq-sent-email").textContent = email;
+  f.hidden = true; document.getElementById("iq-sent").hidden = false;
+});
+
+/* ---------- photo viewer ---------- */
+const ZOOM_SEL = ".strip img, #list img.pic, .portrait img, .trio img";
+const lb = document.getElementById("lb"), lbImg = document.getElementById("lb-img"), lbCap = document.getElementById("lb-cap"),
+      lbCount = document.getElementById("lb-count"), lbNav = document.getElementById("lb-nav");
+let lbGroup = [], lbIndex = 0, lbOpener = null;
+function capOf(img){ const f = img.closest("figure"), c = f && f.querySelector("figcaption"); return img.dataset.cap || (c ? (c.querySelector("h3") || c).textContent : "") || img.alt || ""; }
+function markZoomable(root){
+  (root||document).querySelectorAll(ZOOM_SEL).forEach(img=>{
+    if(img.classList.contains("zoomable")) return;
+    img.classList.add("zoomable"); img.tabIndex = 0; img.setAttribute("role","button");
+    img.setAttribute("aria-label","View larger photo" + (capOf(img) ? ": " + capOf(img) : ""));
+  });
+}
+function groupOf(img){ const g = img.closest(".strip") || img.closest("#list") || img.closest(".trio") || img.closest(".portrait"); return g ? [...g.querySelectorAll(ZOOM_SEL)] : [img]; }
+function showLb(i){
+  lbIndex = (i + lbGroup.length) % lbGroup.length;
+  const img = lbGroup[lbIndex];
+  lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt;
+  lbCap.textContent = capOf(img);
+  lbCount.textContent = lbGroup.length > 1 ? (lbIndex+1) + " / " + lbGroup.length : "";
+  lbNav.hidden = lbGroup.length < 2;
+}
+function openLb(img){
+  lbOpener = img; lbGroup = groupOf(img); showLb(lbGroup.indexOf(img));
+  document.body.style.overflow = "hidden";
+  if(lb.showModal) lb.showModal(); else lb.setAttribute("open","");
+  document.getElementById("lb-close").focus();
+}
+function closeLb(){ if(lb.open) lb.close(); }
+lb.addEventListener("close",()=>{ document.body.style.overflow = ""; if(lbOpener) lbOpener.focus({preventScroll:true}); });
+document.getElementById("lb-close").onclick = closeLb;
+document.getElementById("lb-prev").onclick = ()=>showLb(lbIndex-1);
+document.getElementById("lb-next").onclick = ()=>showLb(lbIndex+1);
+lb.addEventListener("click",e=>{ if(e.target !== lbImg && !e.target.closest("button")) closeLb(); });
+window.addEventListener("hashchange",closeLb);
+lb.addEventListener("keydown",e=>{
+  if(lbGroup.length < 2) return;
+  if(e.key === "ArrowRight"){ e.preventDefault(); showLb(lbIndex+1); }
+  if(e.key === "ArrowLeft"){ e.preventDefault(); showLb(lbIndex-1); }
+});
+let touchX = null;
+lb.addEventListener("touchstart",e=>{ touchX = e.touches[0].clientX; },{passive:true});
+lb.addEventListener("touchend",e=>{
+  if(touchX === null || lbGroup.length < 2) return;
+  const dx = e.changedTouches[0].clientX - touchX; touchX = null;
+  if(Math.abs(dx) > 50) showLb(lbIndex + (dx < 0 ? 1 : -1));
+},{passive:true});
+document.addEventListener("click",e=>{ const img = e.target.closest(".zoomable"); if(img && !lb.contains(img)) openLb(img); });
+document.addEventListener("keydown",e=>{
+  const img = e.target.closest && e.target.closest(".zoomable");
+  if(img && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); openLb(img); }
+});
+markZoomable();
+new MutationObserver(()=>markZoomable(document.getElementById("list"))).observe(document.getElementById("list"),{childList:true});
+</script>
+</body>
+</html>
